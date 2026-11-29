@@ -24,9 +24,11 @@ const privatePatterns = [
 ].map((pattern) => ':(glob,exclude,icase)' + pattern);
 
 /** Captures files through a private index, without changing the workspace's staged changes. */
-export const captureGitTree = async (input: { workspace: string; base: string }): Promise<string> => {
+export const captureGitTree = async (input: { workspace: string; base: string; signal?: AbortSignal; timeoutMs?: number }): Promise<string> => {
+  const signal = AbortSignal.any([AbortSignal.timeout(input.timeoutMs ?? 30000), ...(input.signal ? [input.signal] : [])]);
+  signal.throwIfAborted();
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'buro-snapshot-'));
-  const options = { cwd: input.workspace, indexFile: path.join(directory, 'index') };
+  const options = { cwd: input.workspace, indexFile: path.join(directory, 'index'), signal };
   try {
     await safeGit(['read-tree', input.base], options);
     await safeGit(['add', '-A', '--', '.', ...privatePatterns], {

@@ -1,4 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import type { ModelTransportInfo } from '#shared/contracts';
+import { ModelAdmission } from './admission.ts';
+import { configurationKey, normalizeConfiguration } from './configuration.ts';
 import { isProviderFailure } from '../../agent/contracts/provider-errors.ts';
 import type { Notifications } from '../events/notifications.ts';
 import type { Settings } from '../settings/settings.ts';
@@ -32,6 +35,7 @@ export class ModelCatalog implements ModelConfigurations {
   private factories: Map<string, ModelTransport>;
   private discoveries = new Map<AbortController, Promise<void>>();
   private closing = false;
+  private admission = new ModelAdmission();
   private mutations: Promise<void> = Promise.resolve();
 
   /** Connects safe configuration, private credentials and runtime routing. */
@@ -84,8 +88,8 @@ export class ModelCatalog implements ModelConfigurations {
   }
 
   /** Extensions appear in clients through the same catalogue as built-in transports. */
-  transports(): { id: string; name: string }[] {
-    return [...this.factories.values()].map(({ id, name }) => ({ id, name: name ?? id }));
+  transports(): ModelTransportInfo[] {
+    return [...this.factories.values()].map(({ id, name, optionsSchema }) => ({ id, name: name ?? id, ...(optionsSchema ? { optionsSchema: structuredClone(optionsSchema) } : {}) }));
   }
 
   /** Reads metadata for a draft connection; no placeholder model is persisted. */
@@ -127,7 +131,7 @@ export class ModelCatalog implements ModelConfigurations {
     const previous = input.configuration.id
       ? await this.store.get(input.configuration.id)
       : undefined;
-    const configuration: ModelConfiguration = {
+    let configuration: ModelConfiguration = {
       id: input.configuration.id ?? randomUUID(),
       name: '',
       model: '',
@@ -143,6 +147,18 @@ export class ModelCatalog implements ModelConfigurations {
     const transport = this.factories.get(configuration.transport);
     if (!transport)
       return { ok: false, error: 'Model transport is unavailable.' };
+
+    if (previous?.configuration.transport !== configuration.transport && input.configuration.options === undefined)
+      delete configuration.options;
+
+    const normalized = normalizeConfiguration({
+      configuration,
+      transport,
+    });
+    if (!normalized.ok || !normalized.configuration)
+      return { ok: false, error: normalized.error ?? 'Invalid transport configuration.' };
+
+    configuration = normalized.configuration;
 
     const apiKey = input.apiKey === undefined ? previous?.apiKey : input.apiKey || undefined;
     try {
@@ -190,7 +206,7 @@ export class ModelCatalog implements ModelConfigurations {
     const previous = input.configuration.id
       ? await this.store.get(input.configuration.id)
       : undefined;
-    const configuration: ModelConfiguration = {
+    let configuration: ModelConfiguration = {
       contextTokens: 32768,
       outputTokens: 8192,
       local: true,
@@ -248,12 +264,30 @@ export class ModelCatalog implements ModelConfigurations {
     if (!hasValidRetries)
       return { ok: false, error: 'HTTP retries must be a nonnegative integer.' };
 
+    if (previous?.configuration.transport !== configuration.transport && input.configuration.options === undefined)
+      delete configuration.options;
+
+    const normalized = normalizeConfiguration({
+      configuration,
+      transport,
+    });
+    if (!normalized.ok || !normalized.configuration)
+      return { ok: false, error: normalized.error ?? 'Invalid transport configuration.' };
+
+    configuration = normalized.configuration;
+
     const apiKey = input.apiKey === undefined ? previous?.apiKey : input.apiKey || undefined;
     const compatible = (value: ModelConfiguration): string => {
-      const { name: _name, pricing: _pricing, revision: _revision, capacity: _capacity, retries: _retries, resourceGroup: _group, resourceCapacity: _resourceCapacity, contextHeadroom: _headroom, nativeProcessReuse: _process, nativeThreadReuse: _thread, ...execution } = value;
-      return JSON.stringify(execution);
+      const { name: _name, pricing: _pricing, revision: _revision, capacity: _capacity, retries: _retries, resourceGroup: _group, resourceCapacity: _resourceCapacity, contextHeadroom: _headroom, ...execution } = value;
+      return configurationKey(execution);
     };
-    if (previous && previous.apiKey === apiKey && compatible(previous.configuration) === compatible(configuration))
+    const prior = previous && previous.configuration.transport === configuration.transport
+      ? normalizeConfiguration({
+        configuration: previous.configuration,
+        transport,
+      }).configuration
+      : undefined;
+    if (previous && prior && previous.apiKey === apiKey && compatible(prior) === compatible(configuration))
       configuration.revision = previous.configuration.revision;
 
     // Construct before persisting so invalid endpoints do not become active settings.
@@ -261,16 +295,20 @@ export class ModelCatalog implements ModelConfigurations {
     try {
       const transportSettings = (value: ModelConfiguration): string => {
         const { name: _name, pricing: _pricing, revision: _revision, contextHeadroom: _headroom, ...settings } = value;
-        return JSON.stringify(settings);
+        return configurationKey(settings);
       };
-      const unchangedTransport = transport.reuseOnMetadataEdit && previous && previous.apiKey === apiKey && transportSettings(previous.configuration) === transportSettings(configuration);
+      const unchangedTransport = transport.reuseOnMetadataEdit && previous && prior && previous.apiKey === apiKey && transportSettings(prior) === transportSettings(configuration);
       backend = (unchangedTransport
         ? this.models.get({
           id: configuration.id,
         })?.backend
-        : undefined) ?? transport.create({
+        : undefined) ?? this.admission.bind({
         configuration,
-        apiKey,
+        defaultCapacity: transport.defaultCapacity?.(configuration) ?? 2,
+        backend: transport.create({
+          configuration,
+          apiKey,
+        }),
       });
     } catch (error) {
       const wasRejectedBeforeDispatch = isProviderFailure(error) && error.outcome === 'not-dispatched';
@@ -351,18 +389,36 @@ export class ModelCatalog implements ModelConfigurations {
 
   private async activate(id: string): Promise<void> {
     const connection = await this.store.get(id);
-    const configuration = connection?.configuration;
-    const transport = configuration && this.factories.get(configuration.transport);
-    const canActivate = configuration && transport;
-    if (!canActivate)
+    const saved = connection?.configuration;
+    const transport = saved && this.factories.get(saved.transport);
+    if (!saved || !transport || !connection)
       return;
+
+    const normalized = normalizeConfiguration({
+      configuration: saved,
+      transport,
+    });
+    if (!normalized.ok || !normalized.configuration)
+      throw new Error(normalized.error ?? 'Invalid saved transport configuration.');
+
+    const configuration = normalized.configuration;
+    const backend = this.admission.bind({
+      configuration,
+      defaultCapacity: transport.defaultCapacity?.(configuration) ?? 2,
+      backend: transport.create({
+        configuration,
+        apiKey: connection.apiKey,
+      }),
+    });
+    if (configurationKey(saved) !== configurationKey(configuration))
+      await this.store.save({
+        ...connection,
+        configuration,
+      });
 
     this.models.register({
       ...configuration,
-      backend: transport.create({
-        configuration,
-        apiKey: connection?.apiKey,
-      }),
+      backend,
     });
   }
 

@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { chromium, expect } from '@playwright/test';
 import { createServer } from 'vite';
+import { modelTransports } from '../../modules/models/transports.ts';
 import { createApplication } from '../../modules/application/create-application.ts';
 import { startApiServer } from '../../modules/api/server.ts';
 import { localPort } from '../fixtures/local-port.ts';
@@ -53,6 +54,7 @@ test(
     const app = await createApplication({
       directory: path.join(directory, 'state'),
       transports: [
+        ...modelTransports(),
         {
           id: 'fixture',
           create({ configuration }) {
@@ -355,6 +357,44 @@ test(
     await page.screenshot({
       path: 'artifacts/architecture-refactor/models-desktop.png',
     });
+    await app.modelConfigurations.save({
+      configuration: { id: 'native', name: 'Native metadata fixture', transport: 'codex', model: 'fixture' },
+    });
+    const nativeBackend = app.models.get({
+      id: 'native',
+    })!.backend;
+    await page.locator('.mantine-Paper-root').filter({
+      has: page.getByText('Native metadata fixture', {
+        exact: true,
+      }),
+    }).getByRole('button', {
+      name: 'Edit',
+      exact: true,
+    }).click();
+    await page.getByLabel('Name', {
+      exact: true,
+    }).fill('Renamed native fixture');
+    await page.getByRole('button', {
+      name: 'Advanced settings',
+      exact: true,
+    }).click();
+    await expect(page.getByLabel('Reuse native process', {
+      exact: true,
+    })).toBeChecked();
+    await expect(page.getByLabel('Reuse native conversation', {
+      exact: true,
+    })).not.toBeChecked();
+    await page.getByRole('dialog').getByRole('button', {
+      name: 'Save',
+      exact: true,
+    }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    assert.equal(app.models.get({
+      id: 'native',
+    })!.backend, nativeBackend);
+    await expect(page.getByText('Renamed native fixture', {
+      exact: true,
+    })).toBeVisible();
     await page.locator('.sidebar').getByRole('button', {
       name: 'Settings',
       exact: true,

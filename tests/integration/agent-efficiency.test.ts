@@ -10,6 +10,7 @@ import { OllamaProvider } from '../../agent/providers/ollama.ts';
 import { createApplication } from '../../modules/application/create-application.ts';
 import { ModelBackend } from '../../modules/engines/model-backend.ts';
 import { CodexBackend } from '../../modules/engines/codex-backend.ts';
+import { ModelAdmission } from '../../modules/models/admission.ts';
 import { modelTransports } from '../../modules/models/transports.ts';
 import { ModelRegistry } from '../../modules/models/model-registry.ts';
 import { conversationContext, projectContext, type ProjectionState } from '../../modules/sessions/context.ts';
@@ -403,9 +404,17 @@ test('shared resource admission serializes aliases of one physical endpoint', as
       }) + '\n');
     },
   }).find((transport) => transport.id === 'ollama')!;
-  const backends = ['one', 'two'].map((id) => factory.create({
-    configuration: { id, name: id, revision: id, transport: 'ollama', model: 'same', endpoint: 'http://127.0.0.1:1', local: true, contextTokens: 100, outputTokens: 10, capacity: 1, resourceGroup: 'gpu', resourceCapacity: 1 },
-  }));
+  const admission = new ModelAdmission();
+  const backends = ['one', 'two'].map((id) => {
+    const configuration = { id, name: id, revision: id, transport: 'ollama', model: 'same', endpoint: 'http://127.0.0.1:1', local: true, contextTokens: 100, outputTokens: 10, capacity: 1, resourceGroup: 'gpu', resourceCapacity: 1 };
+    return admission.bind({
+      configuration,
+      backend: factory.create({
+        configuration,
+      }),
+      defaultCapacity: 1,
+    });
+  });
   const pending = backends.map((backend) => backend.complete({
     requestId: 'one',
     sessionId: 'one',

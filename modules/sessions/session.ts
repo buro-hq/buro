@@ -1,3 +1,4 @@
+import type { CommandObservation } from '#shared/contracts';
 import type { ModelMessage, ModelUsage } from '../../agent/contracts/model.ts';
 
 /** A portable conversation whose identity does not change when its model changes. */
@@ -35,6 +36,7 @@ export interface SessionMessage extends Omit<ModelMessage, 'continuation'> {
   id?: string;
   modelId?: string;
   observation?: {
+    command?: CommandObservation;
     effect?: 'read' | 'write' | 'command';
     inputHash: string;
     resultHash: string;

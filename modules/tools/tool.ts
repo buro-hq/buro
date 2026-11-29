@@ -1,3 +1,4 @@
+import type { CommandObservation } from '#shared/contracts';
 import type { ToolDefinition } from '../../agent/contracts/model.ts';
 
 /** Access applies to a concrete invocation, independently of an agent's display name. */
@@ -16,6 +17,7 @@ export interface ToolResult {
   content: string;
   isError?: boolean;
   exitCode?: number;
+  command?: CommandObservation;
 }
 
 /** A tool's description and execution belong to the same independently registered module. */

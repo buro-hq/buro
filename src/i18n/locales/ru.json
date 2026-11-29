@@ -254,5 +254,7 @@
   "Evidence references": "Ссылки на результаты",
   "Reason for the next check": "Зачем нужна следующая проверка",
   "Previous checkpoints": "Предыдущие заметки",
-  "More checkpoints": "Еще заметки"
+  "More checkpoints": "Еще заметки",
+  "Reused result": "Использован сохраненный результат",
+  "Provider options": "Настройки провайдера"
 }

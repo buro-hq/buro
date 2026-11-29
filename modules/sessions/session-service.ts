@@ -76,7 +76,7 @@ export class SessionService implements Sessions {
     receipts?: ReceiptStore;
     usage?: Usage;
     projections?: RecordStore<ProjectionState>;
-    workspaceState?: (workspace: string) => Promise<string | undefined>;
+    workspaceState?: (workspace: string, signal: AbortSignal) => Promise<string | undefined>;
   }) {
     this.store = input.store;
     this.models = input.models;
@@ -296,6 +296,8 @@ export class SessionService implements Sessions {
     for (const entry of active)
       entry.controller.abort();
     await Promise.all(active.map((entry) => entry.settled));
+    if (!input.runId)
+      await this.evidence?.close();
   }
 
   /** Executes model requests and tool calls until the agent returns a result or the caller stops it. */
@@ -731,7 +733,7 @@ export class SessionService implements Sessions {
     const effect = this.tools.effect({
       name: call.name,
     });
-    const before = effect === 'read' ? await this.evidence?.snapshot(context.workspace) : undefined;
+    const before = effect === 'read' ? await this.evidence?.snapshot(context.workspace, false, context.signal) : undefined;
     const end = effect !== 'read' ? this.evidence?.begin(context.workspace) : undefined;
     let result: ToolResult;
     try {
@@ -742,12 +744,19 @@ export class SessionService implements Sessions {
         names: context.tools,
       });
     } finally { end?.(); }
-    let tree = await this.evidence?.snapshot(context.workspace);
+    const canceledEvidence = (error: unknown): undefined => {
+      if (!context.signal.aborted)
+        throw error;
+
+      return undefined;
+    };
+    let tree = await this.evidence?.snapshot(context.workspace, false, context.signal).catch(canceledEvidence);
     if (effect === 'read' && tree !== before)
       tree = undefined;
 
     const observation: NonNullable<SessionMessage['observation']> = {
       effect,
+      command: result.command,
       inputHash: observationHash([call.name, call.arguments]),
       resultHash: observationHash(result),
       tree,
@@ -756,7 +765,7 @@ export class SessionService implements Sessions {
     };
     let repeats = repeatedObservation(session.messages, observation);
     if (repeats >= 3) {
-      const fresh = await this.evidence?.snapshot(context.workspace, true);
+      const fresh = await this.evidence?.snapshot(context.workspace, true, context.signal).catch(canceledEvidence);
       if (fresh !== tree) {
         observation.tree = fresh;
         repeats = repeatedObservation(session.messages, observation);

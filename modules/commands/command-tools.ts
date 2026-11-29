@@ -60,6 +60,7 @@ export const commandTools = (input: { commands: Commands; projects: Projects }):
           content: JSON.stringify(result),
           isError: !!result.error || result.exitCode !== 0,
           exitCode: result.exitCode,
+          command: { command, exitCode: result.exitCode, failed: !!result.error || result.exitCode !== 0 },
         };
       },
     }) as Tool,

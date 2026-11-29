@@ -1,5 +1,5 @@
 import type { Agent } from '../agents/agent.ts';
-import type { LaunchPreset, PresetInput, PresetResult, UsageSummary, UsageAttempt, WorkStatePage } from '#shared/contracts';
+import type { ModelTransportInfo, LaunchPreset, PresetInput, PresetResult, UsageSummary, UsageAttempt, WorkStatePage } from '#shared/contracts';
 import type { Notification } from '../events/notifications.ts';
 import type {
   ModelConfigurationInput,
@@ -31,7 +31,7 @@ export interface ApiQueries {
   'previews.list': { params: { runId?: string }; result: Preview[] };
   'previews.get': { params: { id: string }; result: Preview | undefined };
   'deliveries.list': { params: { runId?: string }; result: Delivery[] };
-  'deliveries.publishers': { params: {}; result: { id: string; name: string }[] };
+  'deliveries.publishers': { params: {}; result: ModelTransportInfo[] };
   'tasks.list': { params: { projectId?: string }; result: Task[] };
   'tasks.get': { params: { id: string }; result: Task | undefined };
   'runs.list': { params: { projectId?: string; taskId?: string }; result: Run[] };
@@ -49,7 +49,7 @@ export interface ApiQueries {
   'activity.list': { params: { sessionId?: string; runId?: string }; result: Activity[] };
   'agents.list': { params: {}; result: Agent[] };
   'models.list': { params: {}; result: ModelConfigurationView[] };
-  'models.transports': { params: {}; result: { id: string; name: string }[] };
+  'models.transports': { params: {}; result: ModelTransportInfo[] };
   'models.discover': { params: ModelDiscoveryInput; result: ModelDiscoveryResult };
   'settings.get': { params: {}; result: ApplicationSettings };
 }

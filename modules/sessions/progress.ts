@@ -75,14 +75,14 @@ export const progressNote = (messages: SessionMessage[], limit: number): string 
       }
     }
 
-    if (observed?.effect === 'command' || ['command', 'verification_run'].includes(call.name)) {
+    if (observed?.command || observed?.effect === 'command' || ['command', 'verification_run'].includes(call.name)) {
       const key = observed?.inputHash ?? JSON.stringify([call.name, args]);
       actions.delete(key);
       actions.set(key, {
         tool: call.name,
-        commandPreview: preview(args.command),
+        commandPreview: preview(observed?.command?.command ?? args.command),
         ...status,
-        ...(result.verification ? { verification: result.verification, reused: result.reused } : {}),
+        ...(observed?.command ? { verification: observed.command.verificationId, reused: observed.command.reused, tree: observed.command.tree, unchanged: observed.command.unchanged } : result.verification ? { verification: result.verification, reused: result.reused } : {}),
         ...(nested.stderr ? { stderrPreview: preview(nested.stderr) } : {}),
       });
     }

@@ -1,8 +1,16 @@
 import type { UsageAttempt, WorkBudget, ModelPricing } from '#shared/contracts';
 import { usageCost } from './cost.ts';
 
+/** Work-wide spend includes settled cost and reservations retained for uncertain outcomes. */
+export interface BudgetAllocation {
+  requests: number;
+  allocatedCost?: number;
+  heldCost: number;
+  unknownCost: boolean;
+}
+
 /** Unknown or active calls retain their reservations; known partial buckets cannot release them. */
-export const budgetAllocation = (records: UsageAttempt[]): { requests: number; allocatedCost?: number; heldCost: number; unknownCost: boolean } => {
+export const budgetAllocation = (records: UsageAttempt[]): BudgetAllocation => {
   let allocatedCost = 0;
   let heldCost = 0;
   let unknownCost = false;

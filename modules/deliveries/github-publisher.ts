@@ -69,6 +69,7 @@ export class GitHubPublisher implements ResultPublisher {
       const tree = await captureGitTree({
         workspace,
         base: prepared.workspace.base,
+        signal: input.signal,
       });
       const options = { cwd: workspace, signal: input.signal };
       commit = (

@@ -38,7 +38,7 @@ const runOptions = launchOptions.extend({
 const presetId = z.strictObject({
   id: z.string().trim().min(1),
 });
-const configuration = z.object({
+const configuration = z.strictObject({
   id: z.string().optional(),
   name: z.string(),
   transport: z.string(),
@@ -54,8 +54,7 @@ const configuration = z.object({
   resourceGroup: z.string().trim().min(1).nullable().optional(),
   resourceCapacity: z.number().int().positive().nullable().optional(),
   contextHeadroom: z.number().min(0).max(0.75).nullable().optional(),
-  nativeProcessReuse: z.boolean().optional(),
-  nativeThreadReuse: z.boolean().optional(),
+  options: z.record(z.string(), z.unknown()).nullable().optional(),
   retries: z.number().int().nonnegative().nullable().optional(),
   sampling: z
     .object({

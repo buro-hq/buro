@@ -67,6 +67,8 @@ The test suite covers portable model streams, thinking and tool calls, feature p
 
 The [agent efficiency checkpoint](docs/AGENT-EFFICIENCY-IMPLEMENTATION-2026-11-28.md) documents stable context, usage accounting, shared verification and native process reuse.
 The [follow-up](docs/AGENT-EFFICIENCY-FOLLOWUP-2026-11-28.md) examines actual team overhead, compaction regressions and repeated solo/team measurements.
+The [architecture boundary corrections](docs/ARCHITECTURE-BOUNDARIES-2026-11-29.md) cover extension configuration, common concurrency limits, command evidence, cancellation and incremental usage accounting.
+
 The [shared-budget and continuity checkpoint](docs/WORK-CONTINUITY-2026-11-29.md) covers application admission limits, team recovery, saved progress and repeated observations.
 
 See [architecture, diagrams and comparisons](ARCHITECTURE.md), [model connections](docs/MODELS.md) and the [refactor checkpoint](docs/ARCHITECTURE-REFACTOR-2026-11-25.md). Earlier designs and workflow tests belong to the archived implementation; historical documents are under [docs/archive](docs/archive/README.md).

@@ -22,6 +22,8 @@ export interface UsageAttempt {
   scope: 'prompt' | 'native-turn' | 'unknown';
   pricing?: ModelPricing;
   reservedCost?: number;
+  /** Unmetered usage observed before this session entered the attempt ledger. */
+  priorUsage?: ModelUsage;
   context?: { bytes: number; historyMessages: number; messages: number; density: number; compacted: boolean; toolsHash: string; schemaHash: string; prefixHash: string };
   status: 'running' | 'completed' | 'failed';
   createdAt: string;

@@ -1,9 +1,25 @@
-import { execFile, spawn } from 'node:child_process';
+import { execFile, spawn, type ExecFileOptionsWithStringEncoding } from 'node:child_process';
 import fs from 'node:fs/promises';
 import { constants } from 'node:fs';
-import { promisify } from 'node:util';
 
-const exec = promisify(execFile);
+const exec = (file: string, args: string[], options: ExecFileOptionsWithStringEncoding): Promise<GitCommandResult> => new Promise((resolve, reject) => {
+  let result: GitCommandResult | undefined;
+  let failure: Error | null = null;
+  const child = execFile(file, args, {
+    ...options,
+    killSignal: 'SIGKILL',
+  }, (error, stdout, stderr) => {
+    result = { stdout, stderr };
+    failure = error;
+  });
+  // Abort may invoke execFile's callback before process exit. Join close before cleaning its index.
+  child.once('close', () => {
+    if (failure)
+      reject(failure);
+    else
+      resolve(result!);
+  });
+});
 /** Captured output from a completed local Git command. */
 export interface GitCommandResult {
   stdout: string;
@@ -131,6 +147,7 @@ export const safeGit = async (args: string[], options: Options): Promise<GitComm
         cwd: options.cwd,
         env,
         signal: options.signal,
+        killSignal: 'SIGKILL',
         timeout: options.timeout,
         stdio: ['ignore', destination.fd, 'pipe'],
       });

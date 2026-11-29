@@ -70,6 +70,43 @@ test('reported usage releases unused reservation and cannot reprice its original
   assert.equal(summary.budget!.heldCost, 0.02);
 });
 
+test('a failed durable write cannot admit spend by releasing a cached reservation', async (t) => {
+  const f = metering(t);
+  const save = f.store.save.bind(f.store);
+  let fail = true;
+  f.store.save = async (row) => {
+    if (fail)
+      throw new Error('Fixture storage failure');
+
+    return save(row);
+  };
+  await assert.rejects(f.service.record(attempt('one'), reserve), /storage failure/);
+  assert.equal((await f.service.summary({
+    runId: 'run',
+  })).budget!.requests, 0);
+  fail = false;
+  await f.service.record(attempt('one'), reserve);
+  fail = true;
+  await assert.rejects(f.service.record({
+    ...attempt('one'),
+    status: 'completed',
+    usage: { inputTokens: 1, outputTokens: 1 },
+  }), /storage failure/);
+  fail = false;
+  assert.equal((await f.service.summary({
+    runId: 'run',
+  })).budget!.heldCost, 0.02);
+  await assert.rejects(f.service.record(attempt('two'), reserve), /shared dollar budget/);
+  await f.service.record({
+    ...attempt('one'),
+    status: 'completed',
+    usage: { inputTokens: 1, outputTokens: 1 },
+  });
+  assert.equal((await f.service.summary({
+    runId: 'run',
+  })).budget!.heldCost, 0);
+});
+
 test('linked successors and sibling attempts share the same admission count', async (t) => {
   const runs = [run(), run('second', 'run'), run('sibling', 'run')];
   for (const current of runs)

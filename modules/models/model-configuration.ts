@@ -1,4 +1,4 @@
-import type { ModelPricing } from '#shared/contracts';
+import type { ModelPricing, ModelTransportInfo } from '#shared/contracts';
 export type { ModelPricing } from '#shared/contracts';
 import type { ModelSamplingSettings } from '../../agent/providers/sampling.ts';
 import type { SessionBackend } from '../engines/backend.ts';
@@ -23,8 +23,7 @@ export interface ModelConfiguration {
   resourceGroup?: string;
   resourceCapacity?: number;
   contextHeadroom?: number;
-  nativeProcessReuse?: boolean;
-  nativeThreadReuse?: boolean;
+  options?: Record<string, unknown>;
   retries?: number;
   pricing?: ModelPricing;
   revision: string;
@@ -43,8 +42,21 @@ export interface ModelTransport {
   name?: string;
   /** Allows retaining the existing backend for name, price or context-view edits only. */
   reuseOnMetadataEdit?: boolean;
+  /** Declares provider-owned public settings for a generic editor. */
+  optionsSchema?: Record<string, unknown>;
+  /** Validates and normalizes effective settings, including migrations owned by this transport. */
+  normalize?(configuration: ModelConfiguration): TransportConfigurationResult;
+  /** Supplies a connection default; explicit capacity always takes precedence. */
+  defaultCapacity?(configuration: ModelConfiguration): number;
   /** Constructs a transport with its own credential resolver. */
   create(input: { configuration: ModelConfiguration; apiKey?: string; purpose?: 'catalogue' }): SessionBackend;
+}
+
+/** An expected configuration rejection stays separate from an adapter construction failure. */
+export interface TransportConfigurationResult {
+  ok: boolean;
+  configuration?: ModelConfiguration;
+  error?: string;
 }
 
 /** Safe connection metadata, including availability without credentials. */
@@ -57,7 +69,7 @@ export interface ModelConfigurationView extends ModelConfiguration {
 export type ModelConfigurationDraft = Partial<
   Omit<
     ModelConfiguration,
-    'revision' | 'capacity' | 'retries' | 'reasoningEffort' | 'reasoningBudgetTokens' | 'sampling' | 'pricing' | 'resourceGroup' | 'resourceCapacity' | 'contextHeadroom'
+    'revision' | 'capacity' | 'retries' | 'reasoningEffort' | 'reasoningBudgetTokens' | 'sampling' | 'pricing' | 'resourceGroup' | 'resourceCapacity' | 'contextHeadroom' | 'options'
   >
 > & {
   capacity?: number | null;
@@ -69,6 +81,7 @@ export type ModelConfigurationDraft = Partial<
   resourceGroup?: string | null;
   resourceCapacity?: number | null;
   contextHeadroom?: number | null;
+  options?: Record<string, unknown> | null;
 };
 
 /** Editable connection settings with working defaults. */
@@ -101,7 +114,7 @@ export interface ModelDiscoveryResult {
 /** Public configuration API, separate from inference routing. */
 export interface ModelConfigurations {
   /** Lists registered implementations without constructing or contacting them. */
-  transports(): { id: string; name: string }[];
+  transports(): ModelTransportInfo[];
   /** Reads safe settings. */
   list(): Promise<ModelConfigurationView[]>;
   /** Saves settings and optionally replaces a private credential. */

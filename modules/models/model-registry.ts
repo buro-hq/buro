@@ -1,6 +1,7 @@
 import type { ModelMessage } from '../../agent/contracts/model.ts';
 import type { RecordStore } from '../storage/record-store.ts';
 import type { AdapterState, Model, ModelInfo, Models } from './model.ts';
+import { backendOwner } from './admission.ts';
 
 /** Owns available models; callers explicitly select a model for a session or turn. */
 export class ModelRegistry implements Models {
@@ -73,12 +74,12 @@ export class ModelRegistry implements Models {
     const model: Model = { id, name, backend, model: modelId, contextTokens, outputTokens, pricing: structuredClone(pricing), contextHeadroom };
     const previous = this.models.get(model.id)?.backend;
     backend.activate?.();
-    if (previous !== backend && ![...this.models.values()].some((other) => other.id !== id && other.backend === previous))
+    if (previous && backendOwner(previous) !== backendOwner(backend) && ![...this.models.values()].some((other) => other.id !== id && backendOwner(other.backend) === backendOwner(previous)))
       previous?.retire?.();
 
     this.models.set(model.id, model);
     if (backend.close)
-      this.backends.add(backend);
+      this.backends.add(backendOwner(backend));
 
     if (!this.defaultId || selected)
       this.defaultId = model.id;
@@ -120,7 +121,7 @@ export class ModelRegistry implements Models {
   remove(input: { id: string }): void {
     const backend = this.models.get(input.id)?.backend;
     this.models.delete(input.id);
-    if (backend && ![...this.models.values()].some((model) => model.backend === backend))
+    if (backend && ![...this.models.values()].some((model) => backendOwner(model.backend) === backendOwner(backend)))
       backend.retire?.();
 
     if (this.defaultId === input.id)

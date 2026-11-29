@@ -80,6 +80,7 @@ export class GitWorkspaces implements Workspaces {
             const tree = await captureGitTree({
               workspace: workspace.path,
               base,
+              signal: input.signal,
             });
             const initialTree = (
               await safeGit(['rev-parse', `${base}^{tree}`], {

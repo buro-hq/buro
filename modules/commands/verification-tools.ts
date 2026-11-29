@@ -47,6 +47,7 @@ export const verificationTools = (input: {
     tree: await captureGitTree({
       workspace: context.workspace,
       base: 'HEAD',
+      signal: context.signal,
     }),
     environment: await environment(context.workspace),
   });
@@ -106,7 +107,7 @@ export const verificationTools = (input: {
         const id = hash(JSON.stringify([before, command]));
         const saved = args.reuse === true ? await input.store.get(id) : undefined;
         if (saved)
-          return { ...saved.result, content: JSON.stringify({
+          return { ...saved.result, command: { command, exitCode: saved.result.exitCode, failed: !!saved.result.isError, verificationId: id, reused: true, tree: saved.tree, unchanged: true }, content: JSON.stringify({
             verification: id,
             reused: true,
             tree: saved.tree,
@@ -140,7 +141,7 @@ export const verificationTools = (input: {
             createdAt: new Date().toISOString(),
           });
 
-        return { ...result, content: JSON.stringify({
+        return { ...result, command: { command, exitCode: result.exitCode, failed: !!result.isError, verificationId: id, reused: false, tree: before.tree, unchanged }, content: JSON.stringify({
           verification: id,
           reused: false,
           unchanged,

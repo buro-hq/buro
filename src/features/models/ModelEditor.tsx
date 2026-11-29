@@ -12,6 +12,7 @@ import {
   TextInput,
 } from '@mantine/core';
 import { useState, type ReactElement } from 'react';
+import { TransportOptions } from './transport-options.tsx';
 import type { ModelPricing } from '#shared/contracts';
 import type { AvailableModel } from '../../../agent/contracts/model.ts';
 import type {
@@ -51,8 +52,7 @@ export const ModelEditor = (input: {
   const [resourceGroup, setResourceGroup] = useState(connection?.resourceGroup ?? '');
   const [resourceCapacity, setResourceCapacity] = useState<string | number>(connection?.resourceCapacity ?? '');
   const [headroom, setHeadroom] = useState<string | number>((connection?.contextHeadroom ?? 0.25) * 100);
-  const [nativeProcessReuse, setNativeProcessReuse] = useState(connection?.nativeProcessReuse ?? true);
-  const [nativeThreadReuse, setNativeThreadReuse] = useState(connection?.nativeThreadReuse ?? false);
+  const [options, setOptions] = useState(JSON.stringify(connection?.options ?? {}, null, 2));
   const [pricing, setPricing] = useState<ModelPricing>(connection?.pricing ?? {});
   const [advanced, setAdvanced] = useState(false);
   const [asDefault, setAsDefault] = useState(false);
@@ -73,8 +73,7 @@ export const ModelEditor = (input: {
     resourceGroup: resourceGroup.trim() || null,
     resourceCapacity: resourceCapacity === '' ? null : Number(resourceCapacity),
     contextHeadroom: headroom === '' ? null : Number(headroom) / 100,
-    nativeProcessReuse,
-    nativeThreadReuse,
+    options: JSON.parse(options) as Record<string, unknown>,
     pricing: Object.keys(pricing).length ? pricing : null,
   });
   const credential = () => (removeKey ? null : key || undefined);
@@ -121,6 +120,7 @@ export const ModelEditor = (input: {
           onChange={(value) => {
             if (value) {
               setTransport(value);
+              setOptions('{}');
               setCatalogue([]);
             }
           }}
@@ -240,12 +240,7 @@ export const ModelEditor = (input: {
             <TextInput label={t('Shared resource group')} description={t('Connections in this group share one request limit.')} value={resourceGroup} onChange={(event) => setResourceGroup(event.currentTarget.value)} />
             <NumberInput label={t('Shared resource capacity')} value={resourceCapacity} onChange={setResourceCapacity} min={1} allowDecimal={false} />
             <NumberInput label={t('Context reserve (%)')} description={t('Space left after shortening a full conversation.')} value={headroom} onChange={setHeadroom} min={0} max={75} />
-            {transport === 'codex' && (
-              <>
-                <Checkbox label={t('Reuse native process')} checked={nativeProcessReuse} onChange={(event) => setNativeProcessReuse(event.currentTarget.checked)} />
-                <Checkbox label={t('Reuse native conversation')} description={t('Continue compatible in-memory threads; changed history starts a fresh thread.')} checked={nativeThreadReuse} onChange={(event) => setNativeThreadReuse(event.currentTarget.checked)} />
-              </>
-            )}
+            <TransportOptions schema={transports.data?.find((item) => item.id === transport)?.optionsSchema} value={options} onChange={setOptions} />
             {([
               ['inputPerMillion', 'Input price (USD per million tokens)'],
               ['cachedInputPerMillion', 'Cached input price (USD per million tokens)'],

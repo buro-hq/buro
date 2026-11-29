@@ -50,12 +50,10 @@ export class RunService implements Runs {
   }
 
   /** Lists attempts, optionally restricted to one task or project. */
-  async list(input: { taskId?: string; projectId?: string } = {}): Promise<Run[]> {
-    return (await this.store.list()).filter(
-      (run) =>
-        (!input.taskId || run.taskId === input.taskId) &&
-        (!input.projectId || run.projectId === input.projectId),
-    );
+  async list(input: { taskId?: string; projectId?: string; budgetRootId?: string } = {}): Promise<Run[]> {
+    return this.store.list({
+      where: Object.fromEntries(Object.entries(input).filter(([, value]) => value !== undefined)),
+    });
   }
 
   /** Returns one attempt, independently of the task's current contents. */

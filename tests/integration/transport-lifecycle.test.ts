@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
+import { ModelAdmission } from '../../modules/models/admission.ts';
 import { modelTransports } from '../../modules/models/transports.ts';
 import { CodexBackend } from '../../modules/engines/codex-backend.ts';
 import { ModelRegistry } from '../../modules/models/model-registry.ts';
@@ -40,6 +41,7 @@ const configuration = (id: string): ModelConfiguration => ({
 
 test('removing one model alias does not retire a backend still owned by another alias', async () => {
   const models = new ModelRegistry();
+  const admission = new ModelAdmission();
   let retired = 0;
   let closed = 0;
   const backend = {
@@ -53,7 +55,11 @@ test('removing one model alias does not retire a backend still owned by another 
     models.register({
       id,
       name: id,
-      backend,
+      backend: admission.bind({
+        configuration: configuration(id),
+        backend,
+        defaultCapacity: 1,
+      }),
       model: 'fixture',
       contextTokens: 8192,
       outputTokens: 100,
@@ -99,7 +105,18 @@ const admissionFixture = () => {
       }) + '\n');
     },
   }).find((transport) => transport.id === 'ollama')!;
-  return { factory, blocked, entered, peak: () => peak };
+  const admission = new ModelAdmission();
+  const admitted = { ...factory, create(input: Parameters<typeof factory.create>[0]) {
+    const backend = factory.create(input);
+    return input.purpose === 'catalogue'
+      ? backend
+      : admission.bind({
+          configuration: input.configuration,
+          backend,
+          defaultCapacity: 1,
+        });
+  } };
+  return { factory: admitted, blocked, entered, peak: () => peak };
 };
 
 test('replacing a connection preserves admission while the previous backend is busy', async () => {

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { ToolResult } from '../tools/tool.ts';
 import type { ReviewSettings, RunReview, ReviewCommand } from '#shared/contracts';
 import type { SessionResult, Sessions } from '../sessions/session.ts';
 import type { ActivityHistory } from '../sessions/activity.ts';
@@ -41,7 +42,7 @@ const instructions = [
   'Independently review the actual task result in this workspace.',
   'The implementation summary is a claim, not proof. Inspect the changed files against the supplied base commit.',
   'Run appropriate repository checks when useful and report observed results honestly.',
-  'Review source without changing it; build and test artifacts are allowed. Do not publish or apply changes to the source project.',
+  'You may fix confirmed issues within the original task scope in this isolated workspace when write access permits. Explain your changes and check the resulting files; checks from before later edits do not prove the final result. Do not publish or apply changes to the source project.',
   'Report only actionable correctness, regression, code-quality or architecture problems within the task scope.',
   'Distinguish confirmed defects from optional preferences. Do not demand speculative abstractions, extra roles or defensive checks without a concrete need.',
   'Use an empty findings list when there is no actionable issue. Never invent findings to fill a quota.',
@@ -69,15 +70,11 @@ const commands = async (input: {
     runId: input.runId,
   });
   return observations.flatMap((entry) => {
-    const { call, result } = entry.data as {
-      call?: { name?: string; arguments?: { command?: string } };
-      result?: { isError?: boolean; exitCode?: number };
-    };
-    const isCommand = call?.name === 'command' || call?.name === 'command_read';
-    if (!descendants.has(entry.sessionId) || entry.type !== 'tool.completed' || !isCommand || !call?.arguments?.command)
+    const { result } = entry.data as { result?: ToolResult };
+    if (!descendants.has(entry.sessionId) || entry.type !== 'tool.completed' || !result?.command)
       return [];
 
-    return [{ command: call.arguments.command, exitCode: result?.exitCode, failed: result?.isError === true }];
+    return [structuredClone(result.command)];
   });
 };
 

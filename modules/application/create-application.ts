@@ -144,7 +144,8 @@ const composeApplication = async (scope: {
     receipts,
     usage,
     projections: storage.records('context-projections'),
-    workspaceState: (workspace) => captureGitTree({
+    workspaceState: (workspace, signal) => captureGitTree({
+      signal,
       workspace,
       base: 'HEAD',
     }),
@@ -194,7 +195,9 @@ const composeApplication = async (scope: {
   ])
     tools.register(tool);
   const runs: RunService = new RunService({
-    store: storage.records('runs'),
+    store: storage.records('runs', {
+      indexes: [['budgetRootId'], ['taskId'], ['projectId']],
+    }),
     tasks,
     projects,
     sessions,

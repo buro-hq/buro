@@ -254,5 +254,7 @@
   "Evidence references": "Evidence references",
   "Reason for the next check": "Reason for the next check",
   "Previous checkpoints": "Previous checkpoints",
-  "More checkpoints": "More checkpoints"
+  "More checkpoints": "More checkpoints",
+  "Reused result": "Reused result",
+  "Provider options": "Provider options"
 }

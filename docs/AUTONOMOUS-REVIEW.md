@@ -47,7 +47,7 @@ The shipped setting is opt-in and includes two editable participant descriptions
 
 Settings exposes the team editor, models, focus instructions and optional round count. Goal run options can inherit, enable or disable review and override the team. The run detail has an Automatic review tab with each session's findings, observed commands and a link to its conversation.
 
-`Run.review` stores the configuration snapshot, cycle status and reports. Actual command receipts are collected from the reviewer and its descendant sessions. They remain separate from the model's own summary. A successful command is not automatically labeled a passing test: reviewers must interpret it against the task.
+`Run.review` stores the configuration snapshot, cycle status and reports. Actual command observations are collected from the reviewer and its descendant sessions independently of tool names. Verification observations include the captured tree and distinguish explicit reuse from a fresh command. Reviewers may fix confirmed issues within the original scope when write access permits, and must check the resulting files after changes. They remain separate from the model's own summary. A successful command is not automatically labeled a passing test: reviewers must interpret it against the task.
 
 Review sessions inherit workspace access. Their default instructions request source inspection without source edits while allowing build/test artifacts. Read-only runs stay read-only; findings are reported without attempting corrections.
 

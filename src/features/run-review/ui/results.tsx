@@ -58,7 +58,7 @@ export const ReviewResults = ({ review, onSession }: ReviewResultsProps): ReactE
                     <div key={index}>
                       <pre className="feature-pre">{command.command}</pre>
                       <Text size="xs" c={command.failed ? 'red' : 'dimmed'}>
-                        {command.failed ? t('Failed') : t('Finished')}
+                        {command.failed ? t('Failed') : command.reused ? t('Reused result') : t('Finished')}
                         {command.exitCode !== undefined ? ` · ${t('Exit code')}: ${command.exitCode}` : ''}
                       </Text>
                     </div>

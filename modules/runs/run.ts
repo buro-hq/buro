@@ -42,7 +42,7 @@ export interface RunResult {
 /** Each attempt has its own identity, files and conversation. */
 export interface Runs {
   /** Lists attempts by task or project. */
-  list(input?: { taskId?: string; projectId?: string }): Promise<Run[]>;
+  list(input?: { taskId?: string; projectId?: string; budgetRootId?: string }): Promise<Run[]>;
   /** Returns a saved attempt. */
   get(input: { id: string }): Promise<Run | undefined>;
   /** Starts independent work. */

@@ -1,3 +1,5 @@
+import type { CommandObservation } from './command.ts';
+
 /** A configurable independent reviewer; names do not grant special behavior or permissions. */
 export interface ReviewParticipant {
   name: string;
@@ -22,11 +24,7 @@ export interface ReviewFinding {
 }
 
 /** Actual command observations, separate from a reviewer's claims about verification. */
-export interface ReviewCommand {
-  command: string;
-  exitCode?: number;
-  failed: boolean;
-}
+export interface ReviewCommand extends CommandObservation {}
 
 /** One independent session's persisted result within a review round. */
 export interface RunReview {
