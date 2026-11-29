@@ -145,3 +145,23 @@ test('completion comparison is paired and stays free until immutable arms and li
     cwd: os.tmpdir(),
   }), /Immutable source, baseline and candidate/);
 });
+
+test('local RTX validation plans bounded solo/team work and refuses incomplete or public live targets', async () => {
+  const script = fileURLToPath(new URL('../../tooling/research/rtx-validation.mjs', import.meta.url));
+  const exec = promisify(execFile);
+  const { stdout } = await exec(process.execPath, [script], {
+    cwd: os.tmpdir(),
+  });
+  const result = JSON.parse(stdout);
+  assert.equal(result.live, false);
+  assert.deepEqual(result.plan.map((entry: { mode: string }) => entry.mode), ['solo', 'team']);
+  assert.equal(result.protocol.physicalRequestLimit, result.protocol.sharedRequestLimit * 2 + 3);
+  assert.equal(result.protocol.retries, 0);
+  assert.equal(result.protocol.capacity, 1);
+  await assert.rejects(exec(process.execPath, [script, '--live'], {
+    cwd: os.tmpdir(),
+  }), /Immutable source and runtime/);
+  await assert.rejects(exec(process.execPath, [script, '--live', '--source=HEAD', '--revision=HEAD', '--endpoint=https://example.invalid', '--model=fixture'], {
+    cwd: os.tmpdir(),
+  }), /explicit private IPv4 HTTP root endpoint/);
+});
