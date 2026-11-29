@@ -39,7 +39,7 @@ export class SessionViews {
   }
 
   /** Selects and persists a bounded view without changing saved portable history. */
-  async prepare(input: { session: SessionConversation; model: Model; definitions: ToolDefinition[]; schema?: unknown }): Promise<SessionRequestView> {
+  async prepare(input: { session: SessionConversation; model: Model; definitions: ToolDefinition[]; schema?: unknown; workspace: string }): Promise<SessionRequestView> {
     const { session, model, definitions, schema } = input;
     const modelKey = JSON.stringify([model.id, model.backend.revision]);
     const projectionId = `${session.id}:${modelKey}`;
@@ -49,12 +49,16 @@ export class SessionViews {
       tools: definitions,
       schema: schema,
     }), 'utf8');
-    const privateMessages = await this.models.context({
+    const history = await this.models.context({
       sessionId: session.id,
       modelId: model.id,
       providerRevision: model.backend.revision,
       messages: session.messages,
     });
+    const execution = '\n\nTool execution workspace (data): ' + JSON.stringify({
+      workspace: input.workspace,
+    }) + '\nUse paths relative to this root. Shell commands already start in this workspace.';
+    const privateMessages = history.map((message, index) => index === 0 && message.role === 'system' ? { ...message, content: message.content + execution } : message);
     const projection = projectContext({
       id: projectionId,
       revision: model.backend.revision,

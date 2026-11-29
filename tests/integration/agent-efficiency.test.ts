@@ -46,6 +46,44 @@ const fixture = async (t: { after(callback: () => Promise<void>): void }, comple
   return result;
 };
 
+test('tool workspace is explicit and stable within a turn and refreshes without rewriting saved history', async (t) => {
+  const headers: string[] = [];
+  const f = await fixture(t, async (request) => {
+    headers.push(request.messages.find((message) => message.role === 'system')!.content);
+    return request.messages.some((message) => message.role === 'tool')
+      ? reply()
+      : { model: 'fixture', finish: 'tools', message: { role: 'assistant', content: '', toolCalls: [{ id: 'location', name: 'location', arguments: {} }] } };
+  });
+  f.app.tools.register({
+    effect: 'read',
+    definition: { name: 'location', description: 'Observe the fixture workspace.', parameters: {} },
+    async execute() { return { content: 'Observed' }; },
+  });
+  const session = await f.app.sessions.create();
+  const other = path.join(f.directory, 'other-workspace');
+  await fs.mkdir(other);
+  for (const workspace of [f.directory, other])
+    assert.equal((await f.app.sessions.run({
+      sessionId: session.sessionId,
+      input: 'Inspect the workspace.',
+      workspace,
+      tools: ['location'],
+    })).ok, true);
+
+  assert.equal(headers.length, 3);
+  assert.equal(headers[0], headers[1]);
+  assert.ok(headers[0].includes(JSON.stringify({
+    workspace: f.directory,
+  })));
+  assert.ok(headers[2].includes(JSON.stringify({
+    workspace: other,
+  })));
+  assert.notEqual(headers[1], headers[2]);
+  assert.equal(JSON.stringify(await f.app.sessions.history({
+    sessionId: session.sessionId,
+  })).includes('Tool execution workspace'), false);
+});
+
 test('copied history retains receipt access and compatible private continuation without granting unrelated access', async (t) => {
   let continuationSeen = false;
   const f = await fixture(t, async (request) => {

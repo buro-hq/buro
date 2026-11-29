@@ -36,6 +36,7 @@ export class SessionModelTurn {
       model,
       definitions,
       schema,
+      workspace: context.workspace,
     });
     let callbacks: Promise<void> = Promise.resolve();
     let observedAttempts = false;
