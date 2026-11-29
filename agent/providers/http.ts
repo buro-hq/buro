@@ -329,6 +329,17 @@ export const parseJSON = (value: string): unknown => {
     throw failure('MODEL_INVALID_RESPONSE', 'The model returned malformed JSON or tool arguments.');
   }
 };
+/** Keeps a cut-off proposal opaque so callers can discard it using the length terminal. */
+export const toolArguments = (value: string, truncated: boolean): unknown => {
+  try {
+    return parseJSON(value);
+  } catch (error) {
+    if (truncated)
+      return value;
+
+    throw error;
+  }
+};
 /** Yields complete SSE data frames, preserving request cancellation and stream failures. */
 export const sse = async function* (response: Response, onProgress: () => void, maxBytes?: number): AsyncGenerator<string> {
   let data: string[] = [];

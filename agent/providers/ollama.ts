@@ -8,6 +8,7 @@ import {
   lines,
   object,
   parseJSON,
+  toolArguments,
   request,
   tokenCount,
   type HttpOptions,
@@ -269,7 +270,7 @@ export class OllamaProvider implements ModelProvider {
           return {
             id: `${input.requestId}:call:${index}`,
             name: call.name,
-            arguments: call.fragments ? parseJSON(call.fragments) : (call.args ?? {}),
+            arguments: call.fragments ? toolArguments(call.fragments, reason === 'length') : (call.args ?? {}),
           };
         });
       const hasCalls = toolCalls.length > 0;

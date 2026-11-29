@@ -7,6 +7,7 @@ import {
   json,
   object,
   parseJSON,
+  toolArguments,
   request,
   sse,
   tokenCount,
@@ -295,7 +296,7 @@ export class OpenAICompatibleProvider implements ModelProvider {
               'An incomplete streamed tool call was returned.',
             );
 
-          return { id: call.id, name: call.name, arguments: parseJSON(call.arguments || '{}') };
+          return { id: call.id, name: call.name, arguments: toolArguments(call.arguments || '{}', finish === 'length') };
         });
       const hasCalls = toolCalls.length > 0;
       const hasAnswer = Boolean(content.trim());
