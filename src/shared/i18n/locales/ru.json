@@ -256,5 +256,14 @@
   "Previous checkpoints": "Предыдущие заметки",
   "More checkpoints": "Еще заметки",
   "Reused result": "Использован сохраненный результат",
-  "Provider options": "Настройки провайдера"
+  "Provider options": "Настройки провайдера",
+  "Research project": "Исследовать проект",
+  "Research assignment": "Задача исследования",
+  "Start research": "Начать исследование",
+  "Explore architecture and existing checks with read-only source access. Review the result before saving it as project context.": "Изучение архитектуры и доступных проверок без изменения исходников. Проверьте результат перед сохранением в контекст проекта.",
+  "Save as project context": "Сохранить в контекст проекта",
+  "Review and edit these notes. They will be available as a project material for future goals; they are a snapshot, not proof of current behavior.": "Проверьте и отредактируйте заметки. Они будут доступны как материал проекта для следующих задач. Это снимок состояния, актуальность которого нужно проверять.",
+  "Project notes": "Заметки о проекте",
+  "Save context": "Сохранить контекст",
+  "Context saved": "Контекст сохранен"
 }

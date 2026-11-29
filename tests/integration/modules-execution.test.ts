@@ -944,6 +944,7 @@ test('a run instructions override applies only to the main session while the sha
     rootRequests++;
     if (rootRequests === 1) {
       assert.ok(input.messages[0].content.includes('Main-only role'));
+      assert.ok(input.messages[0].content.includes('<session_instructions>\nMain-only role\n</session_instructions>'));
       assert.ok(input.messages[0].content.includes('<work_policy>\nShared policy\n</work_policy>'));
       return tool('session_start', {
         input: 'Summarize the task',
@@ -967,6 +968,7 @@ test('a run instructions override applies only to the main session while the sha
       const system = input.messages[0].content;
       assert.ok(system.includes('<work_policy>\nShared policy\n</work_policy>'));
       assert.ok(system.includes('Helper rules.'));
+      assert.ok(system.includes('<session_instructions>\nHelper rules.\n</session_instructions>'));
       assert.ok(!system.includes('Main-only role'));
       return tool('session_start', {
         input: 'Draft a line',

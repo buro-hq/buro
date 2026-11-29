@@ -13,6 +13,7 @@ import { getFormattingLocale, t } from '@/shared/i18n';
 import { DeliveriesPanel } from '@/features/publish-run';
 import { PreviewsPanel } from '@/features/run-preview';
 import { SessionView } from '@/features/session-history';
+import { SaveProjectContext } from '@/features/save-project-context';
 
 const fileStatusLabels: Record<string, string> = {
   A: 'Added',
@@ -220,6 +221,7 @@ export const RunDetail = (input: {
           </Text>
           {sessions.data && <UsageSummary run={run.data} sessions={sessions.data} usage={usage.data} />}
           {run.data.result && <pre className="feature-pre">{run.data.result}</pre>}
+          <SaveProjectContext key={run.data.id} run={run.data} />
         </Paper>
       )}
       <Tabs value={tab} onChange={setTab}>

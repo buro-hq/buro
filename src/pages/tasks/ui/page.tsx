@@ -17,6 +17,7 @@ import { ErrorNotice, Panel, QueryFeedback } from '@/shared/ui';
 import { useApiQuery, useApplication } from '@/shared/api';
 import { t } from '@/shared/i18n';
 import { TaskEditor } from '@/features/edit-task';
+import { ResearchProject } from '@/features/research-project';
 
 /** Owns task editing and explicit run options; it never reconstructs server state from events. */
 export const TasksPage = (input: { projectId: string; onRun(id: string): void }): ReactElement => {
@@ -50,7 +51,7 @@ export const TasksPage = (input: { projectId: string; onRun(id: string): void })
     <Panel
       title={t('Goals')}
       description={t('Describe the result. The agent chooses its tools and collaborators.')}
-      aside={<Button onClick={() => setEditor({})}>{t('New goal')}</Button>}
+      aside={<Group><ResearchProject projectId={input.projectId} options={options} onRun={input.onRun} /><Button onClick={() => setEditor({})}>{t('New goal')}</Button></Group>}
     >
       <Stack>
         <PresetSelector

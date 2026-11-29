@@ -256,5 +256,14 @@
   "Previous checkpoints": "Previous checkpoints",
   "More checkpoints": "More checkpoints",
   "Reused result": "Reused result",
-  "Provider options": "Provider options"
+  "Provider options": "Provider options",
+  "Research project": "Research project",
+  "Research assignment": "Research assignment",
+  "Start research": "Start research",
+  "Explore architecture and existing checks with read-only source access. Review the result before saving it as project context.": "Explore architecture and existing checks with read-only source access. Review the result before saving it as project context.",
+  "Save as project context": "Save as project context",
+  "Review and edit these notes. They will be available as a project material for future goals; they are a snapshot, not proof of current behavior.": "Review and edit these notes. They will be available as a project material for future goals; they are a snapshot, not proof of current behavior.",
+  "Project notes": "Project notes",
+  "Save context": "Save context",
+  "Context saved": "Context saved"
 }
