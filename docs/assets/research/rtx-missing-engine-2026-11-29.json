@@ -1,0 +1,97 @@
+{
+  "sourceRevision": "cafb29cd446e783ac950a0eabab7d589d3df431d",
+  "runtimeRevision": "d4b948690e6f182ba9b1ddff2bd819780275a7bf",
+  "scriptHash": "44ee42dcbefa2a312f5a0dc8c756c3e6527b642746db286a865b61d74e91a502",
+  "protocol": {
+    "contextTokens": 32768,
+    "outputTokens": 4096,
+    "thinking": true,
+    "sharedRequestLimit": 20,
+    "physicalRequestLimit": 43,
+    "timeoutSeconds": 480,
+    "retries": 0,
+    "capacity": 1
+  },
+  "plan": [
+    {
+      "label": "connection-admission-solo",
+      "mode": "solo"
+    },
+    {
+      "label": "connection-admission-team",
+      "mode": "team"
+    }
+  ],
+  "model": {
+    "id": "gemma4:12b",
+    "transport": "ollama",
+    "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "size": 8021618941,
+    "details": {
+      "parent_model": "imatrix-20260927-12b/model-q4_K_M.gguf",
+      "format": "gguf",
+      "family": "gemma4",
+      "families": [
+        "gemma4"
+      ],
+      "parameter_size": "11.9B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 3840,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "audio",
+      "tools",
+      "thinking"
+    ],
+    "initialLoadedModels": []
+  },
+  "controls": [
+    {
+      "name": "source-types",
+      "passed": true
+    },
+    {
+      "name": "fixed-source",
+      "passed": true
+    },
+    {
+      "name": "regressed-source",
+      "passed": false
+    }
+  ],
+  "preflight": {},
+  "cases": [],
+  "observedRequests": 1,
+  "unknownUsageRequests": 1,
+  "incompleteRequests": 0,
+  "requests": [
+    {
+      "sequence": 1,
+      "label": "preflight",
+      "model": "gemma4:12b",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 541,
+      "status": "failed",
+      "httpStatus": 500,
+      "headerSeconds": 0.46280812499999957,
+      "wallSeconds": 0.4709746249999998,
+      "failureCode": "MODEL_UNAVAILABLE",
+      "outcome": "unknown"
+    }
+  ],
+  "limitations": [
+    "One controlled repository regression, one solo and one one-helper run; no general model ranking.",
+    "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+    "No direct NVIDIA telemetry is available through the model API.",
+    "No native process-reuse claim follows from a portable HTTP transport.",
+    "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+    "The runtime and task match the preceding cloud study, but hardware, model and wall deadline differ."
+  ],
+  "summaryScriptHash": "67d16b54e69cba12d808459b9e94a7d4ae85d464b92847bfe226420016df4ff9"
+}

@@ -1,0 +1,180 @@
+{
+  "sourceRevision": "cafb29cd446e783ac950a0eabab7d589d3df431d",
+  "runtimeRevision": "d4b948690e6f182ba9b1ddff2bd819780275a7bf",
+  "scriptHash": "c66c4d74a9851d88e231bf24ded5e4e0cd1ac1383ec7d3d606e4621d57a29dd9",
+  "protocol": {
+    "contextTokens": 32768,
+    "outputTokens": 4096,
+    "thinking": true,
+    "sharedRequestLimit": 20,
+    "physicalRequestLimit": 43,
+    "timeoutSeconds": 480,
+    "retries": 0,
+    "capacity": 1
+  },
+  "plan": [
+    {
+      "label": "connection-admission-solo",
+      "mode": "solo"
+    },
+    {
+      "label": "connection-admission-team",
+      "mode": "team"
+    }
+  ],
+  "model": {
+    "id": "gemma4:12b",
+    "transport": "ollama",
+    "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "size": 8021618941,
+    "details": {
+      "parent_model": "imatrix-20260927-12b/model-q4_K_M.gguf",
+      "format": "gguf",
+      "family": "gemma4",
+      "families": [
+        "gemma4"
+      ],
+      "parameter_size": "11.9B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 3840,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "audio",
+      "tools",
+      "thinking"
+    ],
+    "initialLoadedModels": []
+  },
+  "controls": [
+    {
+      "name": "source-types",
+      "passed": true
+    },
+    {
+      "name": "fixed-source",
+      "passed": true
+    },
+    {
+      "name": "regressed-source",
+      "passed": false
+    }
+  ],
+  "preflight": {
+    "toolCallPassed": true,
+    "followUpPassed": true,
+    "cancellation": {
+      "passed": true,
+      "firstDataSeconds": 1.6872081670000043,
+      "elapsedSeconds": 1.858823875000002,
+      "code": "MODEL_ABORTED"
+    },
+    "loadedAfterProbe": [
+      {
+        "name": "gemma4:12b",
+        "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+        "size": 6768149133,
+        "size_vram": 0,
+        "context_length": 32768,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "cases": [],
+  "observedRequests": 4,
+  "unknownUsageRequests": 2,
+  "incompleteRequests": 1,
+  "requests": [
+    {
+      "sequence": 1,
+      "label": "preflight",
+      "model": "gemma4:12b",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 541,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 18.164762875,
+      "usage": {
+        "inputTokens": 100,
+        "outputTokens": 107,
+        "cachedInputTokens": 0
+      },
+      "timing": {
+        "totalSeconds": 27.960315,
+        "loadSeconds": 15.256048,
+        "inputSeconds": 2.607027,
+        "outputSeconds": 10.08972
+      },
+      "finish": "tools",
+      "wallSeconds": 27.971272999999997,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 10.604853256581947
+    },
+    {
+      "sequence": 2,
+      "label": "cancellation",
+      "model": "gemma4:12b",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 238,
+      "status": "failed",
+      "httpStatus": 200,
+      "headerSeconds": 1.6792496669999963,
+      "wallSeconds": 1.8558880830000053,
+      "failureCode": "MODEL_ABORTED",
+      "outcome": "unknown"
+    },
+    {
+      "sequence": 3,
+      "label": "tool-follow-up",
+      "model": "gemma4:12b",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 833,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 5.699838292000001,
+      "usage": {
+        "inputTokens": 204,
+        "outputTokens": 127,
+        "cachedInputTokens": 0
+      },
+      "timing": {
+        "totalSeconds": 15.9935811,
+        "loadSeconds": 0.0122631,
+        "inputSeconds": 5.288067,
+        "outputSeconds": 10.298766
+      },
+      "finish": "stop",
+      "wallSeconds": 16.007031375000008,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 12.331574481835979
+    },
+    {
+      "sequence": 4,
+      "label": "connection-admission-solo",
+      "model": "gemma4:12b",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 14276,
+      "status": "reserved"
+    }
+  ],
+  "limitations": [
+    "One controlled repository regression, one solo and one one-helper run; no general model ranking.",
+    "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+    "No direct NVIDIA telemetry is available through the model API.",
+    "No native process-reuse claim follows from a portable HTTP transport.",
+    "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+    "The runtime and task match the preceding cloud study, but hardware, model and wall deadline differ."
+  ],
+  "summaryScriptHash": "67d16b54e69cba12d808459b9e94a7d4ae85d464b92847bfe226420016df4ff9"
+}

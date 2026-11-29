@@ -1,0 +1,1205 @@
+{
+  "sourceRevision": "cafb29cd446e783ac950a0eabab7d589d3df431d",
+  "runtimeRevision": "056416f6d7df0172eaca52f10b819e851497a85d",
+  "scriptHash": "e48671c1ca192be7c2822c62847ec4274c0754c14aa75d58aa2e99ad1c2eee04",
+  "harnessManifest": [
+    {
+      "path": "tooling/research/rtx-validation.mjs",
+      "sha256": "e48671c1ca192be7c2822c62847ec4274c0754c14aa75d58aa2e99ad1c2eee04"
+    },
+    {
+      "path": "tooling/research/llama-cpp-profile.mjs",
+      "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+    },
+    {
+      "path": "tooling/research/repository-cases.mjs",
+      "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+    },
+    {
+      "path": "tooling/research/analyze-team.mjs",
+      "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+    },
+    {
+      "path": "tooling/research/runtime.mjs",
+      "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+    }
+  ],
+  "protocol": {
+    "contextTokens": 32768,
+    "outputTokens": 4096,
+    "thinking": true,
+    "sharedRequestLimit": 20,
+    "physicalRequestLimit": 43,
+    "timeoutSeconds": 480,
+    "retries": 0,
+    "capacity": 1
+  },
+  "plan": [
+    {
+      "label": "connection-admission-solo",
+      "mode": "solo"
+    },
+    {
+      "label": "connection-admission-team",
+      "mode": "team"
+    }
+  ],
+  "model": {
+    "id": "qwen3.6:35b-a3b-q4_K_M",
+    "transport": "llama-cpp",
+    "nativeProfile": {
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "contextTokens": 32768,
+      "cpuMoe": 28,
+      "threads": 6,
+      "gpuResident": true,
+      "engineVersion": "llama.cpp b12359 CUDA12.4 pinned profile",
+      "engineSha256": "38C5AFFB81C9A8F88F5538C7D11BC445E13BC46A2C6EDA05694B8B31A8D45995",
+      "weightBytes": 22497667392,
+      "gpuSample": {
+        "memoryUsedMiB": 8967,
+        "utilizationPercent": 0
+      },
+      "sampledAtUtc": "2026-11-29T21:30:34.4816925Z"
+    },
+    "serverContextTokens": 32768,
+    "serverSlots": 1
+  },
+  "controls": [
+    {
+      "name": "source-types",
+      "passed": true
+    },
+    {
+      "name": "fixed-source",
+      "passed": true
+    },
+    {
+      "name": "regressed-source",
+      "passed": false
+    }
+  ],
+  "preflight": {
+    "toolCallPassed": true,
+    "followUpPassed": true,
+    "gpuResident": true,
+    "cancellation": {
+      "passed": true,
+      "firstDataSeconds": 0.5999772499999999,
+      "elapsedSeconds": 0.7686727080000001,
+      "code": "MODEL_ABORTED"
+    }
+  },
+  "cases": [
+    {
+      "label": "connection-admission-solo",
+      "mode": "solo",
+      "status": "interrupted",
+      "failureKind": "other",
+      "passed": false,
+      "targetPassed": false,
+      "allowedFilesOnly": true,
+      "typesPassed": true,
+      "lintPassed": false,
+      "assignmentShapeMatched": true,
+      "executionSeconds": 480.486336458,
+      "wallSeconds": 491.532531833,
+      "attempts": 18,
+      "unknownAttempts": 1,
+      "usage": {
+        "inputTokens": 275629,
+        "outputTokens": 9341,
+        "cachedInputTokens": 258177
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "interrupted",
+          "attempts": 18,
+          "reportedAttempts": 17,
+          "usage": {
+            "inputTokens": 275629,
+            "outputTokens": 9341,
+            "cachedInputTokens": 258177
+          },
+          "toolCounts": {
+            "list_files": 3,
+            "work_read": 1,
+            "read_file": 5,
+            "command": 9,
+            "edit_file": 1
+          },
+          "failedTools": 7,
+          "finalReportBytes": 0,
+          "compactions": 1,
+          "repeatWarnings": 0
+        }
+      ],
+      "directCollaborators": 0,
+      "nestedCollaborators": 0,
+      "identicalReadRepeats": 0,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 0,
+      "handoffs": [],
+      "finishCounts": {
+        "tools": 16,
+        "stop": 0,
+        "length": 1
+      }
+    },
+    {
+      "label": "connection-admission-team",
+      "mode": "team",
+      "status": "failed",
+      "failureKind": "malformed-model-response",
+      "passed": false,
+      "targetPassed": false,
+      "allowedFilesOnly": true,
+      "typesPassed": true,
+      "lintPassed": false,
+      "assignmentShapeMatched": false,
+      "executionSeconds": 415.890515083,
+      "wallSeconds": 421.631971708,
+      "attempts": 15,
+      "unknownAttempts": 0,
+      "usage": {
+        "inputTokens": 202177,
+        "outputTokens": 11913,
+        "cachedInputTokens": 188394
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "attempts": 15,
+          "reportedAttempts": 15,
+          "usage": {
+            "inputTokens": 178176,
+            "outputTokens": 7817,
+            "cachedInputTokens": 167103
+          },
+          "toolCounts": {
+            "work_read": 1,
+            "list_files": 3,
+            "read_file": 4,
+            "command": 7,
+            "edit_file": 1
+          },
+          "failedTools": 3,
+          "finalReportBytes": 0,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "directCollaborators": 0,
+      "nestedCollaborators": 0,
+      "identicalReadRepeats": 0,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 0,
+      "handoffs": [],
+      "finishCounts": {
+        "tools": 13,
+        "stop": 0,
+        "length": 1
+      }
+    }
+  ],
+  "observedRequests": 36,
+  "unknownUsageRequests": 2,
+  "incompleteRequests": 0,
+  "requests": [
+    {
+      "sequence": 1,
+      "label": "preflight",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 599,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.018608667000000422,
+      "usage": {
+        "inputTokens": 310,
+        "outputTokens": 128,
+        "cachedInputTokens": 0
+      },
+      "nativeTiming": {
+        "cache_n": 0,
+        "prompt_n": 310,
+        "prompt_ms": 2125.627,
+        "predicted_n": 128,
+        "predicted_ms": 3321.875
+      },
+      "finish": "tools",
+      "wallSeconds": 5.490513166,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 38.53245531514581
+    },
+    {
+      "sequence": 2,
+      "label": "cancellation",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 285,
+      "status": "failed",
+      "httpStatus": 200,
+      "headerSeconds": 0.061025625000000215,
+      "nativeTimingUnavailable": true,
+      "wallSeconds": 0.7672418749999997,
+      "failureCode": "MODEL_ABORTED",
+      "outcome": "unknown"
+    },
+    {
+      "sequence": 3,
+      "label": "tool-follow-up",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 1054,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.0535792079999992,
+      "usage": {
+        "inputTokens": 217,
+        "outputTokens": 186,
+        "cachedInputTokens": 0
+      },
+      "nativeTiming": {
+        "cache_n": 0,
+        "prompt_n": 217,
+        "prompt_ms": 1037.307,
+        "predicted_n": 186,
+        "predicted_ms": 4681.271
+      },
+      "finish": "stop",
+      "wallSeconds": 5.776789542,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 39.732799062476836
+    },
+    {
+      "sequence": 4,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 14334,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.07184416699999929,
+      "usage": {
+        "inputTokens": 3573,
+        "outputTokens": 188,
+        "cachedInputTokens": 0
+      },
+      "nativeTiming": {
+        "cache_n": 0,
+        "prompt_n": 3573,
+        "prompt_ms": 9552.78,
+        "predicted_n": 188,
+        "predicted_ms": 4717.139
+      },
+      "finish": "tools",
+      "wallSeconds": 14.354065458,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 39.85466614403349
+    },
+    {
+      "sequence": 5,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 17634,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.020605375000006462,
+      "usage": {
+        "inputTokens": 4211,
+        "outputTokens": 73,
+        "cachedInputTokens": 3760
+      },
+      "nativeTiming": {
+        "cache_n": 3760,
+        "prompt_n": 451,
+        "prompt_ms": 1338.864,
+        "predicted_n": 73,
+        "predicted_ms": 1837.512
+      },
+      "finish": "tools",
+      "wallSeconds": 3.2179714999999995,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 39.72763171070448
+    },
+    {
+      "sequence": 6,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 26820,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.0217064160000009,
+      "usage": {
+        "inputTokens": 6586,
+        "outputTokens": 81,
+        "cachedInputTokens": 4283
+      },
+      "nativeTiming": {
+        "cache_n": 4283,
+        "prompt_n": 2303,
+        "prompt_ms": 6155.53,
+        "predicted_n": 81,
+        "predicted_ms": 2043.395
+      },
+      "finish": "tools",
+      "wallSeconds": 8.249555957999997,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 39.639912987944086
+    },
+    {
+      "sequence": 7,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 35916,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.025283374999999067,
+      "usage": {
+        "inputTokens": 9290,
+        "outputTokens": 57,
+        "cachedInputTokens": 6666
+      },
+      "nativeTiming": {
+        "cache_n": 6666,
+        "prompt_n": 2624,
+        "prompt_ms": 7231.741,
+        "predicted_n": 57,
+        "predicted_ms": 1452.135
+      },
+      "finish": "tools",
+      "wallSeconds": 8.719491208000006,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 39.252548833269636
+    },
+    {
+      "sequence": 8,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 44636,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.028100790999997117,
+      "usage": {
+        "inputTokens": 12072,
+        "outputTokens": 4096,
+        "cachedInputTokens": 9346
+      },
+      "nativeTiming": {
+        "cache_n": 9346,
+        "prompt_n": 2726,
+        "prompt_ms": 7450.756,
+        "predicted_n": 4096,
+        "predicted_ms": 107093.144
+      },
+      "finish": "length",
+      "wallSeconds": 114.60784304200001,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 38.247079570285095
+    },
+    {
+      "sequence": 9,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 65633,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.046863499999977645,
+      "usage": {
+        "inputTokens": 16168,
+        "outputTokens": 1346,
+        "cachedInputTokens": 16167
+      },
+      "nativeTiming": {
+        "cache_n": 16167,
+        "prompt_n": 1,
+        "prompt_ms": 94.056,
+        "predicted_n": 1346,
+        "predicted_ms": 35959.961
+      },
+      "finish": "tools",
+      "wallSeconds": 36.13112241700001,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 37.43051890406666
+    },
+    {
+      "sequence": 10,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 72808,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.06289891699998407,
+      "usage": {
+        "inputTokens": 17620,
+        "outputTokens": 107,
+        "cachedInputTokens": 16167
+      },
+      "nativeTiming": {
+        "cache_n": 16167,
+        "prompt_n": 1453,
+        "prompt_ms": 3665.913,
+        "predicted_n": 107,
+        "predicted_ms": 2906.028
+      },
+      "finish": "tools",
+      "wallSeconds": 6.622632500000007,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 36.82001687526755
+    },
+    {
+      "sequence": 11,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 73732,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.03888395799999125,
+      "usage": {
+        "inputTokens": 17836,
+        "outputTokens": 40,
+        "cachedInputTokens": 17726
+      },
+      "nativeTiming": {
+        "cache_n": 17726,
+        "prompt_n": 110,
+        "prompt_ms": 1029.038,
+        "predicted_n": 40,
+        "predicted_ms": 1064.848
+      },
+      "finish": "tools",
+      "wallSeconds": 2.14514870900003,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 37.56404669962286
+    },
+    {
+      "sequence": 12,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 76781,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.04160804200003622,
+      "usage": {
+        "inputTokens": 19207,
+        "outputTokens": 88,
+        "cachedInputTokens": 17875
+      },
+      "nativeTiming": {
+        "cache_n": 17875,
+        "prompt_n": 1332,
+        "prompt_ms": 3817.002,
+        "predicted_n": 88,
+        "predicted_ms": 2362.076
+      },
+      "finish": "tools",
+      "wallSeconds": 6.241203500000004,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 37.25536350227512
+    },
+    {
+      "sequence": 13,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 77592,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.05046054200001527,
+      "usage": {
+        "inputTokens": 19391,
+        "outputTokens": 68,
+        "cachedInputTokens": 19294
+      },
+      "nativeTiming": {
+        "cache_n": 19294,
+        "prompt_n": 97,
+        "prompt_ms": 1242.428,
+        "predicted_n": 68,
+        "predicted_ms": 1828.466
+      },
+      "finish": "tools",
+      "wallSeconds": 3.1296767909999472,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 37.189644215424295
+    },
+    {
+      "sequence": 14,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 79175,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.05454362500004936,
+      "usage": {
+        "inputTokens": 19822,
+        "outputTokens": 55,
+        "cachedInputTokens": 19458
+      },
+      "nativeTiming": {
+        "cache_n": 19458,
+        "prompt_n": 364,
+        "prompt_ms": 1586.209,
+        "predicted_n": 55,
+        "predicted_ms": 1561.374
+      },
+      "finish": "tools",
+      "wallSeconds": 3.223316124999954,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 35.22538482131763
+    },
+    {
+      "sequence": 15,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 79912,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.047295792000018995,
+      "usage": {
+        "inputTokens": 19965,
+        "outputTokens": 50,
+        "cachedInputTokens": 19876
+      },
+      "nativeTiming": {
+        "cache_n": 19876,
+        "prompt_n": 89,
+        "prompt_ms": 968.233,
+        "predicted_n": 50,
+        "predicted_ms": 1350.503
+      },
+      "finish": "tools",
+      "wallSeconds": 2.3993746249999965,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 37.02324245114598
+    },
+    {
+      "sequence": 16,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 80850,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.05801458299998194,
+      "usage": {
+        "inputTokens": 20176,
+        "outputTokens": 58,
+        "cachedInputTokens": 20014
+      },
+      "nativeTiming": {
+        "cache_n": 20014,
+        "prompt_n": 162,
+        "prompt_ms": 1113.098,
+        "predicted_n": 58,
+        "predicted_ms": 1579.23
+      },
+      "finish": "tools",
+      "wallSeconds": 2.7639514999999664,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 36.72675924342876
+    },
+    {
+      "sequence": 17,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 84940,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.062361791000003,
+      "usage": {
+        "inputTokens": 21411,
+        "outputTokens": 127,
+        "cachedInputTokens": 20233
+      },
+      "nativeTiming": {
+        "cache_n": 20233,
+        "prompt_n": 1178,
+        "prompt_ms": 3650.9,
+        "predicted_n": 127,
+        "predicted_ms": 3483.747
+      },
+      "finish": "tools",
+      "wallSeconds": 7.21738274999999,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 36.45500089415219
+    },
+    {
+      "sequence": 18,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 87022,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.06321187499997905,
+      "usage": {
+        "inputTokens": 21988,
+        "outputTokens": 165,
+        "cachedInputTokens": 21537
+      },
+      "nativeTiming": {
+        "cache_n": 21537,
+        "prompt_n": 451,
+        "prompt_ms": 1489.927,
+        "predicted_n": 165,
+        "predicted_ms": 4553.174
+      },
+      "finish": "tools",
+      "wallSeconds": 6.132443667000043,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 36.238456953325304
+    },
+    {
+      "sequence": 19,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 89274,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.05448475000000326,
+      "usage": {
+        "inputTokens": 22605,
+        "outputTokens": 1019,
+        "cachedInputTokens": 22152
+      },
+      "nativeTiming": {
+        "cache_n": 22152,
+        "prompt_n": 453,
+        "prompt_ms": 1517.629,
+        "predicted_n": 1019,
+        "predicted_ms": 28048.069
+      },
+      "finish": "tools",
+      "wallSeconds": 29.644964582999993,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 36.33048677967813
+    },
+    {
+      "sequence": 20,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 94232,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.059844499999948314,
+      "usage": {
+        "inputTokens": 23708,
+        "outputTokens": 1723,
+        "cachedInputTokens": 23623
+      },
+      "nativeTiming": {
+        "cache_n": 23623,
+        "prompt_n": 85,
+        "prompt_ms": 938.392,
+        "predicted_n": 1723,
+        "predicted_ms": 47838.9
+      },
+      "finish": "tools",
+      "wallSeconds": 48.862065208999965,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 36.01671443114286
+    },
+    {
+      "sequence": 21,
+      "label": "connection-admission-solo",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 60493,
+      "status": "failed",
+      "httpStatus": 200,
+      "headerSeconds": 0.6404469999999856,
+      "nativeTimingUnavailable": true,
+      "wallSeconds": 12.604101874999992,
+      "failureCode": "MODEL_ABORTED",
+      "outcome": "unknown"
+    },
+    {
+      "sequence": 22,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 14547,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.20804712499998276,
+      "usage": {
+        "inputTokens": 3613,
+        "outputTokens": 193,
+        "cachedInputTokens": 3057
+      },
+      "nativeTiming": {
+        "cache_n": 3057,
+        "prompt_n": 556,
+        "prompt_ms": 2450.134,
+        "predicted_n": 193,
+        "predicted_ms": 4813.547
+      },
+      "finish": "tools",
+      "wallSeconds": 7.447382291999995,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 40.09517306053104
+    },
+    {
+      "sequence": 23,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 17861,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.02387595799996052,
+      "usage": {
+        "inputTokens": 4256,
+        "outputTokens": 73,
+        "cachedInputTokens": 3805
+      },
+      "nativeTiming": {
+        "cache_n": 3805,
+        "prompt_n": 451,
+        "prompt_ms": 1307.179,
+        "predicted_n": 73,
+        "predicted_ms": 1787.452
+      },
+      "finish": "tools",
+      "wallSeconds": 3.1285273329999765,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 40.840257528593774
+    },
+    {
+      "sequence": 24,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 27049,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.02247779100004118,
+      "usage": {
+        "inputTokens": 6631,
+        "outputTokens": 78,
+        "cachedInputTokens": 4328
+      },
+      "nativeTiming": {
+        "cache_n": 4328,
+        "prompt_n": 2303,
+        "prompt_ms": 6115.901,
+        "predicted_n": 78,
+        "predicted_ms": 1951.663
+      },
+      "finish": "tools",
+      "wallSeconds": 8.106754959000043,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 39.965916246811055
+    },
+    {
+      "sequence": 25,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 36129,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.027097541999886742,
+      "usage": {
+        "inputTokens": 9332,
+        "outputTokens": 54,
+        "cachedInputTokens": 6708
+      },
+      "nativeTiming": {
+        "cache_n": 6708,
+        "prompt_n": 2624,
+        "prompt_ms": 7183.503,
+        "predicted_n": 54,
+        "predicted_ms": 1369.773
+      },
+      "finish": "tools",
+      "wallSeconds": 8.596614124999963,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 39.42259045841902
+    },
+    {
+      "sequence": 26,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 44840,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.02878108400001656,
+      "usage": {
+        "inputTokens": 12111,
+        "outputTokens": 1057,
+        "cachedInputTokens": 9385
+      },
+      "nativeTiming": {
+        "cache_n": 9385,
+        "prompt_n": 2726,
+        "prompt_ms": 7420.744,
+        "predicted_n": 1057,
+        "predicted_ms": 27625.304
+      },
+      "finish": "tools",
+      "wallSeconds": 35.10792616700009,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 38.26202238353648
+    },
+    {
+      "sequence": 27,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 50099,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.04588991599995643,
+      "usage": {
+        "inputTokens": 13264,
+        "outputTokens": 91,
+        "cachedInputTokens": 13167
+      },
+      "nativeTiming": {
+        "cache_n": 13167,
+        "prompt_n": 97,
+        "prompt_ms": 1158.36,
+        "predicted_n": 91,
+        "predicted_ms": 2431.396
+      },
+      "finish": "tools",
+      "wallSeconds": 3.6477180830000435,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 37.427058364824155
+    },
+    {
+      "sequence": 28,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 50956,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.037660040999995543,
+      "usage": {
+        "inputTokens": 13451,
+        "outputTokens": 63,
+        "cachedInputTokens": 13354
+      },
+      "nativeTiming": {
+        "cache_n": 13354,
+        "prompt_n": 97,
+        "prompt_ms": 1139.516,
+        "predicted_n": 63,
+        "predicted_ms": 1628.96
+      },
+      "finish": "tools",
+      "wallSeconds": 2.8197150409999305,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 38.67498281111875
+    },
+    {
+      "sequence": 29,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 53670,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.03387662500003353,
+      "usage": {
+        "inputTokens": 14119,
+        "outputTokens": 86,
+        "cachedInputTokens": 13513
+      },
+      "nativeTiming": {
+        "cache_n": 13513,
+        "prompt_n": 606,
+        "prompt_ms": 2190.51,
+        "predicted_n": 86,
+        "predicted_ms": 2238.293
+      },
+      "finish": "tools",
+      "wallSeconds": 4.49298737499991,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 38.42213686948045
+    },
+    {
+      "sequence": 30,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 55556,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.04110362500010524,
+      "usage": {
+        "inputTokens": 14656,
+        "outputTokens": 118,
+        "cachedInputTokens": 14204
+      },
+      "nativeTiming": {
+        "cache_n": 14204,
+        "prompt_n": 452,
+        "prompt_ms": 1447.745,
+        "predicted_n": 118,
+        "predicted_ms": 3072.231
+      },
+      "finish": "tools",
+      "wallSeconds": 4.580070750000072,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 38.4085701888953
+    },
+    {
+      "sequence": 31,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 57606,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.04421400000003632,
+      "usage": {
+        "inputTokens": 15222,
+        "outputTokens": 1076,
+        "cachedInputTokens": 14773
+      },
+      "nativeTiming": {
+        "cache_n": 14773,
+        "prompt_n": 449,
+        "prompt_ms": 1461.748,
+        "predicted_n": 1076,
+        "predicted_ms": 28511.89
+      },
+      "finish": "tools",
+      "wallSeconds": 30.039074040999985,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 37.73864166844078
+    },
+    {
+      "sequence": 32,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 62815,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.045198624999960885,
+      "usage": {
+        "inputTokens": 16383,
+        "outputTokens": 96,
+        "cachedInputTokens": 16297
+      },
+      "nativeTiming": {
+        "cache_n": 16297,
+        "prompt_n": 86,
+        "prompt_ms": 968.677,
+        "predicted_n": 96,
+        "predicted_ms": 2539.318
+      },
+      "finish": "tools",
+      "wallSeconds": 3.5652649580000433,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 37.80542649640572
+    },
+    {
+      "sequence": 33,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 63891,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.050178416999988255,
+      "usage": {
+        "inputTokens": 16650,
+        "outputTokens": 94,
+        "cachedInputTokens": 16478
+      },
+      "nativeTiming": {
+        "cache_n": 16478,
+        "prompt_n": 172,
+        "prompt_ms": 1138.46,
+        "predicted_n": 94,
+        "predicted_ms": 2478.059
+      },
+      "finish": "tools",
+      "wallSeconds": 3.67863741700002,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 37.93291443020525
+    },
+    {
+      "sequence": 34,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 65823,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.04660270799999125,
+      "usage": {
+        "inputTokens": 17196,
+        "outputTokens": 4096,
+        "cachedInputTokens": 16743
+      },
+      "nativeTiming": {
+        "cache_n": 16743,
+        "prompt_n": 453,
+        "prompt_ms": 1492.829,
+        "predicted_n": 4096,
+        "predicted_ms": 111048.071
+      },
+      "finish": "length",
+      "wallSeconds": 112.62183816599997,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 36.88492706910686
+    },
+    {
+      "sequence": 35,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 84939,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.07578075000003445,
+      "usage": {
+        "inputTokens": 21292,
+        "outputTokens": 642,
+        "cachedInputTokens": 21291
+      },
+      "nativeTiming": {
+        "cache_n": 21291,
+        "prompt_n": 1,
+        "prompt_ms": 88.169,
+        "predicted_n": 642,
+        "predicted_ms": 17667.004
+      },
+      "finish": "tools",
+      "wallSeconds": 17.838505041999976,
+      "continuationObserved": true,
+      "nativeDecodeTokensPerSecond": 36.338928773661905
+    },
+    {
+      "sequence": 36,
+      "label": "connection-admission-team",
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 4096,
+      "bytes": 95499,
+      "status": "failed",
+      "httpStatus": 200,
+      "headerSeconds": 0.06557454199995845,
+      "usage": {
+        "inputTokens": 24001,
+        "outputTokens": 4096,
+        "cachedInputTokens": 21291
+      },
+      "nativeTiming": {
+        "cache_n": 21291,
+        "prompt_n": 2710,
+        "prompt_ms": 7705.853,
+        "predicted_n": 4096,
+        "predicted_ms": 114091.865
+      },
+      "wallSeconds": 121.88931054099999,
+      "failureCode": "MODEL_INVALID_RESPONSE",
+      "outcome": "unknown",
+      "nativeDecodeTokensPerSecond": 35.90089442398018
+    }
+  ],
+  "limitations": [
+    "One controlled repository regression, one solo and one one-helper run; no general model ranking.",
+    "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+    "No direct NVIDIA telemetry is available through the model API.",
+    "No native process-reuse claim follows from a portable HTTP transport.",
+    "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+    "The runtime and task match the preceding cloud study, but hardware, model and wall deadline differ."
+  ],
+  "summaryScriptHash": "8f3f40ed9ea76ffe2e2100ebb4934a55e8ef0956c0f50ed8295dc8cbe8975ca2"
+}

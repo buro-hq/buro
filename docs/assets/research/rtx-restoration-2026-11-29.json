@@ -1,0 +1,51 @@
+{
+  "source": "https://github.com/ollama/ollama/releases/tag/v0.40.16",
+  "taskDefinitionUnchanged": true,
+  "restore": {
+    "ollamaExeMatchesPackage": true,
+    "serverSha256": "740AF7A7897CC7848CC9D8EE58E91889C10341F364C437F9B62BF4E254B4E7AC",
+    "serverVersion": "version: 0.9.0-dev (build 1, commit 6c01da627)\r\nbuilt with Clang 18.1.8 for Windows AMD64",
+    "serverExitCode": 0,
+    "restoredAtUtc": "2026-11-29T20:37:33.3307004Z",
+    "fileCount": 74,
+    "archiveBytes": 1618244995,
+    "archiveSha256": "50fcf5ad54277f2fa5d173ebfc93bcb017adbc0c9ef2314daabc96ca9e6aa64e",
+    "packageVersion": "0.40.16"
+  },
+  "gpuLogs": [
+    "load_tensors: offloaded 5/5 layers to GPU",
+    "load_tensors:        CUDA0 model buffer size =   428.53 MiB",
+    "load_tensors:    CUDA_Host model buffer size =   272.00 MiB",
+    "llama_context:  CUDA_Host  output buffer size =     1.00 MiB",
+    "sched_reserve:      CUDA0 compute buffer size =    96.50 MiB",
+    "sched_reserve:  CUDA_Host compute buffer size =    48.50 MiB",
+    "clip_ctx: CLIP using CUDA0 backend",
+    "reserve_compute_meta:      CUDA0 compute buffer size =    13.53 MiB",
+    "clip_ctx: CLIP using CUDA0 backend",
+    "reserve_compute_meta:      CUDA0 compute buffer size =    58.59 MiB",
+    "sched_reserve:      CUDA0 compute buffer size =    96.50 MiB",
+    "sched_reserve:  CUDA_Host compute buffer size =    48.50 MiB",
+    "sched_reserve:      CUDA0 compute buffer size =   153.52 MiB",
+    "sched_reserve:  CUDA_Host compute buffer size =    63.53 MiB"
+  ],
+  "diagnostics": {
+    "initialMissingEngineHttpRequests": 2,
+    "cpuPreflightPassed": true,
+    "cpuSeriesStopped": true,
+    "gpuColdLoadSeconds": 13.3318847,
+    "cpuReportedDecodeTokensPerSecond": [
+      10.604853256581947,
+      12.331574481835979
+    ],
+    "initialGpuReportedDecodeTokensPerSecond": [
+      78.63617944351088,
+      86.24400714719566
+    ],
+    "gpuSample": {
+      "name": "NVIDIA GeForce RTX 3060",
+      "memoryUsedMiB": 9920,
+      "utilizationPercent": 94
+    },
+    "note": "Short probes and one utilization sample are not a task-level speedup benchmark."
+  }
+}

@@ -10,11 +10,21 @@ import { safeGit } from '../../modules/repositories/git.ts';
 import { archivedRuntime } from './runtime.mjs';
 import { repositoryCases, introduceRegression } from './repository-cases.mjs';
 import { analyzeTeam } from './analyze-team.mjs';
+import { llamaCppTransport, llamaCppTiming } from './llama-cpp-profile.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const flags = Object.fromEntries(process.argv.slice(2).map((value) => value.replace(/^--/, '').split(/=(.*)/s, 2)));
-const protocol = { contextTokens: 32768, outputTokens: 4096, thinking: true, sharedRequestLimit: 20, physicalRequestLimit: 43, timeoutSeconds: 480, retries: 0, capacity: 1 };
-const plan = ['solo', 'team'].map((mode) => ({ label: 'connection-admission-' + mode, mode }));
+const transportId = flags.transport ?? 'ollama';
+if (!['ollama', 'llama-cpp'].includes(transportId))
+  throw new Error('Select ollama or the pinned llama-cpp profile.');
+
+const native = transportId === 'llama-cpp';
+if (flags.mode && !['solo', 'team'].includes(flags.mode))
+  throw new Error('Select solo or team, or omit mode for both.');
+
+const modes = flags.mode ? [flags.mode] : ['solo', 'team'];
+const protocol = { contextTokens: 32768, outputTokens: 4096, thinking: true, sharedRequestLimit: 20, physicalRequestLimit: modes.length * 20 + 3, timeoutSeconds: 480, retries: 0, capacity: 1 };
+const plan = modes.map((mode) => ({ label: 'connection-admission-' + mode, mode }));
 if (!Object.hasOwn(flags, 'prepare') && !Object.hasOwn(flags, 'live')) {
   console.log(JSON.stringify({
     live: false,
@@ -29,8 +39,17 @@ if (!flags.source || !flags.revision || (Object.hasOwn(flags, 'live') && (!flags
   throw new Error('Immutable source and runtime revisions are required; live inference also requires an explicit endpoint and model.');
 
 const endpoint = flags.endpoint ? new URL(flags.endpoint) : undefined;
-if (endpoint && (endpoint.protocol !== 'http:' || endpoint.username || endpoint.password || endpoint.search || endpoint.hash || endpoint.pathname !== '/' || isIP(endpoint.hostname) !== 4 || !/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(endpoint.hostname)))
+if (endpoint && (endpoint.protocol !== 'http:' || endpoint.username || endpoint.password || endpoint.search || endpoint.hash || !(native ? ['/', '/v1/'] : ['/']).includes(endpoint.pathname) || isIP(endpoint.hostname) !== 4 || !/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(endpoint.hostname)))
   throw new Error('Select an explicit private IPv4 HTTP root endpoint without credentials.');
+
+if (native && Object.hasOwn(flags, 'live') && (!flags['api-key-file'] || !flags['native-metadata']))
+  throw new Error('Native live runs require explicit private credential and observed GPU profile files.');
+
+const credentialFile = flags['api-key-file'] && path.resolve(root, flags['api-key-file']);
+const apiKey = credentialFile ? (await fs.readFile(credentialFile, 'utf8')).trim() : undefined;
+const nativeProfile = native && flags['native-metadata'] ? JSON.parse(await fs.readFile(path.resolve(root, flags['native-metadata']), 'utf8')) : undefined;
+if (nativeProfile && (nativeProfile.model !== flags.model || nativeProfile.contextTokens !== protocol.contextTokens || nativeProfile.gpuResident !== true))
+  throw new Error('Native model, actual context and observed GPU residency must match the selected protocol.');
 
 const revision = (await safeGit(['rev-parse', '--verify', flags.revision + '^{commit}'], {
   cwd: root,
@@ -67,7 +86,7 @@ await promisify(execFile)('tar', ['-xf', archive, '-C', source]);
 await fs.symlink(path.join(root, 'node_modules'), path.join(source, 'node_modules'), 'dir');
 const oracles = path.join(output, 'oracles');
 await fs.mkdir(oracles);
-const protectedPaths = [path.join(root, '.buro/private'), oracles, ...plan.map((entry) => path.join(output, entry.label, 'data/private'))];
+const protectedPaths = [path.join(root, '.buro/private'), oracles, ...(credentialFile ? [credentialFile] : []), ...plan.map((entry) => path.join(output, entry.label, 'data/private'))];
 const oracleCommands = new SandboxedCommands({
   sandbox: new NativeSandbox({
     readPaths: [path.join(root, 'node_modules'), oracles],
@@ -77,14 +96,23 @@ const oracleCommands = new SandboxedCommands({
 const controls = [];
 const cases = [];
 const requests = [];
+const captures = new Set();
 const preflight = {};
 let metadata;
 let phase = 'preflight';
 let phaseSignal;
 const identity = new AsyncLocalStorage();
+const shutdown = new AbortController();
+const interrupt = () => {
+  preflight.interrupted = true;
+  shutdown.abort();
+};
+process.once('SIGINT', interrupt);
+process.once('SIGTERM', interrupt);
 const scriptHash = createHash('sha256').update(await fs.readFile(fileURLToPath(import.meta.url))).digest('hex');
+const harnessManifest = await Promise.all(['rtx-validation.mjs', 'llama-cpp-profile.mjs', 'repository-cases.mjs', 'analyze-team.mjs', 'runtime.mjs'].map(async (file) => ({ path: 'tooling/research/' + file, sha256: createHash('sha256').update(await fs.readFile(new URL(file, import.meta.url))).digest('hex') })));
 let writes = Promise.resolve();
-const report = () => ({ sourceRevision, runtimeRevision: revision, scriptHash, protocol, plan, model: { id: flags.model, transport: 'ollama', ...metadata }, controls, preflight, cases, requests, privateEndpoint: endpoint?.origin, limitations: ['One controlled repository regression, one solo and one one-helper run; no general model ranking.', 'Client cancellation and subsequent recovery do not prove physical GPU termination.', 'No direct NVIDIA telemetry is available through the model API.', 'No native process-reuse claim follows from a portable HTTP transport.', 'Missing terminal token/timing data remains unknown. No local dollar cost is inferred.', 'The runtime and task match the preceding cloud study, but hardware, model and wall deadline differ.'] });
+const report = () => ({ sourceRevision, runtimeRevision: revision, scriptHash, harnessManifest, protocol, plan, model: { id: flags.model, transport: transportId, ...metadata }, controls, preflight, cases, requests, privateEndpoint: endpoint?.origin, limitations: ['One controlled repository regression, one solo and one one-helper run; no general model ranking.', 'Client cancellation and subsequent recovery do not prove physical GPU termination.', 'No direct NVIDIA telemetry is available through the model API.', 'No native process-reuse claim follows from a portable HTTP transport.', 'Missing terminal token/timing data remains unknown. No local dollar cost is inferred.', 'The runtime and task match the preceding cloud study, but hardware, model and wall deadline differ.'] });
 const persist = () => {
   const body = JSON.stringify(report(), null, 2) + '\n';
   const pending = writes.then(async () => {
@@ -121,6 +149,7 @@ const metadataRequest = async (route) => {
   const response = await fetch(new URL(route, endpoint), {
     redirect: 'error',
     signal: AbortSignal.timeout(8000),
+    ...(apiKey ? { headers: { Authorization: 'Bearer ' + apiKey } } : {}),
   });
   if (!response.ok)
     throw new Error('Metadata endpoint failed: ' + response.status);
@@ -129,12 +158,14 @@ const metadataRequest = async (route) => {
 };
 const guardedFetch = async (url, options = {}) => {
   const target = new URL(url);
-  if (target.origin !== endpoint.origin || !['/api/chat', '/api/tags', '/api/show'].includes(target.pathname))
+  const inferencePath = native ? new URL('chat/completions', endpoint).pathname : '/api/chat';
+  const routes = native ? [inferencePath, '/v1/models', '/models'] : ['/api/chat', '/api/tags', '/api/show'];
+  if (target.origin !== endpoint.origin || !routes.includes(target.pathname))
     throw new ProviderFailure('EXPERIMENT_ENDPOINT_REJECTED', 'Request outside the selected local API.', {
       outcome: 'not-dispatched',
     });
 
-  if (target.pathname !== '/api/chat')
+  if (target.pathname !== inferencePath)
     return fetch(url, {
       ...options,
       redirect: 'error',
@@ -143,12 +174,13 @@ const guardedFetch = async (url, options = {}) => {
 
   const wire = JSON.parse(options.body);
   const owner = identity.getStore();
-  if (!owner || wire.model !== flags.model || wire.think !== true || wire.options?.num_ctx !== protocol.contextTokens || wire.options?.num_predict !== protocol.outputTokens || Buffer.byteLength(options.body) > 196608 || requests.length >= protocol.physicalRequestLimit)
+  const validSettings = native ? wire.chat_template_kwargs?.enable_thinking === true && wire.max_tokens === protocol.outputTokens : wire.think === true && wire.options?.num_ctx === protocol.contextTokens && wire.options?.num_predict === protocol.outputTokens;
+  if (!owner || wire.model !== flags.model || !validSettings || Buffer.byteLength(options.body) > 196608 || requests.length >= protocol.physicalRequestLimit)
     throw new ProviderFailure('EXPERIMENT_REQUEST_REJECTED', 'Local inference request exceeds the fixed protocol.', {
       outcome: 'not-dispatched',
     });
 
-  const row = { sequence: requests.length + 1, label: phase, requestId: owner.requestId, model: wire.model, thinking: wire.think, contextTokens: wire.options.num_ctx, outputTokens: wire.options.num_predict, bytes: Buffer.byteLength(options.body), status: 'reserved' };
+  const row = { sequence: requests.length + 1, label: phase, requestId: owner.requestId, model: wire.model, thinking: true, contextTokens: protocol.contextTokens, outputTokens: protocol.outputTokens, bytes: Buffer.byteLength(options.body), status: 'reserved' };
   requests.push(row);
   await persist();
   const started = performance.now();
@@ -160,6 +192,22 @@ const guardedFetch = async (url, options = {}) => {
     });
     row.httpStatus = response.status;
     row.status = response.ok ? 'streaming' : 'rejected';
+    if (!response.ok)
+      row.errorBody = (await response.clone().text()).slice(0, 6000);
+
+    if (native && response.ok) {
+      const capture = response.clone().text().then((body) => {
+        row.nativeTiming = llamaCppTiming(body);
+      }).catch(() => {
+        row.nativeTimingUnavailable = true;
+      }).finally(async () => {
+        captures.delete(capture);
+        await persist();
+      });
+      captures.add(capture);
+      void capture.catch(() => {});
+    }
+
     return response;
   } catch (error) {
     row.status = 'failed';
@@ -169,9 +217,15 @@ const guardedFetch = async (url, options = {}) => {
     await persist();
   }
 };
-const transports = modelTransports({
-  fetch: guardedFetch,
-}).map((transport) => ({ ...transport, create(input) {
+const availableTransports = native
+  ? [await llamaCppTransport({
+      runtime,
+      fetch: guardedFetch,
+    })]
+  : modelTransports({
+      fetch: guardedFetch,
+    });
+const transports = availableTransports.map((transport) => ({ ...transport, create(input) {
   const backend = transport.create(input);
   const complete = backend.complete.bind(backend);
   backend.complete = (request) => identity.run({
@@ -182,6 +236,7 @@ const transports = modelTransports({
     try {
       const result = await complete({
         ...request,
+        signal: AbortSignal.any([request.signal, shutdown.signal]),
         onAttempt: async (attempt) => {
           row = requests.find((entry) => entry.requestId === request.requestId);
           if (row && attempt.status !== 'running') {
@@ -215,7 +270,7 @@ const transports = modelTransports({
   });
   return backend;
 } }));
-const configuration = { id: 'rtx-validation', name: 'Local RTX validation', transport: 'ollama', model: flags.model, endpoint: endpoint?.origin, local: true, thinking: true, contextTokens: protocol.contextTokens, outputTokens: protocol.outputTokens, capacity: 1, resourceGroup: 'selected-local-gpu', resourceCapacity: 1, retries: 0, revision: 'rtx-validation' };
+const configuration = { id: 'rtx-validation', name: 'Local RTX validation', transport: transportId, model: flags.model, endpoint: endpoint?.href, local: true, thinking: true, contextTokens: protocol.contextTokens, outputTokens: protocol.outputTokens, capacity: 1, resourceGroup: 'selected-local-gpu', resourceCapacity: 1, retries: 0, revision: 'rtx-validation' };
 try {
   controls.push({
     name: 'source-types',
@@ -244,17 +299,31 @@ try {
   });
   await persist();
   if (Object.hasOwn(flags, 'live')) {
-    const catalogue = await metadataRequest('/api/tags');
-    const selected = catalogue.models.find((entry) => entry.name === flags.model);
-    if (!selected || !['tools', 'thinking'].every((capability) => selected.capabilities?.includes(capability)))
-      throw new Error('The selected installed model must advertise tools and thinking.');
+    if (native) {
+      const catalogue = await metadataRequest('/v1/models');
+      if (!catalogue.data?.some((entry) => entry.id === flags.model))
+        throw new Error('The native server does not expose the selected model alias.');
 
-    metadata = { digest: selected.digest, size: selected.size, details: selected.details, capabilities: selected.capabilities, initialLoadedModels: (await metadataRequest('/api/ps')).models.map((entry) => entry.name) };
-    if (metadata.initialLoadedModels.length)
-      throw new Error('Another model is already loaded; preserve it and do not start this study.');
+      const props = await metadataRequest('/props');
+      if (props.default_generation_settings?.n_ctx !== protocol.contextTokens || props.total_slots !== protocol.capacity)
+        throw new Error('Native actual context and slot capacity must match the selected protocol.');
 
-    const backend = transports.find((entry) => entry.id === 'ollama').create({
+      const evidence = Object.fromEntries(['model', 'contextTokens', 'cpuMoe', 'threads', 'gpuResident', 'engineVersion', 'engineSha256', 'weightsSha256', 'weightBytes', 'gpuSample', 'sampledAtUtc'].map((key) => [key, nativeProfile[key]]));
+      metadata = { nativeProfile: evidence, serverContextTokens: props.default_generation_settings?.n_ctx, serverSlots: props.total_slots };
+    } else {
+      const catalogue = await metadataRequest('/api/tags');
+      const selected = catalogue.models.find((entry) => entry.name === flags.model);
+      if (!selected || !['tools', 'thinking'].every((capability) => selected.capabilities?.includes(capability)))
+        throw new Error('The selected installed model must advertise tools and thinking.');
+
+      metadata = { digest: selected.digest, size: selected.size, details: selected.details, capabilities: selected.capabilities, initialLoadedModels: (await metadataRequest('/api/ps')).models.map((entry) => entry.name) };
+      if (metadata.initialLoadedModels.length)
+        throw new Error('Another model is already loaded; preserve it and do not start this study.');
+    }
+
+    const backend = transports.find((entry) => entry.id === transportId).create({
       configuration,
+      apiKey,
     });
     const tool = { name: 'read_fixture', description: 'Read the requested probe file and return its contents.', parameters: { type: 'object', properties: { path: { type: 'string', enum: ['probe.txt'] } }, required: ['path'], additionalProperties: false } };
     const request = (messages, tools, extra = {}) => ({
@@ -307,9 +376,15 @@ try {
     const token = randomUUID();
     const second = await backend.complete(request([...messages, first.message, { role: 'tool', toolCallId: call.id, toolName: call.name, content: 'Token: ' + token }], []));
     preflight.followUpPassed = second.finish === 'stop' && second.message.content.includes(token);
-    preflight.loadedAfterProbe = (await metadataRequest('/api/ps')).models;
+    if (!native)
+      preflight.loadedAfterProbe = (await metadataRequest('/api/ps')).models;
+
     if (!preflight.followUpPassed)
       throw new Error('Tool follow-up after client cancellation did not return the fixture token.');
+
+    preflight.gpuResident = native ? nativeProfile.gpuResident : preflight.loadedAfterProbe.some((entry) => entry.name === flags.model && entry.size_vram > 0);
+    if (!preflight.gpuResident)
+      throw new Error('The selected RTX model has no reported GPU residency; task inference is refused.');
 
     await persist();
     console.log(JSON.stringify({
@@ -319,6 +394,7 @@ try {
       followUpPassed: true,
     }));
     for (const entry of plan) {
+      shutdown.signal.throwIfAborted();
       phase = entry.label;
       const controller = new AbortController();
       phaseSignal = controller.signal;
@@ -338,10 +414,12 @@ try {
         }), close: () => commands.close() },
       });
       let timer;
+      let stopRun;
       const started = performance.now();
       try {
         const saved = await app.modelConfigurations.save({
           configuration,
+          apiKey,
           default: true,
         });
         if (!saved.ok)
@@ -368,6 +446,18 @@ try {
         });
         if (!run.ok)
           throw new Error(run.error);
+
+        stopRun = () => {
+          controller.abort();
+          app.runs.cancel({
+            id: run.run.id,
+          });
+        };
+        shutdown.signal.addEventListener('abort', stopRun, {
+          once: true,
+        });
+        if (shutdown.signal.aborted)
+          stopRun();
 
         timer = setTimeout(() => {
           controller.abort();
@@ -421,16 +511,23 @@ try {
         }));
       } finally {
         clearTimeout(timer);
+        if (stopRun)
+          shutdown.signal.removeEventListener('abort', stopRun);
+
         controller.abort();
         await app.close();
         phaseSignal = undefined;
         await persist();
       }
     }
-    preflight.finalLoadedModels = (await metadataRequest('/api/ps')).models;
+    if (!native)
+      preflight.finalLoadedModels = (await metadataRequest('/api/ps')).models;
   }
 } finally {
+  process.removeListener('SIGINT', interrupt);
+  process.removeListener('SIGTERM', interrupt);
   await oracleCommands.close();
+  await Promise.allSettled([...captures]);
   await persist();
   console.log(JSON.stringify({
     output: path.relative(root, output),

@@ -158,6 +158,14 @@ test('local RTX validation plans bounded solo/team work and refuses incomplete o
   assert.equal(result.protocol.physicalRequestLimit, result.protocol.sharedRequestLimit * 2 + 3);
   assert.equal(result.protocol.retries, 0);
   assert.equal(result.protocol.capacity, 1);
+  const solo = JSON.parse((await exec(process.execPath, [script, '--mode=solo'], {
+    cwd: os.tmpdir(),
+  })).stdout);
+  assert.equal(solo.plan.length, 1);
+  assert.equal(solo.protocol.physicalRequestLimit, 23);
+  await assert.rejects(exec(process.execPath, [script, '--live', '--transport=llama-cpp', '--source=HEAD', '--revision=HEAD', '--endpoint=http://192.168.1.2:18081/v1/', '--model=fixture'], {
+    cwd: os.tmpdir(),
+  }), /explicit private credential and observed GPU profile/);
   await assert.rejects(exec(process.execPath, [script, '--live'], {
     cwd: os.tmpdir(),
   }), /Immutable source and runtime/);
