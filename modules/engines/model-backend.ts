@@ -15,6 +15,7 @@ export class ModelBackend implements SessionBackend {
   readonly revision: string;
   readonly inputUsageScope = 'prompt' as const;
   readonly usageScope = 'prompt' as const;
+  readonly reasoningContinuation: ModelProvider['reasoningContinuation'];
   private provider: ModelProvider;
   private retries: number;
   private retryDelayMs: number;
@@ -24,6 +25,7 @@ export class ModelBackend implements SessionBackend {
     this.provider = input.provider;
     this.id = input.provider.id;
     this.revision = input.provider.revision;
+    this.reasoningContinuation = input.provider.reasoningContinuation;
     this.retries = input.retries ?? 2;
     this.retryDelayMs = input.retryDelayMs ?? 250;
     const hasWholeRetries = Number.isSafeInteger(this.retries);

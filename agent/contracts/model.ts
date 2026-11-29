@@ -54,6 +54,8 @@ export interface ModelProvider {
   readonly structuredToolMode?: 'combined' | 'separate-turn';
   /** Tools-free response grammar is sent natively in schema mode; omitted means instruction guidance. */
   readonly structuredOutputMode?: 'schema' | 'instruction';
+  /** Continue a reasoning-only output limit with the assistant prefix, without starting a user turn. */
+  readonly reasoningContinuation?: 'assistant';
   /** Lists model identifiers when the transport provides a catalogue. */
   listModels?(signal: AbortSignal): Promise<AvailableModel[]>;
   complete(input: {

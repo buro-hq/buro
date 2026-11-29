@@ -484,6 +484,11 @@ export class SessionService implements Sessions {
         const outputTruncated = response.finish === 'length';
         const proposalIncomplete = calls.length > 0 && response.finish === 'stop';
         if (outputTruncated || proposalIncomplete) {
+          const resumeReasoning = outputTruncated && !calls.length && !response.message.content.trim() && response.message.continuation !== undefined && model.backend.reasoningContinuation === 'assistant';
+          // A synthetic user turn makes some adapters discard the unfinished private reasoning.
+          if (resumeReasoning)
+            continue;
+
           session = {
             ...session,
             messages: [

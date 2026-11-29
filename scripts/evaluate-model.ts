@@ -32,6 +32,7 @@ class MeasuredBackend implements SessionBackend {
   readonly revision: string;
   readonly inputUsageScope?: 'prompt';
   readonly usageScope?: SessionBackend['usageScope'];
+  readonly reasoningContinuation: SessionBackend['reasoningContinuation'];
   private backend: SessionBackend;
   readonly requests: RequestMeasurement[] = [];
   constructor(input: { backend: SessionBackend }) {
@@ -40,6 +41,7 @@ class MeasuredBackend implements SessionBackend {
     this.revision = input.backend.revision;
     this.inputUsageScope = input.backend.inputUsageScope;
     this.usageScope = input.backend.usageScope;
+    this.reasoningContinuation = input.backend.reasoningContinuation;
   }
 
   async complete(input: BackendRequest): Promise<ModelCompletion> {

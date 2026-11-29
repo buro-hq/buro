@@ -47,6 +47,7 @@ class AdmittedBackend implements SessionBackend {
   readonly revision: string;
   readonly usageScope: SessionBackend['usageScope'];
   readonly inputUsageScope: SessionBackend['inputUsageScope'];
+  readonly reasoningContinuation: SessionBackend['reasoningContinuation'];
   readonly backend: SessionBackend;
   readonly close?: () => Promise<void>;
   readonly retire?: () => void;
@@ -60,6 +61,7 @@ class AdmittedBackend implements SessionBackend {
     this.revision = input.backend.revision;
     this.usageScope = input.backend.usageScope;
     this.inputUsageScope = input.backend.inputUsageScope;
+    this.reasoningContinuation = input.backend.reasoningContinuation;
     this.prepare = input.activate;
     this.close = input.backend.close?.bind(input.backend);
     this.retire = input.backend.retire?.bind(input.backend);

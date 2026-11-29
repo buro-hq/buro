@@ -58,6 +58,7 @@ const reportedTiming = (chunk: Record<string, unknown>): ModelTiming | undefined
 export class OllamaProvider implements ModelProvider {
   readonly structuredToolMode = 'separate-turn' as const;
   readonly structuredOutputMode = 'schema' as const;
+  readonly reasoningContinuation = 'assistant' as const;
   readonly id: string;
   readonly revision: string;
   readonly local: boolean;

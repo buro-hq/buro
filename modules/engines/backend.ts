@@ -41,6 +41,8 @@ export interface SessionBackend {
   /** Opt in only when input usage describes this prompt, not a native turn/thread total. */
   readonly inputUsageScope?: 'prompt';
   readonly usageScope?: 'prompt' | 'native-turn';
+  /** Adapter supports resuming private reasoning at a truncated assistant boundary. */
+  readonly reasoningContinuation?: 'assistant';
   /** Retires idle resources without interrupting an already dispatched turn. */
   retire?(): void;
   close?(): Promise<void>;
