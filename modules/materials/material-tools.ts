@@ -1,6 +1,5 @@
-import type { Runs } from '../runs/run.ts';
-import { ToolFailure, type Tool, type ToolContext } from '../tools/tool.ts';
-import { objectArguments, textArgument } from '../tools/arguments.ts';
+import type { Runs } from '#modules/runs';
+import { objectArguments, textArgument, ToolFailure, type Tool, type ToolContext } from '#modules/tools';
 import type { Materials } from './material.ts';
 
 /** Adds context queries without making document availability an admission or completion gate. */

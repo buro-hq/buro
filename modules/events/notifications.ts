@@ -1,8 +1,4 @@
-/** A detached observation, never a workflow command. */
-export interface Notification<T = unknown> {
-  type: string;
-  data: T;
-}
+import type { Notification } from '#shared/contracts';
 
 /** Producers publish changes; observers cannot undo the producer's work. */
 export interface Notifications {

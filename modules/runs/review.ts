@@ -1,9 +1,7 @@
+import type { ActivityHistory, SessionResult, Sessions } from '#modules/sessions';
+import type { ToolResult } from '#modules/tools';
+import type { ReviewCommand, ReviewSettings, RunReview, Run } from '#shared/contracts';
 import { z } from 'zod';
-import type { ToolResult } from '../tools/tool.ts';
-import type { ReviewSettings, RunReview, ReviewCommand } from '#shared/contracts';
-import type { SessionResult, Sessions } from '../sessions/session.ts';
-import type { ActivityHistory } from '../sessions/activity.ts';
-import type { Run } from './run.ts';
 
 const reportSchema = z.object({
   summary: z.string(),

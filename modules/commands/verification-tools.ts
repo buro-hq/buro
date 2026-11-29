@@ -1,12 +1,11 @@
+import type { Projects } from '#modules/projects';
+import { captureGitTree } from '#modules/repositories';
+import type { RecordStore } from '#modules/storage';
+import { objectArguments, textArgument, ToolFailure, type Tool, type ToolContext, type ToolResult } from '#modules/tools';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
-import type { RecordStore } from '../storage/record-store.ts';
-import type { Projects } from '../projects/project.ts';
 import type { Commands } from './command.ts';
-import { ToolFailure, type Tool, type ToolContext, type ToolResult } from '../tools/tool.ts';
-import { objectArguments, textArgument } from '../tools/arguments.ts';
-import { captureGitTree } from '../repositories/snapshot.ts';
 
 /** A successful local check is reusable only for its captured code and environment. */
 export interface Verification {

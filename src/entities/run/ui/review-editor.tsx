@@ -1,8 +1,8 @@
+import type { ReviewParticipant, ReviewSettings } from '#shared/contracts';
+import { t } from '@/shared/i18n';
 import { Button, Group, NumberInput, Paper, Select, Stack, Text, Textarea, TextInput } from '@mantine/core';
 import type { ReactElement } from 'react';
-import type { ReviewSettings, ReviewParticipant } from '#shared/contracts';
 import type { AvailableModel } from '../../../../agent/contracts/model.ts';
-import { t } from '@/i18n/index.ts';
 
 /** Controlled team settings, shared by application defaults and explicit run overrides. */
 export interface ReviewEditorProps {

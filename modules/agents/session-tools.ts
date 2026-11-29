@@ -1,8 +1,8 @@
-import type { Notifications } from '../events/notifications.ts';
-import type { Models } from '../models/model.ts';
-import type { Session, Sessions } from '../sessions/session.ts';
-import { objectArguments, textArgument } from '../tools/arguments.ts';
-import { ToolFailure, type Tool, type ToolContext } from '../tools/tool.ts';
+import type { Notifications } from '#modules/events';
+import type { Models } from '#modules/models';
+import type { Sessions } from '#modules/sessions';
+import { objectArguments, textArgument, ToolFailure, type Tool, type ToolContext } from '#modules/tools';
+import type { Session } from '#shared/contracts';
 import type { Agents } from './agent.ts';
 
 const string = { type: 'string' };

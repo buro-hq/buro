@@ -1,7 +1,6 @@
+import type { RecordStore } from '#modules/storage';
+import { objectArguments, textArgument, ToolFailure, type Tool, type ToolResult } from '#modules/tools';
 import type { Sessions } from './session.ts';
-import type { RecordStore } from '../storage/record-store.ts';
-import { objectArguments, textArgument } from '../tools/arguments.ts';
-import { ToolFailure, type Tool, type ToolResult } from '../tools/tool.ts';
 
 /** Full tool output kept outside the conversation when inline content would crowd the request. */
 export interface ToolReceipt {

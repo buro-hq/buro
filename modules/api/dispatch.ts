@@ -1,6 +1,6 @@
+import type { Application } from '#modules/application';
+import type { ApiHandlers } from '#shared/contracts';
 import { z } from 'zod';
-import type { Application } from '../application/application.ts';
-import type { ApiHandlers } from './contract.ts';
 
 const id = z.object({
   id: z.string(),

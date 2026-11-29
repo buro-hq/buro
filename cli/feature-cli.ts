@@ -1,7 +1,5 @@
-import type { ApiMethods } from '../modules/api/contract.ts';
-import type { ApiClient } from '../modules/api/client.ts';
-import type { Run } from '../modules/runs/run.ts';
-import type { Notification } from '../modules/events/notifications.ts';
+import type { ApiMethods, Run, Notification } from '#shared/contracts';
+import type { ApiClient } from '#shared/lib';
 
 /** A thin CLI invokes the same feature methods as the UI, without reconstructing an application snapshot. */
 export class FeatureCli {

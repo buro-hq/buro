@@ -1,5 +1,4 @@
-import { objectArguments, textArgument } from '../tools/arguments.ts';
-import { ToolFailure, type Tool } from '../tools/tool.ts';
+import { objectArguments, textArgument, ToolFailure, type Tool } from '#modules/tools';
 import type { Previews } from './preview.ts';
 
 /** Optional foreground previews use the same broker and explicit access as other tools. */

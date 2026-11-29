@@ -1,5 +1,6 @@
 import type { ModelMessage } from '../../agent/contracts/model.ts';
-import type { SessionMessage } from './session.ts';
+
+import type { SessionMessage } from '#shared/contracts';
 import { progressNote, repetitionFeedback } from './progress.ts';
 
 /** Request context is a view of complete stored history, never a second session state machine. */

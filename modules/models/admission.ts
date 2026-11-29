@@ -1,7 +1,8 @@
-import { RequestGate } from '../../agent/providers/http.ts';
-import type { ModelCompletion, AvailableModel } from '../../agent/contracts/model.ts';
-import type { BackendRequest, SessionBackend } from '../engines/backend.ts';
-import type { ModelConfiguration } from './model-configuration.ts';
+import type { BackendRequest, SessionBackend } from '#modules/engines';
+import type { AvailableModel, ModelCompletion } from '../../agent/contracts/model.ts';
+import { RequestGate } from '../../agent/providers/index.ts';
+
+import type { ModelConfiguration } from '#shared/contracts';
 
 interface Admission {
   gate: RequestGate;

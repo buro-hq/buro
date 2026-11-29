@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import type { SessionMessage } from './session.ts';
+
+import type { SessionMessage } from '#shared/contracts';
 
 export const observationHash = (value: unknown): string => createHash('sha256').update(JSON.stringify(value) ?? 'null').digest('hex');
 

@@ -1,9 +1,9 @@
-import { fileURLToPath } from 'node:url';
+import type { Commands } from '#modules/commands';
+import type { Projects } from '#modules/projects';
+import { type Tool, objectArguments } from '#modules/tools';
+
 import { readFileSync } from 'node:fs';
-import type { Commands } from '../commands/command.ts';
-import type { Projects } from '../projects/project.ts';
-import { objectArguments } from '../tools/arguments.ts';
-import type { Tool } from '../tools/tool.ts';
+import { fileURLToPath } from 'node:url';
 
 const string = { type: 'string' };
 const integer = { type: 'integer', minimum: 1 };

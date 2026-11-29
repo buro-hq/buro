@@ -5,12 +5,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { createApplication } from '../../modules/application/create-application.ts';
 import { apiMethods } from '../../modules/api/dispatch.ts';
-import { ApiClient } from '../../modules/api/client.ts';
+import { ApiClient } from '#shared/lib';
 import { startApiServer } from '../../modules/api/server.ts';
 import { JsonStorage } from '../../modules/storage/json-storage.ts';
 import type { Application } from '../../modules/application/application.ts';
 import type { LaunchOptions } from '#shared/contracts';
-import { queryAffected } from '../../src/data/query-notifications.ts';
+import { queryAffected } from '../../src/shared/api/query-notifications.ts';
 import { presetApplication } from '../fixtures/preset-application.ts';
 
 for (const adapter of ['sqlite', 'json']) {

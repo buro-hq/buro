@@ -1,38 +1,26 @@
+import { AgentService, sessionTools } from '#modules/agents';
+import { commandTools, SandboxedCommands, verificationTools, type Verification } from '#modules/commands';
+import { DeliveryService, GitHubPublisher } from '#modules/deliveries';
+import { EventBus } from '#modules/events';
+import { fileTools } from '#modules/files';
+import { MaterialService, materialTools } from '#modules/materials';
+import { ModelCatalog, ModelRegistry, modelTransports } from '#modules/models';
+import { PresetService } from '#modules/presets';
+import { PreviewService, previewTools } from '#modules/previews';
+import { ProjectService } from '#modules/projects';
+import { captureGitTree } from '#modules/repositories';
+import { GitChanges, ResultService } from '#modules/results';
+import { RunService } from '#modules/runs';
+import { ActivityLog, ConversationStore, receiptTools, SessionService, type ToolReceipt } from '#modules/sessions';
+import { SettingsService } from '#modules/settings';
+import { type StorageEngine, SqliteStorage } from '#modules/storage';
+
+import { TaskService } from '#modules/tasks';
+import { ToolRegistry } from '#modules/tools';
+import { UsageService } from '#modules/usage';
+import { WorkStateService, workStateTools } from '#modules/work-state';
+import { GitWorkspaces } from '#modules/workspaces';
 import path from 'node:path';
-import { AgentService } from '../agents/agent-service.ts';
-import { PresetService } from '../presets/index.ts';
-import { sessionTools } from '../agents/session-tools.ts';
-import { verificationTools, type Verification } from '../commands/verification-tools.ts';
-import { commandTools } from '../commands/command-tools.ts';
-import { SandboxedCommands } from '../commands/sandboxed-commands.ts';
-import { EventBus } from '../events/event-bus.ts';
-import { fileTools } from '../files/file-tools.ts';
-import { ModelCatalog } from '../models/model-catalog.ts';
-import { ModelRegistry } from '../models/model-registry.ts';
-import { modelTransports } from '../models/transports.ts';
-import { MaterialService } from '../materials/material-service.ts';
-import { materialTools } from '../materials/material-tools.ts';
-import { ProjectService } from '../projects/project-service.ts';
-import { PreviewService } from '../previews/preview-service.ts';
-import { DeliveryService } from '../deliveries/delivery-service.ts';
-import { GitHubPublisher } from '../deliveries/github-publisher.ts';
-import { previewTools } from '../previews/preview-tools.ts';
-import { UsageService } from '../usage/index.ts';
-import { WorkStateService, workStateTools } from '../work-state/index.ts';
-import { captureGitTree } from '../repositories/snapshot.ts';
-import { RunService } from '../runs/run-service.ts';
-import { ResultService } from '../results/result-service.ts';
-import { GitChanges } from '../results/git-changes.ts';
-import { ActivityLog } from '../sessions/activity-log.ts';
-import { SessionService } from '../sessions/session-service.ts';
-import { ConversationStore } from '../sessions/conversation-store.ts';
-import { receiptTools, type ToolReceipt } from '../sessions/receipts.ts';
-import { SettingsService } from '../settings/settings-service.ts';
-import type { StorageEngine } from '../storage/record-store.ts';
-import { SqliteStorage } from '../storage/sqlite-storage.ts';
-import { TaskService } from '../tasks/task-service.ts';
-import { ToolRegistry } from '../tools/tool-registry.ts';
-import { GitWorkspaces } from '../workspaces/git-workspaces.ts';
 import type { Application, ApplicationOptions } from './application.ts';
 import { closeResources } from './close-resources.ts';
 import { ownApplication, type ApplicationOwnership } from './ownership.ts';
@@ -150,10 +138,10 @@ const composeApplication = async (scope: {
       base: 'HEAD',
     }),
   });
-  const workspaces = new GitWorkspaces({
+  const workspaces = input.workspaces ?? new GitWorkspaces({
     directory: path.join(input.directory, 'workspaces'),
   });
-  const commands = new SandboxedCommands({
+  const commands = input.commands ?? new SandboxedCommands({
     privatePaths: [privateDirectory],
   });
   const workState = new WorkStateService({

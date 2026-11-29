@@ -1,6 +1,6 @@
-import type { ModelPricing } from '#shared/contracts';
+import type { SessionBackend } from '#modules/engines';
+import type { ModelInfo, ModelPricing } from '#shared/contracts';
 import type { ModelMessage } from '../../agent/contracts/model.ts';
-import type { SessionBackend } from '../engines/backend.ts';
 
 /** Private transport state belongs to its model adapter, not public history. */
 export interface AdapterState {
@@ -22,16 +22,6 @@ export interface Model {
   outputTokens: number;
   pricing?: ModelPricing;
   contextHeadroom?: number;
-}
-
-/** Public metadata without transports or credential resolvers. */
-export interface ModelInfo {
-  id: string;
-  name: string;
-  backendId: string;
-  model: string;
-  contextTokens: number;
-  outputTokens: number;
 }
 
 /** Model routing and adapter-owned conversation context. */

@@ -1,11 +1,11 @@
+import { createApplication } from '#modules/application';
+import { SandboxedCommands } from '#modules/commands';
+import type { BackendRequest, SessionBackend } from '#modules/engines';
+import { safeGit } from '#modules/repositories';
+import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { randomUUID, createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
-import { createApplication } from '../modules/application/create-application.ts';
-import { SandboxedCommands } from '../modules/commands/sandboxed-commands.ts';
-import { safeGit } from '../modules/repositories/git.ts';
-import type { SessionBackend, BackendRequest } from '../modules/engines/backend.ts';
 import type { ModelCompletion, ModelTiming } from '../agent/contracts/model.ts';
 import fixture from './fixtures/ready-queue.json' with { type: 'json' };
 

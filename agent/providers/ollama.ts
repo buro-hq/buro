@@ -1,10 +1,4 @@
-import type {
-  ModelProvider,
-  ModelToolCall,
-  ModelCompletion,
-  AvailableModel,
-  ModelTiming,
-} from '../contracts/model.ts';
+import type { ModelProvider, ModelToolCall, ModelCompletion, AvailableModel, ModelTiming, ModelSamplingSettings } from '../contracts/model.ts';
 import {
   RequestGate,
   observer,
@@ -19,7 +13,7 @@ import {
   type HttpOptions,
 } from './http.ts';
 import { ProviderFailure } from '../contracts/provider-errors.ts';
-import { samplingParameters, type ModelSamplingSettings } from './sampling.ts';
+import { samplingParameters } from './sampling.ts';
 
 export type OllamaOptions = HttpOptions & {
   id: string;

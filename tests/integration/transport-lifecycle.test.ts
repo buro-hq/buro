@@ -8,9 +8,10 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { ModelAdmission } from '../../modules/models/admission.ts';
 import { modelTransports } from '../../modules/models/transports.ts';
 import { CodexBackend } from '../../modules/engines/codex-backend.ts';
-import { ModelRegistry } from '../../modules/models/model-registry.ts';
+import { ModelRegistry } from '../../modules/models/registry.ts';
 import type { BackendRequest } from '../../modules/engines/backend.ts';
-import type { ModelConfiguration } from '../../modules/models/model-configuration.ts';
+
+import type { ModelConfiguration } from '#shared/contracts';
 
 const request = (workspace = '.', sessionId = 'session'): BackendRequest => ({
   requestId: sessionId,

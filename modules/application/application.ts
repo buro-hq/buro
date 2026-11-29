@@ -1,25 +1,27 @@
-import type { Agents } from '../agents/agent.ts';
-import type { Usage, Presets, WorkStates } from '#shared/contracts';
-import type { Notifications } from '../events/notifications.ts';
-import type { ModelConfigurations, ModelTransport } from '../models/model-configuration.ts';
-import type { Models } from '../models/model.ts';
-import type { Materials, MaterialLoader } from '../materials/material.ts';
-import type { Projects } from '../projects/project.ts';
-import type { Previews } from '../previews/preview.ts';
-import type { Deliveries, ResultPublisher } from '../deliveries/delivery.ts';
-import type { Runs } from '../runs/run.ts';
-import type { Results } from '../results/result.ts';
-import type { ActivityHistory } from '../sessions/activity.ts';
-import type { Sessions } from '../sessions/session.ts';
-import type { Settings } from '../settings/settings.ts';
-import type { Tasks } from '../tasks/task.ts';
-import type { Tools } from '../tools/tool.ts';
-import type { StorageEngine } from '../storage/record-store.ts';
+import type { Agents } from '#modules/agents';
+import type { Commands } from '#modules/commands';
+import type { Deliveries, ResultPublisher } from '#modules/deliveries';
+import type { Notifications } from '#modules/events';
+import type { MaterialLoader, Materials } from '#modules/materials';
+import type { ModelConfigurations, Models, ModelTransport } from '#modules/models';
+import type { Previews } from '#modules/previews';
+import type { Projects } from '#modules/projects';
+import type { Results } from '#modules/results';
+import type { Runs } from '#modules/runs';
+import type { ActivityHistory, Sessions } from '#modules/sessions';
+import type { Settings } from '#modules/settings';
+import type { StorageEngine } from '#modules/storage';
+import type { Tasks } from '#modules/tasks';
+import type { Tools } from '#modules/tools';
+import type { Workspaces } from '#modules/workspaces';
+import type { Presets, Usage, WorkStates } from '#shared/contracts';
 
 /** Replaceable process boundaries with working defaults. */
 export interface ApplicationOptions {
   directory: string;
   storage?: StorageEngine;
+  commands?: Commands;
+  workspaces?: Workspaces;
   transports?: ModelTransport[];
   publishers?: ResultPublisher[];
   materialLoaders?: MaterialLoader[];

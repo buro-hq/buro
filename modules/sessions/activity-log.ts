@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import type { Activity, ActivityHistory, ActivityStore } from './activity.ts';
+import type { Activity } from '#shared/contracts';
+import type { ActivityHistory, ActivityStore } from './activity.ts';
 
 /** Records and reads activity without requiring event replay to use a session. */
 export class ActivityLog implements ActivityHistory {

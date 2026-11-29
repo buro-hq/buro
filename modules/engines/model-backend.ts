@@ -1,13 +1,13 @@
+import { setTimeout as delay } from 'node:timers/promises';
 import type {
+  AvailableModel,
   ModelCompletion,
   ModelProvider,
   ModelUsage,
-  AvailableModel,
 } from '../../agent/contracts/model.ts';
-import type { BackendRequest, SessionBackend } from './backend.ts';
-import { setTimeout as delay } from 'node:timers/promises';
 import { isProviderFailure } from '../../agent/contracts/provider-errors.ts';
-import { observer } from '../../agent/providers/http.ts';
+import { observer } from '../../agent/providers/index.ts';
+import type { BackendRequest, SessionBackend } from './backend.ts';
 
 /** Reuses portable model transports without giving them filesystem or process responsibilities. */
 export class ModelBackend implements SessionBackend {

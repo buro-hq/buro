@@ -1,12 +1,12 @@
+import type { ToolResult } from '#modules/tools';
 import type {
+  AvailableModel,
   ModelCompletion,
   ModelProvider,
-  ModelToolCall,
-  AvailableModel,
-  ModelUsage,
   ModelTiming,
+  ModelToolCall,
+  ModelUsage,
 } from '../../agent/contracts/model.ts';
-import type { ToolResult } from '../tools/tool.ts';
 
 type ModelRequest = Parameters<ModelProvider['complete']>[0];
 

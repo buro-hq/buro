@@ -70,3 +70,10 @@ export interface ModelProvider {
     onEvent?: (event: ModelStreamEvent) => void;
   }): Promise<ModelCompletion>;
 }
+
+/** Optional model-card settings; omitted values retain the server's defaults. */
+export type ModelSamplingSettings = {
+  temperature?: number;
+  topP?: number;
+  presencePenalty?: number;
+};

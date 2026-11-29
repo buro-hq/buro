@@ -1,6 +1,6 @@
+import { t } from '@/shared/i18n';
 import { Loader, Text } from '@mantine/core';
 import type { ReactElement } from 'react';
-import { t } from '@/i18n/index.ts';
 import { ErrorNotice } from './error-notice.tsx';
 
 /** A small read-state indicator that preserves already displayed data. */

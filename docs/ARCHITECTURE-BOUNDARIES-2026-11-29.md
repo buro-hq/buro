@@ -36,4 +36,4 @@ Regression coverage includes mixed built-in/extension resource limits, extension
 
 Validation completed with 200 passing application tests, all three browser scenarios, lint/format/type checks and the production build. These checks use controlled responses and real local files/processes; no paid inference was launched.
 
-The broader public-module-entry-point and frontend structure migration, extraction from the large session service, and configurable command/workspace boundary adapters remain separate structural work. This correction does not establish a model quality ranking or a universal savings percentage. No paid inference is needed for its boundary regressions.
+The subsequent [structure and ownership migration](STRUCTURE.md) completes the public entries, shared API boundary, FSD organization, session-service extraction and configurable command/workspace adapters. This correction does not establish a model quality ranking or a universal savings percentage. No paid inference is needed for its boundary regressions.

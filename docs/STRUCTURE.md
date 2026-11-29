@@ -1,52 +1,86 @@
-# Folder conventions
+# Folder conventions and module ownership
 
-These conventions record the completed folder quiz. The first migration moved the shared UI components to `src/shared/ui`, introduced the `@/` browser alias, and added shared review contracts under root `shared/contracts`. Existing feature pages, server filenames and test locations remain to be migrated incrementally.
+The runtime, public-entry-point and frontend migration is implemented as of 29 November 2026. These boundaries organize application code; they do not add execution phases or required agent roles.
 
 ## Runtime boundaries
 
-`modules/` contains server features. `src/` contains the browser UI. `agent/` remains a portable SDK with no dependency on either application implementation. Root `shared/` contains contracts and utilities used by multiple runtimes; browser-only infrastructure belongs to `src/shared/`.
+`modules/` contains server features. `src/` contains the browser application. `agent/` is the portable SDK and has no application dependency. Root `shared/contracts/` owns transport data shapes and API request/response types. Root `shared/lib/` owns the browser-safe API client used by UI, CLI and automation. Browser-only infrastructure belongs in `src/shared/`.
 
-Shared is organized by purpose, rather than becoming a second application module. Public data shapes and API request/response types belong in `shared/contracts/`. Storage interfaces, process handles, credential records and other implementation details stay with their owners. Universal utilities can enter shared immediately; business rules remain feature-owned.
+Storage ports, private credentials, provider continuation, live processes and execution adapters remain server-owned. Common contracts do not import server implementation. Sampling settings belong to the SDK contract rather than a provider implementation.
 
-## UI
+Clients import data types through `#shared/contracts` and the common client through `#shared/lib`. These are the authoritative definitions; old server contract/client forwarding files were removed.
 
-Use [Feature-Sliced Design](https://feature-sliced.design/docs/reference/layers): app, pages, widgets, features, entities and shared. Create only layers and slices with actual responsibilities. Pages may own their page-specific logic; extracting a feature should identify a reusable user action. Slices depend on lower layers through public entry points.
+## Server features
 
-Shared UI uses Atomic Design categories: `src/shared/ui/atoms/`, `molecules/` and further categories when needed. These describe component composition inside shared UI; business actions and domain-specific widgets retain their FSD owners. Generic feedback components (`ErrorNotice`, `QueryFeedback`) and the action state hook (`useOperation`) live in `src/shared/ui/molecules/` and `src/shared/lib/` respectively. Consumers use the public `@/shared/ui` and `@/shared/lib` entries.
+All 24 server modules have an `index.ts` with explicit exports. Consumers in another feature, the daemon, CLI and scripts use `#modules/<feature>`. Imports inside a feature are relative. Node package imports resolve these entries during direct TypeScript execution; the server needs no additional alias loader.
+
+Small modules remain flat. Service and registry filenames are short within their owner: `sessions/service.ts`, `sessions/store.ts`, `models/catalog.ts`, `models/registry.ts`. Backend variants and different command tools retain descriptive names where there is a real distinction.
+
+`SessionService` owns conversation identity, active turns, cancellation, model switching, the common loop and conversation persistence. Its request/execution responsibilities are separate:
+
+| Owner                        | Responsibility                                                                          |
+| ---------------------------- | --------------------------------------------------------------------------------------- |
+| `sessions/views.ts`          | Portable request projections, density calibration and copied checkpoints                |
+| `sessions/model-turn.ts`     | Backend request identity, frozen prices, attempt accounting and joined native callbacks |
+| `sessions/tool-execution.ts` | Tool dispatch, workspace evidence, recurrence observations and full-output receipts     |
+| `sessions/history.ts`        | Interrupted-exchange repair and portable response accumulation                          |
+
+Helpers return new conversation additions to the session owner. They do not own an independent mutable conversation or call back into a service locator. Native callbacks remain sequential, completed tool results survive canceled post-execution evidence, and private continuation stays with the selected model adapter.
+
+`ApplicationOptions` accepts `commands` and `workspaces` alongside storage, transports, publishers and material loaders. Defaults use the existing isolated commands and Git workspaces. The application closes its command adapter once after work has stopped; workspace adapters implement preparation without acquiring a new global lifecycle contract. Supplying an adapter does not require replacing tools after composition.
+
+## Browser slices
+
+The UI uses Feature-Sliced Design. Pages own page-specific logic, features own user actions, widgets compose features, and entities hold reusable domain controls. Shared UI uses Atomic Design categories. All source filenames use kebab-case; exported symbols retain their usual PascalCase/camelCase names.
 
 ```text
 src/
+  main.tsx
   app/
+    index.ts
+    ui/application.tsx
   pages/
     models/
-      index.ts
-      ui/page.tsx
-  features/
-    edit-model/
-      index.ts
-      ui/editor.tsx
+    tasks/
+    runs/
+    office/
+    materials/
+    agents/
+    settings/
+    presets/
   widgets/
     run-detail/
+  features/
+    edit-model/
+    edit-task/
+    connect-project/
+    session-history/
+    run-preview/
+    publish-run/
+    run-review/
+    work-state/
+    presets/
+  entities/
+    run/
+    preset/
   shared/
     api/
     i18n/
-    lib/
     theme/
+    lib/
     ui/
       atoms/
       molecules/
 ```
 
-## Server and imports
+A cross-slice import uses its public `@/<layer>/<slice>` entry; internal files use relative paths. Dependencies go to lower layers. Shared segments can use other shared segments through their public entries. The browser reads shared DTOs rather than importing server interfaces or storage types.
 
-Small server modules remain flat. Filenames are short within their folder: `models/catalog.ts`, `registry.ts`, `configuration.ts`. Keep distinctions such as different engine backends when shortening would make names ambiguous. Every module has an `index.ts` with explicit public exports; other modules use that entry point.
+## Tests and enforcement
 
-All filenames use kebab-case, including React components. Component and class symbols retain PascalCase. Use aliases across modules and relative paths inside one module. The UI alias is `@/`; server aliases use Node's native package imports, `#modules/` and `#shared/`, so direct TypeScript execution does not require another loader. Keep SDK-internal imports portable.
+Tests live under `tests/unit`, `tests/integration` and `tests/e2e`, with shared fixtures under `tests/fixtures`. Unit tests cover isolated transformations and tooling rules; integration tests exercise feature/provider interaction, files and process boundaries; e2e covers browser/launcher workflows. A focused test may import its implementation directly. Product features still use their owners' public entries.
 
-The initial native entry point is `#shared/contracts`, backed by an explicit export list. Other server aliases and public module entry points are still planned. Shared UI consumers use `@/shared/ui`; its internal file paths are not a second public API.
+`npm test` includes unit and integration directories explicitly. `npm run test:e2e` covers browser scenarios; `npm run test:style` remains a focused tooling check. Moving tests also updates fixture URLs and independent discovery scripts.
 
-## Tests
+`npm run check` enforces server entries, runtime separation and FSD import directions with `tooling/eslint-boundaries.mjs`, in addition to formatting, lint and types. Regression examples exercise both permitted contracts and rejected implementation dependencies. The rule inspects static imports, re-exports and literal dynamic imports; it is a source organization check, not a runtime permission boundary.
 
-All tests belong under `tests/`: unit, integration and e2e. Fixtures remain under `tests/fixtures/`. Classify by what a test exercises: browser/launcher flows are e2e, real module and provider interactions are integration, isolated transformations are unit. Update discovery scripts and fixture paths when moving files.
-
-These are organization conventions, not new execution phases or admission checks for agent work.
+Validation completed with 203 unit/integration tests, all three browser scenarios, lint/format/types and the production build. This confirms local behavior across the refactor; it does not measure a model quality or token-cost improvement. No paid inference was needed for these checks.

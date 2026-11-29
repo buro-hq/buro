@@ -12,15 +12,14 @@ import { ModelBackend } from '../../modules/engines/model-backend.ts';
 import { CodexBackend } from '../../modules/engines/codex-backend.ts';
 import { ModelAdmission } from '../../modules/models/admission.ts';
 import { modelTransports } from '../../modules/models/transports.ts';
-import { ModelRegistry } from '../../modules/models/model-registry.ts';
+import { ModelRegistry } from '../../modules/models/registry.ts';
 import { conversationContext, projectContext, type ProjectionState } from '../../modules/sessions/context.ts';
 import { verificationTools, type Verification } from '../../modules/commands/verification-tools.ts';
 import { safeGit } from '../../modules/repositories/git.ts';
 import { UsageService, usageCost } from '../../modules/usage/index.ts';
 import { SqliteStorage } from '../../modules/storage/sqlite-storage.ts';
-import { EventBus } from '../../modules/events/event-bus.ts';
-import type { UsageAttempt } from '#shared/contracts';
-import type { Run } from '../../modules/runs/run.ts';
+import { EventBus } from '../../modules/events/bus.ts';
+import type { UsageAttempt, Run } from '#shared/contracts';
 
 const reply = () => ({ model: 'fixture', finish: 'stop' as const, message: { role: 'assistant' as const, content: 'Done' } });
 const fixture = async (t: { after(callback: () => Promise<void>): void }, complete: ModelProvider['complete']) => {

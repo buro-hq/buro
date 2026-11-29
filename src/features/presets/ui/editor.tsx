@@ -1,11 +1,11 @@
+import type { LaunchOptions, LaunchPreset } from '#shared/contracts';
+import { useApiQuery, useApplication } from '@/shared/api';
+import { LaunchOptionsEditor } from '@/entities/run';
+import { t } from '@/shared/i18n';
+import { useOperation } from '@/shared/lib';
+import { ErrorNotice, QueryFeedback } from '@/shared/ui';
 import { Button, Modal, Stack, TextInput } from '@mantine/core';
 import { useState, type ReactElement } from 'react';
-import type { LaunchOptions, LaunchPreset } from '#shared/contracts';
-import { useApplication, useApiQuery } from '@/data/application.tsx';
-import { LaunchOptionsEditor } from '@/entities/run';
-import { ErrorNotice, QueryFeedback } from '@/shared/ui';
-import { useOperation } from '@/shared/lib';
-import { t } from '@/i18n/index.ts';
 
 /** A saved preset or a new draft, with a callback for closing its editor. */
 export interface PresetEditorProps {

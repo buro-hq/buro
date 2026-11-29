@@ -1,14 +1,14 @@
+import { randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { selectRecords } from './record-query.ts';
 import type {
+  RecordQuery,
   RecordStore,
+  RecordWrite,
   StorageEngine,
   StoredRecord,
-  RecordQuery,
-  RecordWrite,
 } from './record-store.ts';
-import { selectRecords } from './record-query.ts';
 
 /** Provides the same record contract using one atomic JSON file per feature. */
 export class JsonStorage implements StorageEngine {

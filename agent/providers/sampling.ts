@@ -1,9 +1,4 @@
-/** Optional model-card settings; omitted values retain the server's defaults. */
-export type ModelSamplingSettings = {
-  temperature?: number;
-  topP?: number;
-  presencePenalty?: number;
-};
+import type { ModelSamplingSettings } from '../contracts/model.ts';
 
 /** Projects explicitly supplied sampling settings to the provider wire names. */
 export const samplingParameters = (settings?: ModelSamplingSettings): Record<string, number> => {

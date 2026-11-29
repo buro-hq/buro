@@ -1,12 +1,4 @@
-import type { ReviewSettings } from '#shared/contracts';
-
-/** Application defaults are overridden explicitly by a run, without a configuration hierarchy. */
-export interface ApplicationSettings {
-  id: string;
-  defaultModelId?: string;
-  instructions: string;
-  review?: ReviewSettings;
-}
+import type { ApplicationSettings } from '#shared/contracts';
 
 /** Defaults are independent of project and agent identities. */
 export interface Settings {

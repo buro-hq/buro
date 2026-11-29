@@ -2,13 +2,13 @@
 
 Buro is a local workspace for tasks carried out by agents. The user describes an outcome, the application creates an isolated attempt, and agents choose tools, models and collaborators. The server owns state, files and execution lifetimes; the quality of the result also depends on the model and how it organizes the work.
 
-This page reflects the implementation on November 25, 2026. Planned changes are marked separately. Comparisons use official project documentation, not measurements of their models' coding quality.
+This page reflects the implementation on November 29, 2026. Earlier measured model comparisons retain their original dates and revisions. Planned changes are marked separately. Comparisons use official project documentation, not measurements of their models' coding quality.
 
-| Status                      | Scope                                                                                                                                           |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Implemented                 | One server, independent modules, SQLite, a shared session loop, model switching, collaborators, Git worktrees, UI/CLI, previews and publication |
-| Selected, migration pending | UI FSD, shared contracts, short filenames, public index.ts entry points, import aliases and test groups                                         |
-| Under evaluation            | Reliable collaboration with small models and efficient context on large projects                                                                |
+| Status           | Scope                                                                                                                                           |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Implemented      | One server, independent modules, SQLite, a shared session loop, model switching, collaborators, Git worktrees, UI/CLI, previews and publication |
+| Implemented      | UI FSD, shared contracts, short filenames, public index.ts entry points, import aliases and test groups                                         |
+| Under evaluation | Reliable collaboration with small models and efficient context on large projects                                                                |
 
 ## 1. System overview
 
@@ -20,7 +20,7 @@ One server process composes feature modules through ordinary method calls. Comma
 
 `Application` composes interfaces and closes resources. Each feature owns its records instead of sharing one mutable application snapshot. Constructors receive the dependencies they need. See [createApplication](modules/application/create-application.ts) and the [Application interface](modules/application/application.ts).
 
-The API binds to loopback and requires authentication. UI and CLI use the same methods. Commands return results directly; notifications identify data to refresh. Subscribers do not orchestrate execution. See the [API server](modules/api/server.ts), [contract](modules/api/contract.ts) and [EventBus](modules/events/event-bus.ts).
+The API binds to loopback and requires authentication. UI and CLI use the same methods. Commands return results directly; notifications identify data to refresh. Subscribers do not orchestrate execution. See the [API server](modules/api/server.ts), [contract](shared/contracts/api.ts) and [EventBus](modules/events/bus.ts).
 
 ## 2. Entities and relationships
 
@@ -50,7 +50,7 @@ A task can have multiple attempts. A session keeps its identity when its model c
 
 [Diagram source](docs/assets/architecture/agent-loop.mmd)
 
-[SessionService](modules/sessions/session-service.ts) implements the loop. HTTP adapters return tool proposals; native backends may invoke tools through a callback. Both paths use the same [ToolRegistry](modules/tools/tool-registry.ts).
+[SessionService](modules/sessions/service.ts) implements the loop. Request projection/calibration, metered backend calls and tool evidence/receipts have separate owners within `sessions`; conversation lifetime and persistence remain with the service. HTTP adapters return tool proposals; native backends may invoke tools through a callback. Both paths use the same [ToolRegistry](modules/tools/registry.ts).
 
 The response is saved before its proposed tools execute. Incomplete proposals do not become actions. Expected tool failures return as results the model can act on. Configurable retries of temporary HTTP failures repeat generation, not commands that have already executed.
 
@@ -68,7 +68,7 @@ A collaborator is another session using the same loop. A saved agent description
 
 Application default instructions are a shared policy: they reach every conversation in the attempt, collaborators and reviewers included. A run's instructions override applies to the main session only and is never inherited by collaborators; a collaborator's own instructions stay local to it and are never inherited by the sessions it starts, so a coordination assignment cannot silently propagate downward.
 
-Read-only access is inherited, and the available tool set can narrow. Waiting tracks circular dependencies between sessions. When a run's root turn finishes, its background sessions are stopped and joined. Optional team review can then continue the attempt through new sessions. See [session tools](modules/agents/session-tools.ts) and [Sessions.wait](modules/sessions/session-service.ts).
+Read-only access is inherited, and the available tool set can narrow. Waiting tracks circular dependencies between sessions. When a run's root turn finishes, its background sessions are stopped and joined. Optional team review can then continue the attempt through new sessions. See [session tools](modules/agents/session-tools.ts) and [Sessions.wait](modules/sessions/service.ts).
 
 Review is an ordinary exchange: request an independent opinion, read findings, fix the code and send the revision back. It does not require a separate workflow engine.
 
@@ -96,7 +96,7 @@ The [work-state module](modules/work-state/index.ts) separately owns explicit ag
 
 Providers serialize the shared request directly. The previous non-thinking Ollama commentary filter and its extra context-projection hooks were removed. There is no R1 JSON tool emulation or model-name routing in the session loop. Native tool proposals come from the configured backend's protocol; ordinary assistant prose is retained as text.
 
-Context size currently uses an approximate serialized-size estimate. Instructions and the initial and current assignments are retained. The stable selector prioritizes the latest observed exchange over spare capacity. It keeps correlated calls/results, or a bounded literal observation when the full completed exchange cannot fit; its checkpoint references the saved source messages. A tool result larger than a fixed inline limit is stored outside the conversation as a receipt: the message keeps the exit status, both ends of the output and the receipt id, and `receipt_read` returns any character range of the saved full output to an authorized conversation. Large tool results may still be shortened in the request view while retaining observed status and references. Exact tokenization, model-generated semantic summaries and a repository index are not implemented yet. See [context selection](modules/sessions/context.ts), [receipts](modules/sessions/receipts.ts), [ModelRegistry](modules/models/model-registry.ts) and the [compaction follow-up](docs/AGENT-EFFICIENCY-FOLLOWUP-2026-11-28.md).
+Context size currently uses an approximate serialized-size estimate. Instructions and the initial and current assignments are retained. The stable selector prioritizes the latest observed exchange over spare capacity. It keeps correlated calls/results, or a bounded literal observation when the full completed exchange cannot fit; its checkpoint references the saved source messages. A tool result larger than a fixed inline limit is stored outside the conversation as a receipt: the message keeps the exit status, both ends of the output and the receipt id, and `receipt_read` returns any character range of the saved full output to an authorized conversation. Large tool results may still be shortened in the request view while retaining observed status and references. Exact tokenization, model-generated semantic summaries and a repository index are not implemented yet. See [context selection](modules/sessions/context.ts), [receipts](modules/sessions/receipts.ts), [ModelRegistry](modules/models/registry.ts) and the [compaction follow-up](docs/AGENT-EFFICIENCY-FOLLOWUP-2026-11-28.md).
 
 ## 6. Persistence and UI updates
 
@@ -106,11 +106,11 @@ Context size currently uses an approximate serialized-size estimate. Instruction
 
 SQLite stores records in module-owned namespaces within one file. `RecordStore` returns detached values and allows a different storage implementation. Diagnostic activity is separate from current entity state and is not replayed to reconstruct the application.
 
-Conversation metadata and individual messages share a namespace, allowing an atomic append of new messages and the updated header. Ordinary turns do not rewrite earlier messages. Session lists return metadata; `sessions.messages` reads bounded pages using stable positions. Execution loads the selected conversation into memory in pages. The JSON adapter preserves the contract but physically rewrites its namespace file. See [ConversationStore](modules/sessions/conversation-store.ts) and [SqliteStorage](modules/storage/sqlite-storage.ts).
+Conversation metadata and individual messages share a namespace, allowing an atomic append of new messages and the updated header. Ordinary turns do not rewrite earlier messages. Session lists return metadata; `sessions.messages` reads bounded pages using stable positions. Execution loads the selected conversation into memory in pages. The JSON adapter preserves the contract but physically rewrites its namespace file. See [ConversationStore](modules/sessions/store.ts) and [SqliteStorage](modules/storage/sqlite-storage.ts).
 
 Credentials and private continuation stay out of public messages and notifications. This is a logical separation: the server owns both kinds of records. The application targets one local user; tenant isolation is not implemented.
 
-UI queries subscribe to relevant entity and owner changes. A bounded refresh window coalesces notifications without postponing updates indefinitely. Changes during an in-flight read trigger another read after it finishes. Reconnection refreshes records without replaying commands. Provisional response text is displayed separately. See [queryAffected](src/data/query-notifications.ts), [QuerySubscription](src/data/query-subscription.ts) and [SessionView](src/features/runs/SessionView.tsx).
+UI queries subscribe to relevant entity and owner changes. A bounded refresh window coalesces notifications without postponing updates indefinitely. Changes during an in-flight read trigger another read after it finishes. Reconnection refreshes records without replaying commands. Provisional response text is displayed separately. See [queryAffected](src/shared/api/query-notifications.ts), [QuerySubscription](src/shared/api/query-subscription.ts) and [SessionView](src/features/session-history/ui/view.tsx).
 
 ## 7. Files, results and recovery
 
@@ -122,7 +122,7 @@ On an ordinary start, existing user changes become the run's baseline. The resul
 
 Collaborators within one run share files and must coordinate writes. Different runs use separate worktrees. A worktree isolates attempt files; the OS sandbox separately constrains processes. Commands and file tools use macOS `sandbox-exec` or Linux `bubblewrap`. A supported Windows command sandbox is not implemented yet. Previews use the same command adapter with a separate lifetime.
 
-Applying and publishing are independent of completion. Publication creates a workspace on a remote base and applies only the attempt's patch. PR descriptions remain empty unless explicitly supplied. See [GitWorkspaces](modules/workspaces/git-workspaces.ts), [ResultService](modules/results/result-service.ts) and [DeliveryService](modules/deliveries/delivery-service.ts).
+Applying and publishing are independent of completion. Publication creates a workspace on a remote base and applies only the attempt's patch. PR descriptions remain empty unless explicitly supplied. See [GitWorkspaces](modules/workspaces/git-workspaces.ts), [ResultService](modules/results/service.ts) and [DeliveryService](modules/deliveries/service.ts).
 
 Startup acquires ownership of the application directory before marking abandoned work interrupted. Continuing creates a new attempt with saved files and portable history. It does not restore an exact internal instruction pointer or automatically repeat actions with uncertain external outcomes. Interrupted publications are not automatically restarted.
 
@@ -131,16 +131,16 @@ Startup acquires ownership of the application directory before marking abandoned
 | Contract                     | Replace or add                                | Definition                                                                                    |
 | ---------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | SessionBackend               | HTTP model or native agent process            | [backend.ts](modules/engines/backend.ts)                                                      |
-| ModelTransport               | Backend construction from connection settings | [model-configuration.ts](modules/models/model-configuration.ts)                               |
+| ModelTransport               | Backend construction from connection settings | [model-configuration.ts](modules/models/connection.ts)                                        |
 | Tool                         | Action definition, effect and implementation  | [tool.ts](modules/tools/tool.ts)                                                              |
 | StorageEngine / SessionStore | Records and conversation persistence          | [record-store.ts](modules/storage/record-store.ts), [session.ts](modules/sessions/session.ts) |
 | CommandSandbox               | Process execution environment                 | [sandbox.ts](modules/commands/sandbox.ts)                                                     |
 | MaterialLoader               | Attachment format extraction                  | [material.ts](modules/materials/material.ts)                                                  |
 | ResultPublisher              | External publication mechanism                | [delivery.ts](modules/deliveries/delivery.ts)                                                 |
 
-Adapters are composed in `createApplication`; tools register through `Tools.register`. Replacing a backend does not require another role or a branch in the session loop. Plugin installation, discovery and versioning are not implemented. Existing interfaces provide boundaries for packaging modules later.
+`ApplicationOptions.commands` and `ApplicationOptions.workspaces` select execution and workspace adapters with the existing defaults. Adapters are composed in `createApplication`; tools register through `Tools.register`. Replacing a backend does not require another role or a branch in the session loop. Plugin installation, discovery and versioning are not implemented. Existing interfaces provide boundaries for packaging modules later.
 
-Small server modules remain flat. The selected UI conventions are FSD and Atomic Design within shared components. Public `index.ts` entry points, aliases and root `shared/contracts` for common DTOs are planned. Internal storage interfaces remain with their owners. This migration is pending; see [folder conventions](docs/STRUCTURE.md) for target paths.
+Small server modules remain flat and expose explicit `index.ts` entries through `#modules/<feature>`. Common DTOs and the shared API client live under root `shared/`; storage and execution ports remain server-owned. The UI uses FSD public slices and Atomic Design within shared components. Static import checks enforce these boundaries. See [folder conventions and ownership](docs/STRUCTURE.md) for the implemented paths.
 
 ## 9. Related projects
 
@@ -185,7 +185,7 @@ Private reports remain in ignored `artifacts/model-evaluation/`. Only aggregates
 
 | Area                | Next step                                                    | Intended outcome                                                  |
 | ------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------- |
-| Source organization | Apply the agreed folder, contract and import migration       | Understand module boundaries without reading every implementation |
+| Source organization | Preserve public entries and enforced dependency directions   | Understand module boundaries without reading every implementation |
 | Coordination        | Compare thinking runs and investigate repeated delegation    | Fewer unnecessary turns while retaining quality                   |
 | Context             | Test explicit collaborator facts, then repository navigation | Less ambiguous assignments and repeated reading                   |
 | Long histories      | Measure conversation loading and context estimates           | Observable cost of long sessions                                  |

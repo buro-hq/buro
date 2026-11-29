@@ -1,10 +1,10 @@
+import type { LaunchOptions, ReviewSettings } from '#shared/contracts';
+import { t } from '@/shared/i18n';
 import { Button, Checkbox, Collapse, Group, Select, Stack, Textarea } from '@mantine/core';
 import { useState, type ReactElement } from 'react';
-import type { LaunchOptions, ReviewSettings } from '#shared/contracts';
 import type { AvailableModel } from '../../../../agent/contracts/model.ts';
-import { ReviewEditor } from './review-editor.tsx';
 import { BudgetEditor } from './budget-editor.tsx';
-import { t } from '@/i18n/index.ts';
+import { ReviewEditor } from './review-editor.tsx';
 
 /** Controlled overrides shared by preset management and the goal launch form. */
 export interface LaunchOptionsEditorProps {

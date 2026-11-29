@@ -73,13 +73,13 @@ An optional shared resource key should let connections share an endpoint limit w
 
 Creating a successor session strips adapter continuation and assigns new message IDs. Receipts remain owned by the old session, so copied receipt references cannot be opened by the successor. Separately, every model configuration save creates a new revision, even for a display-name or price edit, making otherwise compatible continuation fail the revision check.
 
-Separate execution compatibility from display/pricing revisions. Carry private state only when the selected adapter explicitly accepts it, and transfer receipt access through explicit copied-history ownership. Model changes must retain portable history without attaching another model's private state. [Session creation](../modules/sessions/session-service.ts), [receipt ownership](../modules/sessions/receipts.ts), [configuration revisions](../modules/models/model-catalog.ts), [continuation selection](../modules/models/model-registry.ts).
+Separate execution compatibility from display/pricing revisions. Carry private state only when the selected adapter explicitly accepts it, and transfer receipt access through explicit copied-history ownership. Model changes must retain portable history without attaching another model's private state. [Session creation](../modules/sessions/service.ts), [receipt ownership](../modules/sessions/receipts.ts), [configuration revisions](../modules/models/catalog.ts), [continuation selection](../modules/models/registry.ts).
 
 ### Usage is not a reliable monetary ledger yet
 
 RunDetail prices all aggregate session tokens with the currently selected model's current configuration. Model switching and later price edits can change the apparent historical bill. Missing input/output prices can silently contribute zero. Retry attempts do not have a durable per-attempt cost record, and one native backend invocation may include several internal model generations.
 
-Persist measured usage per logical request and transport attempt, with model identity, usage scope and applicable price revision. Distinguish reported cost, an estimate from configured rates, unknown billed work and account quota. Do not convert native subscription tokens or local GPU time into dollars without an explicit pricing basis. Keep successor-run totals linked so a budget stop does not reset the apparent task spend. [Current UI calculation](../src/features/runs/RunDetail.tsx), [HTTP retry boundary](../modules/engines/model-backend.ts).
+Persist measured usage per logical request and transport attempt, with model identity, usage scope and applicable price revision. Distinguish reported cost, an estimate from configured rates, unknown billed work and account quota. Do not convert native subscription tokens or local GPU time into dollars without an explicit pricing basis. Keep successor-run totals linked so a budget stop does not reset the apparent task spend. [Current UI calculation](../src/widgets/run-detail/ui/detail.tsx), [HTTP retry boundary](../modules/engines/model-backend.ts).
 
 ## Context instability and avoidable work
 

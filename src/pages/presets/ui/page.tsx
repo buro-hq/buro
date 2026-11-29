@@ -1,11 +1,11 @@
+import type { LaunchPreset } from '#shared/contracts';
+import { useApiQuery, useApplication } from '@/shared/api';
+import { PresetEditor } from '@/features/presets';
+import { t } from '@/shared/i18n';
+import { useOperation } from '@/shared/lib';
+import { ErrorNotice, Panel, QueryFeedback } from '@/shared/ui';
 import { Button, Group, Paper, Stack, Text } from '@mantine/core';
 import { useState, type ReactElement } from 'react';
-import type { LaunchPreset } from '#shared/contracts';
-import { useApplication, useApiQuery } from '@/data/application.tsx';
-import { Panel, ErrorNotice, QueryFeedback } from '@/shared/ui';
-import { useOperation } from '@/shared/lib';
-import { t } from '@/i18n/index.ts';
-import { PresetEditor } from '@/features/presets';
 
 /** Manages reusable launch data independently of projects and application defaults. */
 export const PresetsPage = (): ReactElement => {

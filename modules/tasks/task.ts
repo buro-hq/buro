@@ -1,24 +1,8 @@
-import type { RecordStore } from '../storage/record-store.ts';
-
-/** Describes the user's intent independently of attempts and model conversations. */
-export interface Task {
-  id: string;
-  projectId: string;
-  title: string;
-  description: string;
-  createdAt: string;
-  updatedAt: string;
-}
+import type { RecordStore } from '#modules/storage';
+import type { Task, TaskInput } from '#shared/contracts';
 
 /** Stores tasks without owning runs, sessions, settings or agent definitions. */
 export interface TaskStore extends RecordStore<Task> {}
-
-/** Fields supplied when a task is created or edited. */
-export interface TaskInput {
-  projectId: string;
-  title: string;
-  description: string;
-}
 
 /** Public task operations, also implementable by a future external module. */
 export interface Tasks {

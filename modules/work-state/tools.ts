@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import type { Tool } from '#modules/tools';
 import type { WorkStates } from '#shared/contracts';
-import type { Tool } from '../tools/tool.ts';
+import { z } from 'zod';
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 const update = z.strictObject({

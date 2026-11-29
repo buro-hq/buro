@@ -3,13 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import type { WorkState, WorkStateUpdate } from '#shared/contracts';
-import type { Session, SessionMessage } from '../../modules/sessions/session.ts';
-import type { Run } from '../../modules/runs/run.ts';
+import type { WorkState, WorkStateUpdate, Session, SessionMessage, Run } from '#shared/contracts';
+
 import { SqliteStorage } from '../../modules/storage/sqlite-storage.ts';
-import { EventBus } from '../../modules/events/event-bus.ts';
+import { EventBus } from '../../modules/events/bus.ts';
 import { WorkStateService, workStateTools } from '../../modules/work-state/index.ts';
-import { ToolRegistry } from '../../modules/tools/tool-registry.ts';
+import { ToolRegistry } from '../../modules/tools/registry.ts';
 import { createApplication } from '../../modules/application/create-application.ts';
 import { ModelBackend } from '../../modules/engines/model-backend.ts';
 import { apiMethods } from '../../modules/api/dispatch.ts';

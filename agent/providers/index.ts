@@ -2,8 +2,8 @@
 export { OllamaProvider, type OllamaOptions, type OllamaModelInfo } from './ollama.ts';
 export { DeepSeekProvider, type DeepSeekOptions } from './deepseek.ts';
 export { OpenAICompatibleProvider, type OpenAICompatibleOptions } from './openai-compatible.ts';
-export type { ModelSamplingSettings } from './sampling.ts';
-export { RequestGate, type RequestLimiter, type HttpOptions } from './http.ts';
+export type { ModelSamplingSettings } from '../contracts/model.ts';
+export { observer, RequestGate, type RequestLimiter, type HttpOptions } from './http.ts';
 export {
   ProviderFailure,
   isProviderFailure,

@@ -50,8 +50,8 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
           try {
             const html = await server.transformIndexHtml('/__presets.html', `<!doctype html><html><body><div id="root"></div><script type="module">
               import '@mantine/core/styles.css'; import '/src/styles.css'; import '/src/styles/features.css';
-              import React from 'react'; import {createRoot} from 'react-dom/client'; import {Application} from '/src/Application.tsx';
-              import {AppearanceProvider} from '/src/theme/AppearanceProvider.tsx'; import {ApplicationProvider} from '/src/data/application.tsx';
+              import React from 'react'; import {createRoot} from 'react-dom/client'; import {Application} from '/src/app/index.ts';
+              import {AppearanceProvider} from '/src/shared/theme/index.ts'; import {ApplicationProvider} from '/src/shared/api/index.ts';
               createRoot(document.getElementById('root')).render(React.createElement(AppearanceProvider,null,React.createElement(ApplicationProvider,{url:'ws://127.0.0.1:${api.port}'},React.createElement(Application))));
             </script></body></html>`);
             response.setHeader('Content-Type', 'text/html');

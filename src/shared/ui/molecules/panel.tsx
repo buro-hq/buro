@@ -1,4 +1,4 @@
-import type { ReactNode, ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 /** Groups a feature title, optional context and its content. */
 export const Panel = ({
   title,

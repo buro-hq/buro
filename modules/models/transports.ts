@@ -1,11 +1,8 @@
-import { OpenAICompatibleProvider } from '../../agent/providers/openai-compatible.ts';
-import { OllamaProvider } from '../../agent/providers/ollama.ts';
-import { DeepSeekProvider } from '../../agent/providers/deepseek.ts';
+import { CodexBackend, ModelBackend } from '#modules/engines';
 import { z } from 'zod';
-import type { RequestLimiter } from '../../agent/providers/http.ts';
-import type { ModelTransport } from './model-configuration.ts';
-import { ModelBackend } from '../engines/model-backend.ts';
-import { CodexBackend } from '../engines/codex-backend.ts';
+import { DeepSeekProvider, type RequestLimiter, OllamaProvider, OpenAICompatibleProvider } from '../../agent/providers/index.ts';
+
+import type { ModelTransport } from './connection.ts';
 
 const nativeOptions = z.strictObject({
   processReuse: z.boolean().default(true).describe('Reuse native process'),

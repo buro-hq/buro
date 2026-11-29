@@ -1,8 +1,8 @@
+import { apiCredential } from '#modules/api';
+import { ApiClient } from '#shared/lib';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ApiClient } from '../modules/api/client.ts';
-import { apiCredential } from '../modules/api/credentials.ts';
 import { FeatureCli } from './feature-cli.ts';
 import { openUi } from './open-ui.ts';
 

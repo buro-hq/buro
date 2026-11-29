@@ -1,9 +1,9 @@
+import type { LaunchOptions } from '#shared/contracts';
+import { useApiQuery } from '@/shared/api';
+import { t } from '@/shared/i18n';
+import { QueryFeedback } from '@/shared/ui';
 import { Select, Stack, Text } from '@mantine/core';
 import type { ReactElement } from 'react';
-import type { LaunchOptions } from '#shared/contracts';
-import { useApiQuery } from '@/data/application.tsx';
-import { QueryFeedback } from '@/shared/ui';
-import { t } from '@/i18n/index.ts';
 
 /** A detached selection, ready to copy into editable launch controls. */
 export interface PresetSelection {

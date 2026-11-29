@@ -67,6 +67,8 @@ The test suite covers portable model streams, thinking and tool calls, feature p
 
 The [agent efficiency checkpoint](docs/AGENT-EFFICIENCY-IMPLEMENTATION-2026-11-28.md) documents stable context, usage accounting, shared verification and native process reuse.
 The [follow-up](docs/AGENT-EFFICIENCY-FOLLOWUP-2026-11-28.md) examines actual team overhead, compaction regressions and repeated solo/team measurements.
+The [module ownership and FSD structure](docs/STRUCTURE.md) documents the implemented public entries, shared API, session responsibilities and replaceable execution adapters.
+
 The [architecture boundary corrections](docs/ARCHITECTURE-BOUNDARIES-2026-11-29.md) cover extension configuration, common concurrency limits, command evidence, cancellation and incremental usage accounting.
 
 The [shared-budget and continuity checkpoint](docs/WORK-CONTINUITY-2026-11-29.md) covers application admission limits, team recovery, saved progress and repeated observations.

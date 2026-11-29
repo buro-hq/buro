@@ -1,10 +1,10 @@
+import { captureGitTree, safeGit } from '#modules/repositories';
+import type { ResultOutcome } from '#shared/contracts';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
-import { safeGit } from '../repositories/git.ts';
-import { captureGitTree } from '../repositories/snapshot.ts';
-import type { RepositoryChanges, ResultOutcome } from './result.ts';
+import type { RepositoryChanges } from './result.ts';
 
 /** Uses an isolated temporary index, preserving binary changes, executable modes and new files. */
 export class GitChanges implements RepositoryChanges {

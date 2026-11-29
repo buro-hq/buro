@@ -1,43 +1,8 @@
-import type { RecordStore } from '../storage/record-store.ts';
-import type { LaunchOptions, RunReviewState } from '#shared/contracts';
-
-/** One isolated attempt at a task. A restart creates a new run linked to this one. */
-export interface Run {
-  id: string;
-  taskId: string;
-  title?: string;
-  description?: string;
-  projectId: string;
-  sessionId: string;
-  workspace: string;
-  base: string;
-  status: string;
-  createdAt: string;
-  finishedAt?: string;
-  previousRunId?: string;
-  budgetRootId?: string;
-  result?: string;
-  error?: string;
-  options?: RunOptions;
-  review?: RunReviewState;
-}
+import type { RecordStore } from '#modules/storage';
+import type { Run, RunOptions, RunResult } from '#shared/contracts';
 
 /** Owns attempts independently of task definitions and conversation history. */
 export interface RunStore extends RecordStore<Run> {}
-
-/** Explicit overrides of application defaults for one attempt. */
-export interface RunOptions extends LaunchOptions {
-  tools?: string[];
-  readOnly?: boolean;
-  base?: string;
-}
-
-/** Expected inability to start work is returned to the caller. */
-export interface RunResult {
-  ok: boolean;
-  run?: Run;
-  error?: string;
-}
 
 /** Each attempt has its own identity, files and conversation. */
 export interface Runs {

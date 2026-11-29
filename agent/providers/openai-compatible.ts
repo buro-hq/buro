@@ -1,4 +1,4 @@
-import type { ModelProvider, ModelToolCall, ModelCompletion, AvailableModel } from '../contracts/model.ts';
+import type { ModelProvider, ModelToolCall, ModelCompletion, AvailableModel, ModelSamplingSettings } from '../contracts/model.ts';
 import {
   RequestGate,
   observer,
@@ -13,7 +13,7 @@ import {
   type HttpOptions,
 } from './http.ts';
 import { ProviderFailure } from '../contracts/provider-errors.ts';
-import { samplingParameters, type ModelSamplingSettings } from './sampling.ts';
+import { samplingParameters } from './sampling.ts';
 
 export type OpenAICompatibleOptions = HttpOptions & {
   id: string;

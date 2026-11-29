@@ -1,8 +1,8 @@
+import type { Notifications } from '#modules/events';
+import type { Runs } from '#modules/runs';
+import type { Sessions } from '#modules/sessions';
+import type { RecordStore } from '#modules/storage';
 import type { Usage, WorkState, WorkStatePage, WorkStateResult, WorkStateUpdate, WorkStates } from '#shared/contracts';
-import type { Notifications } from '../events/notifications.ts';
-import type { Runs } from '../runs/run.ts';
-import type { Sessions } from '../sessions/session.ts';
-import type { RecordStore } from '../storage/record-store.ts';
 
 /** Owns explicit progress separately from transcripts, with one independently revised record per session. */
 export class WorkStateService implements WorkStates {

@@ -1,4 +1,4 @@
-import type { SessionMessage } from './session.ts';
+import type { SessionMessage } from '#shared/contracts';
 import type { ModelToolCall } from '../../agent/contracts/model.ts';
 
 const object = (text: string): Record<string, unknown> => {

@@ -1,6 +1,6 @@
 import { execFile, spawn, type ExecFileOptionsWithStringEncoding } from 'node:child_process';
-import fs from 'node:fs/promises';
 import { constants } from 'node:fs';
+import fs from 'node:fs/promises';
 
 const exec = (file: string, args: string[], options: ExecFileOptionsWithStringEncoding): Promise<GitCommandResult> => new Promise((resolve, reject) => {
   let result: GitCommandResult | undefined;

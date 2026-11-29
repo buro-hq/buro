@@ -1,21 +1,8 @@
-import type { RecordStore } from '../storage/record-store.ts';
-
-/** A source directory; model choices belong to application defaults or a run's options. */
-export interface Project {
-  id: string;
-  name: string;
-  root: string;
-}
+import type { RecordStore } from '#modules/storage';
+import type { Project, ProjectResult } from '#shared/contracts';
 
 /** Stores project identities without owning task or execution records. */
 export interface ProjectStore extends RecordStore<Project> {}
-
-/** Missing or inaccessible source directories are ordinary connection outcomes. */
-export interface ProjectResult {
-  ok: boolean;
-  project?: Project;
-  error?: string;
-}
 
 /** Project operations expose identities and paths, not a mutable application aggregate. */
 export interface Projects {

@@ -1,6 +1,5 @@
-import type { Projects } from '../projects/project.ts';
-import { objectArguments, textArgument } from '../tools/arguments.ts';
-import { ToolFailure, type Tool } from '../tools/tool.ts';
+import type { Projects } from '#modules/projects';
+import { objectArguments, textArgument, ToolFailure, type Tool } from '#modules/tools';
 import type { Commands } from './command.ts';
 
 /** Exposes shell work through the same isolated process interface used by file tools. */

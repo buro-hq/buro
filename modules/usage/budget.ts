@@ -1,4 +1,4 @@
-import type { UsageAttempt, WorkBudget, ModelPricing } from '#shared/contracts';
+import type { ModelPricing, UsageAttempt, WorkBudget } from '#shared/contracts';
 import { usageCost } from './cost.ts';
 
 /** Work-wide spend includes settled cost and reservations retained for uncertain outcomes. */

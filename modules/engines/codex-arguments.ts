@@ -1,6 +1,6 @@
+import { existsSync, realpathSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { existsSync, realpathSync } from 'node:fs';
 const toml = (value: unknown): string => {
   if (Array.isArray(value))
     return '[' + value.map(toml).join(',') + ']';

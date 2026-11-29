@@ -1,7 +1,7 @@
-import { randomUUID } from 'node:crypto';
+import type { Notifications } from '#modules/events';
+import type { RecordStore } from '#modules/storage';
 import type { LaunchPreset, PresetInput, PresetResult, Presets } from '#shared/contracts';
-import type { RecordStore } from '../storage/record-store.ts';
-import type { Notifications } from '../events/notifications.ts';
+import { randomUUID } from 'node:crypto';
 
 /** Owns reusable launch data with no dependency on execution or application settings. */
 export class PresetService implements Presets {

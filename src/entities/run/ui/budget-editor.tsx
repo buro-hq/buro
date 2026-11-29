@@ -1,7 +1,7 @@
+import type { WorkBudget } from '#shared/contracts';
+import { t } from '@/shared/i18n';
 import { Group, NumberInput, Stack, Text } from '@mantine/core';
 import type { ReactElement } from 'react';
-import type { WorkBudget } from '#shared/contracts';
-import { t } from '@/i18n/index.ts';
 
 /** The same explicit limits are editable before launch and before continuing saved work. */
 export const BudgetEditor = (input: { value?: WorkBudget; onChange(value: WorkBudget | undefined): void }): ReactElement => {

@@ -1,8 +1,7 @@
+import { apiCredential, startApiServer } from '#modules/api';
+import { createApplication } from '#modules/application';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createApplication } from '../modules/application/create-application.ts';
-import { startApiServer } from '../modules/api/server.ts';
-import { apiCredential } from '../modules/api/credentials.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.PROJECT_DAEMON_PORT ?? 4341);

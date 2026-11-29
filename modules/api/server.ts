@@ -1,8 +1,8 @@
+import type { Application } from '#modules/application';
+import type { ApiAuthenticated, ApiNotification, ApiResponse } from '#shared/contracts';
+import { timingSafeEqual } from 'node:crypto';
 import { WebSocket, WebSocketServer } from 'ws';
 import { z } from 'zod';
-import { timingSafeEqual } from 'node:crypto';
-import type { Application } from '../application/application.ts';
-import type { ApiNotification, ApiResponse, ApiAuthenticated } from './contract.ts';
 import { apiMethods } from './dispatch.ts';
 
 /** A local transport owns sockets, not application state or execution decisions. */

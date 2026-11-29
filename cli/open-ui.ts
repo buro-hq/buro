@@ -1,6 +1,6 @@
+import { apiCredential } from '#modules/api';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { apiCredential } from '../modules/api/credentials.ts';
 
 /** Opens the local UI with a temporary fragment credential, removed by the browser on startup. */
 export const openUi = async (input: { directory: string; url?: string }): Promise<void> => {

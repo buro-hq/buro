@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
-import { NativeSandbox } from './native-sandbox.ts';
 import type { CommandInput, CommandResult, Commands } from './command.ts';
+import { NativeSandbox } from './native-sandbox.ts';
 import type { CommandSandbox } from './sandbox.ts';
 
 /** Runs processes using a replaceable environment implementation. */

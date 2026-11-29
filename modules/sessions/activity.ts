@@ -1,14 +1,5 @@
-import type { RecordStore } from '../storage/record-store.ts';
-
-/** A diagnostic observation; it is not a command or a source of restored application state. */
-export interface Activity {
-  id: string;
-  sessionId: string;
-  runId?: string;
-  type: string;
-  createdAt: string;
-  data: Record<string, unknown>;
-}
+import type { RecordStore } from '#modules/storage';
+import type { Activity } from '#shared/contracts';
 
 /** Stores activity independently of the current session and run records. */
 export interface ActivityStore extends RecordStore<Activity> {}

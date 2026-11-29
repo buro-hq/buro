@@ -1,4 +1,5 @@
-import type { ModelConfiguration, ModelTransport, TransportConfigurationResult } from './model-configuration.ts';
+import type { ModelConfiguration } from '#shared/contracts';
+import type { ModelTransport, TransportConfigurationResult } from './connection.ts';
 
 /** Uses one effective configuration for persistence, compatibility and backend construction. */
 export const normalizeConfiguration = (input: { configuration: ModelConfiguration; transport: ModelTransport }): TransportConfigurationResult => {

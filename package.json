@@ -12,8 +12,8 @@
     "build": "npm run typecheck && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4327 --strictPort",
     "typecheck": "tsc -p agent/contracts/tsconfig.json && tsc -p agent/providers/tsconfig.json && tsc -p tsconfig.json && tsc -p tsconfig.server.json",
-    "test": "node --test --test-reporter=./tooling/test-reporter.mjs \"tests/*.test.ts\" \"tests/integration/*.test.ts\"",
-    "test:verbose": "node --test \"tests/*.test.ts\" \"tests/integration/*.test.ts\"",
+    "test": "node --test --test-reporter=./tooling/test-reporter.mjs \"tests/unit/*.test.ts\" \"tests/integration/*.test.ts\"",
+    "test:verbose": "node --test \"tests/unit/*.test.ts\" \"tests/integration/*.test.ts\"",
     "test:e2e": "node --test --test-reporter=./tooling/test-reporter.mjs \"tests/e2e/*.test.ts\"",
     "check:ui": "node --test tests/e2e/modules-ui.test.ts",
     "format": "npm run format:code && npm run format:assets",
@@ -24,7 +24,7 @@
     "lint": "eslint .",
     "fix": "eslint --fix . && npm run format:assets",
     "check": "npm run lint && prettier --check . && npm run typecheck",
-    "test:style": "node --test tests/code-style.test.ts"
+    "test:style": "node --test tests/unit/code-style.test.ts"
   },
   "dependencies": {
     "@mantine/core": "8.3.8",
@@ -57,6 +57,8 @@
     "node": ">=24"
   },
   "imports": {
-    "#shared/contracts": "./shared/contracts/index.ts"
+    "#shared/contracts": "./shared/contracts/index.ts",
+    "#shared/lib": "./shared/lib/index.ts",
+    "#modules/*": "./modules/*/index.ts"
   }
 }

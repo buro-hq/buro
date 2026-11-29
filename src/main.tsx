@@ -1,11 +1,11 @@
 import '@mantine/core/styles.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { Application } from './Application';
-import { ApplicationProvider } from './data/application';
+import { Application } from '@/app';
+import { ApplicationProvider } from '@/shared/api';
 import './styles.css';
 import './styles/features.css';
-import { AppearanceProvider } from './theme/AppearanceProvider';
+import { AppearanceProvider } from '@/shared/theme';
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <AppearanceProvider>

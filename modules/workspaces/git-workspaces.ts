@@ -1,7 +1,6 @@
+import { captureGitTree, safeGit } from '#modules/repositories';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { safeGit } from '../repositories/git.ts';
-import { captureGitTree } from '../repositories/snapshot.ts';
 import type { Workspace, WorkspaceResult, Workspaces } from './workspace.ts';
 
 /** Isolates run files using Git worktrees; only Git bookkeeping is serialized per repository. */

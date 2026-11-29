@@ -1,11 +1,18 @@
 import js from '@eslint/js';
 import globals from 'globals';
+import { boundaries } from './tooling/eslint-boundaries.mjs';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import style, { codeFiles } from './tooling/eslint-style.mjs';
 
 export default [
   ...style,
+  {
+    name: 'buro/module-boundaries',
+    files: ['{src,modules,shared,agent,cli,daemon,scripts}/**/*.{ts,tsx,mjs}'],
+    plugins: { architecture: { rules: { boundaries } } },
+    rules: { 'architecture/boundaries': 'error' },
+  },
   {
     name: 'buro/correctness',
     files: codeFiles,
@@ -43,7 +50,7 @@ export default [
   },
   {
     name: 'buro/promises',
-    files: ['{src,modules,agent,daemon,cli,scripts}/**/*.{ts,tsx}'],
+    files: ['{src,modules,shared,agent,daemon,cli,scripts}/**/*.{ts,tsx}'],
     languageOptions: {
       parserOptions: {
         project: ['./tsconfig.json', './tsconfig.server.json'],

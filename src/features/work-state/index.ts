@@ -1,1 +1,1 @@
-export { WorkStatePanel } from './work-state-panel.tsx';
+export { WorkStatePanel } from './ui/panel.tsx';

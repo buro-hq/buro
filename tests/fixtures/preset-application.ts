@@ -5,8 +5,8 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import type { TestContext } from 'node:test';
 import { createApplication } from '../../modules/application/create-application.ts';
-import type { Application } from '../../modules/application/application.ts';
-import type { ModelTransport } from '../../modules/models/model-configuration.ts';
+import type { Application, ApplicationOptions } from '#modules/application';
+import type { ModelTransport } from '../../modules/models/connection.ts';
 
 const exec = promisify(execFile);
 
@@ -22,7 +22,7 @@ export interface PresetApplication {
 }
 
 /** Keeps preset integration and browser checks independent of host credentials and live models. */
-export const presetApplication = async (t: TestContext): Promise<PresetApplication> => {
+export const presetApplication = async (t: TestContext, adapters: Pick<ApplicationOptions, 'commands' | 'workspaces'> = {}): Promise<PresetApplication> => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'buro-preset-flow-'));
   t.after(() => fs.rm(directory, {
     recursive: true,
@@ -66,6 +66,7 @@ export const presetApplication = async (t: TestContext): Promise<PresetApplicati
   const app = await createApplication({
     directory: state,
     transports: [transport],
+    ...adapters,
   });
   t.after(() => app.close());
   const model = await app.modelConfigurations.save({

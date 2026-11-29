@@ -1,10 +1,10 @@
-import type { ModelCompletion, ModelUsage, ModelMessage, AvailableModel } from '../../agent/contracts/model.ts';
-import { ProviderFailure } from '../../agent/contracts/provider-errors.ts';
 import os from 'node:os';
-import { observer, RequestGate, type RequestLimiter } from '../../agent/providers/http.ts';
+import type { AvailableModel, ModelCompletion, ModelMessage, ModelUsage } from '../../agent/contracts/model.ts';
+import { ProviderFailure } from '../../agent/contracts/provider-errors.ts';
+import { observer, RequestGate, type RequestLimiter } from '../../agent/providers/index.ts';
+import type { BackendRequest, SessionBackend } from './backend.ts';
 import { codexArguments } from './codex-arguments.ts';
 import { JsonlConnection, type RpcMessage } from './jsonl-connection.ts';
-import type { BackendRequest, SessionBackend } from './backend.ts';
 
 const object = (value: unknown): Record<string, unknown> =>
   value && typeof value === 'object' && !Array.isArray(value)

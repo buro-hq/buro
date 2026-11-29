@@ -1,7 +1,7 @@
-import fs from 'node:fs/promises';
-import { constants } from 'node:fs';
-import path from 'node:path';
 import { randomBytes, randomUUID } from 'node:crypto';
+import { constants } from 'node:fs';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 
 /** Reads or creates the local UI/CLI credential without publishing it through a network endpoint. */
 export const apiCredential = async (input: { directory: string }): Promise<string> => {

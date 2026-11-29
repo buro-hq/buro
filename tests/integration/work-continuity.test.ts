@@ -4,12 +4,11 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { ModelMessage, ModelProvider } from '../../agent/contracts/model.ts';
-import type { UsageAttempt } from '#shared/contracts';
-import type { Run } from '../../modules/runs/run.ts';
-import type { SessionMessage } from '../../modules/sessions/session.ts';
+import type { UsageAttempt, Run, SessionMessage } from '#shared/contracts';
+
 import { SqliteStorage } from '../../modules/storage/sqlite-storage.ts';
 import { UsageService } from '../../modules/usage/service.ts';
-import { EventBus } from '../../modules/events/event-bus.ts';
+import { EventBus } from '../../modules/events/bus.ts';
 import { createApplication } from '../../modules/application/create-application.ts';
 import { ModelBackend } from '../../modules/engines/model-backend.ts';
 import { ProviderFailure } from '../../agent/contracts/provider-errors.ts';
