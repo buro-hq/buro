@@ -24,7 +24,7 @@ export const fileTools = (input: { commands: Commands; projects: Projects }): To
       operation: 'read',
       effect: 'read',
       description:
-        'Read text with line numbers. Select line and count to inspect a narrower range.',
+        'Read exact source text without line-number prefixes, preserving whitespace for edit_file. The returned line field identifies the first line. Select line and count to inspect a narrower range.',
       properties: { path: string, line: integer, count: integer },
       required: ['path'],
     },

@@ -75,7 +75,6 @@ try {
         line: start,
         content: lines
           .slice(start - 1, start - 1 + count)
-          .map((text, index) => `${start + index}: ${text}`)
           .join('\n'),
       }),
     );
