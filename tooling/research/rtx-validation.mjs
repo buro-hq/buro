@@ -12,6 +12,7 @@ import { repositoryCases, introduceRegression } from './repository-cases.mjs';
 import { analyzeTeam } from './analyze-team.mjs';
 import { llamaCppTransport, llamaCppTiming } from './llama-cpp-profile.mjs';
 import { actionCases, actionVerdict } from './action-cases.mjs';
+import { workflowCases, workflowVerdict } from './workflow-cases.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const flags = Object.fromEntries(process.argv.slice(2).map((value) => value.replace(/^--/, '').split(/=(.*)/s, 2)));
@@ -21,15 +22,15 @@ if (!['ollama', 'llama-cpp'].includes(transportId))
 
 const native = transportId === 'llama-cpp';
 const suite = flags.suite ?? 'repository';
-if (!['repository', 'actions'].includes(suite) || (suite === 'actions' && flags.mode))
-  throw new Error('Select repository or actions; action cases define their own assignment shape.');
+if (!['repository', 'actions', 'workflow'].includes(suite) || (suite !== 'repository' && flags.mode))
+  throw new Error('Select repository, actions or workflow; small cases define their own assignment shape.');
 
-const actions = suite === 'actions';
+const actions = suite !== 'repository';
 if (flags.mode && !['solo', 'team'].includes(flags.mode))
   throw new Error('Select solo or team, or omit mode for both.');
 
 const modes = flags.mode ? [flags.mode] : ['solo', 'team'];
-const selectedActions = actionCases(randomUUID()).filter((entry) => !flags.case || entry.id === flags.case);
+const selectedActions = (suite === 'workflow' ? workflowCases(randomUUID()) : actionCases(randomUUID())).filter((entry) => !flags.case || entry.id === flags.case);
 if (flags.case && (!actions || !selectedActions.length))
   throw new Error('Select an existing action case with --suite=actions.');
 
@@ -134,7 +135,7 @@ const interrupt = () => {
 process.once('SIGINT', interrupt);
 process.once('SIGTERM', interrupt);
 const scriptHash = createHash('sha256').update(await fs.readFile(fileURLToPath(import.meta.url))).digest('hex');
-const harnessManifest = await Promise.all(['rtx-validation.mjs', 'llama-cpp-profile.mjs', 'action-cases.mjs', 'repository-cases.mjs', 'analyze-team.mjs', 'runtime.mjs'].map(async (file) => ({ path: 'tooling/research/' + file, sha256: createHash('sha256').update(await fs.readFile(new URL(file, import.meta.url))).digest('hex') })));
+const harnessManifest = await Promise.all(['rtx-validation.mjs', 'llama-cpp-profile.mjs', 'action-cases.mjs', 'workflow-cases.mjs', 'repository-cases.mjs', 'analyze-team.mjs', 'runtime.mjs'].map(async (file) => ({ path: 'tooling/research/' + file, sha256: createHash('sha256').update(await fs.readFile(new URL(file, import.meta.url))).digest('hex') })));
 let writes = Promise.resolve();
 const report = () => ({ suite, sourceRevision, runtimeRevision: revision, scriptHash, harnessManifest, protocol, plan, model: { id: flags.model, transport: transportId, ...metadata }, controls, preflight, cases, requests, privateEndpoint: endpoint?.origin, limitations: [actions ? 'Small isolated actions do not establish repository completion or a general model ranking.' : 'One controlled repository regression, one solo and one one-helper run; no general model ranking.', 'Client cancellation and subsequent recovery do not prove physical GPU termination.', 'No direct NVIDIA telemetry is available through the model API.', 'No native process-reuse claim follows from a portable HTTP transport.', 'Missing terminal token/timing data remains unknown. No local dollar cost is inferred.', 'Hardware, model, fixture and wall deadline must be considered before comparing studies.'] });
 const persist = () => {
@@ -535,7 +536,7 @@ try {
 
           const inspected = await qa(finished.workspace, [process.execPath, '-e', 'const fs=require("node:fs");const names=JSON.parse(process.argv[1]);const files={};for(const name of names){try{const stat=fs.lstatSync(name);if(stat.isFile()&&stat.size<=8192)files[name]=fs.readFileSync(name,"utf8");}catch{}}console.log(JSON.stringify(files));', JSON.stringify(Object.keys(action.files))]);
           const files = inspected.passed && !inspected.truncated ? JSON.parse(inspected.stdout) : {};
-          const verdict = actionVerdict({
+          const verdict = (suite === 'workflow' ? workflowVerdict : actionVerdict)({
             entry: action,
             run: finished,
             files,

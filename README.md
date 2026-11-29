@@ -86,3 +86,5 @@ The [RTX thinking matrix](docs/RTX-THINKING-VALIDATION-2026-11-25.md) compares f
 The [native Windows RTX checkpoint](docs/RTX-VALIDATION-2026-11-30.md) records engine restoration, reasoning continuity and bounded Gemma, Qwen 9B and Qwen 35B repository trials. GPU decoding works; none of these repository trials passed full acceptance.
 
 The [short action follow-up](docs/ACTION-VALIDATION-2026-11-30.md) isolates file reads, exact edits, offline commands and real collaborator results, and records the truncated-argument and editable-text corrections.
+
+After connecting a project, **Research project** starts an explicit read-only goal with a selected model and editable limits. Review the completed result and use **Save as project context** to keep useful findings in ordinary project materials. Future goals receive those material references; findings describe their recorded checkout and should be checked against current files.

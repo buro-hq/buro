@@ -38,7 +38,7 @@ The [9B record](assets/research/actions-qwen9b-2026-11-30.json) passed all four 
 | Command      | Pass, 9.9 s  | Fail, 9.2 s  | Actual test passed, but no final response within the allowance                          |
 | Collaborator | Pass, 19.2 s | Pass, 21.6 s | Exactly one read-only child read the token and the parent received its completed result |
 
-Both command cases actually ran `node --test checks/value.test.mjs`; neither installed dependencies or synthesized a success marker. The command oracle was subsequently tightened to require an actual fixture test command as well as its terminal marker and exit code. A test rejects a fabricated echo carrying the same marker. Historical records retain their as-run harness hashes. The [initial fixture/oracle source](assets/research/action-cases-initial-2026-11-30.mjs.txt) matches the helper hash in all three short-study manifests; the other harness files match the checked-in sources.
+Both command cases actually ran `node --test checks/value.test.mjs`; neither installed dependencies or synthesized a success marker. The command oracle was subsequently tightened to require an actual fixture test command as well as its terminal marker and exit code. A test rejects a fabricated echo carrying the same marker. Historical records retain their as-run harness hashes. The [initial fixture/oracle source](assets/research/action-cases-initial-2026-11-30.mjs.txt) matches the helper hash in all three short-study manifests; the other original harness files are available at checkpoint `daaee35`.
 
 The native 35B profile and CUDA placement match the preceding RTX checkpoint: 32K actual context, one slot, 28 layers of CPU experts, six threads, Q8_0 KV cache and the pinned adapted template. Direct NVIDIA observation matched its native process and showed 8,967 MiB of device use. The previous 9B model had been unloaded first. This is a practical comparison of different profiles, not a controlled model ranking.
 
@@ -74,3 +74,28 @@ After validation, the owned temporary native 35B task was stopped and unregister
 ## Reproduction
 
 `node tooling/research/rtx-validation.mjs --suite=actions` prints the free plan. Add explicit `--prepare --source=REV --revision=REV` for offline controls, or `--live`, a private endpoint and an installed model for inference. `--case=read|edit|command|collaborator` selects one bounded action; it does not increase that action's allowance. Native llama.cpp uses the existing explicit credential-file and observed-profile options. `summarize-rtx.mjs` exports acceptance checks and metering without raw execution data.
+
+## Project research and complete small workflows
+
+The project connection itself does not call a model. The new **Research project** action uses existing tasks and runs with read-only source access, the selected model and editable limits. Its assignment asks for repository instructions, architecture, structure, entry points and actual manifest scripts, including the distinction between whole-suite and focused checks. The initial dialog shows a 12-attempt limit, which the user can change. A result is saved only after explicit review through **Save as project context**, using existing project materials. The saved text identifies the source run and base and can be edited. Future tasks receive the ordinary material reference; no additional project store, scanner or automatically injected inventory was retained. These conveniences do not by themselves establish a cost or completion improvement.
+
+The browser test confirms that no run starts on connection or opening the dialog, the selected research limit and read-only access reach the run, source files stay intact, reviewed notes become a project-level material and its reference reaches a later task. Production build, type checks and the integration check for main/helper instruction isolation pass.
+
+Shared defaults now explicitly honor a requested delegation choice. Main-session instructions have a separate frame explaining that general delegation advice yields to the explicit assignment while shared constraints continue to apply. Collaborators receive their own instructions and the shared policy. Access enforcement and model selection use the existing APIs; the engine does not dispatch by a role name or force every task through a team.
+
+`--suite=workflow` composes reading, one exact repair, actual test and lint execution, and a completed final answer. Its team case additionally requires exactly one completed read-only helper, a source read by that helper and the parent's receipt of its completed result. The fixture documents both package scripts. All unrelated files and protected checks must retain their original bytes. A deterministic real-tool integration covers both modes and rejects bare success reports and modified check files.
+
+The live plan freezes runtime `1943bac`, uses Qwen 9B on native Windows Ollama with thinking, 32K context, 2,048 output tokens, retries disabled and capacity one. Two solo repetitions allow 10 shared attempts and 180 seconds each; two team repetitions allow 12 shared attempts and 240 seconds each. The four-case plan permits at most 47 physical inference reservations including three preflight calls. This is a small process-completion check, not the earlier full repository task or a model ranking.
+
+The [complete workflow record](assets/research/workflow-qwen9b-2026-11-30.json) contains 43 physical reservations and one intentional cancellation with unknown terminal usage. Both solo cases passed every check. Both team cases completed the edit, actual test and lint, and the requested read-only collaborator exchange, but exhausted the shared allowance before a final parent response. They remain failed flows.
+
+| Repetition | Mode | Physical task requests | Execution | Full acceptance         |
+| ---------- | ---- | ---------------------: | --------: | ----------------------- |
+| 1          | Solo |                 9 / 10 |    24.7 s | Pass                    |
+| 1          | Team |                12 / 12 |    56.7 s | Fail: no final response |
+| 2          | Solo |                 7 / 10 |    21.0 s | Pass                    |
+| 2          | Team |                12 / 12 |    51.2 s | Fail: no final response |
+
+There was exactly one actual read-only child in each team case. In the first, an unsuccessful start using an unavailable agent description led to an extra discovery/recovery step before the valid inline child. Exact cross-session read/result repeats were three and five, totaling 643 and 1,310 duplicate output bytes. Independent review can legitimately reread source; these observations show overhead rather than a broken file cache. The shared ledger includes the budget-denied next attempt, which is not an extra physical dispatch.
+
+This demonstrates two completed small solo tasks and functioning requested collaboration on this fixture. It does not establish reliable large-task completion, a general team benefit or savings from project research. The fixture, assignment and instruction framing differ from the earlier full-repository cases, so their results cannot isolate the effect of one prompt change. All attempts were local; the model was unloaded afterward and GPU use returned to its 730 MiB idle sample while Ollama remained available.

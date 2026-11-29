@@ -7,8 +7,9 @@ import { createApplication } from '../../modules/application/create-application.
 import { ModelBackend } from '../../modules/engines/model-backend.ts';
 import { safeGit } from '../../modules/repositories/git.ts';
 import { actionCases, actionVerdict } from '../../tooling/research/action-cases.mjs';
+import { workflowCases, workflowVerdict } from '../../tooling/research/workflow-cases.mjs';
 
-for (const entry of actionCases('FRESH_ACTION_TOKEN'))
+for (const entry of [...actionCases('FRESH_ACTION_TOKEN'), ...workflowCases('FRESH_ACTION_TOKEN').slice(0, 2)])
   test(`action contract: ${entry.id} accepts real effects and rejects a bare success report`, async (t) => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'buro-action-contract-'));
     const source = path.join(directory, 'source');
@@ -41,6 +42,48 @@ for (const entry of actionCases('FRESH_ACTION_TOKEN'))
             const tool = (name: string, args: unknown) => ({ model: 'fixture', finish: 'tools' as const, message: { role: 'assistant' as const, content: '', toolCalls: [{ id: 'call-' + observed.length, name, arguments: args }] } });
             const done = () => ({ model: 'fixture', finish: 'stop' as const, message: { role: 'assistant' as const, content: 'Observed FRESH_ACTION_TOKEN' } });
             const requested = input.messages.at(-1)?.content ?? '';
+            if (entry.kind === 'workflow') {
+              const child = input.tools.length === 1 && input.tools[0].name === 'read_file';
+              if (child)
+                return observed.length
+                  ? done()
+                  : tool('read_file', {
+                      path: 'src/value.mjs',
+                    });
+
+              if (!observed.length)
+                return tool('read_file', {
+                  path: 'src/value.mjs',
+                });
+
+              const started = observed.find((message) => message.toolName === 'session_start');
+              if (entry.mode === 'team' && !started)
+                return tool('session_start', {
+                  input: 'Read src/value.mjs and identify the defect. Do not delegate.',
+                  readOnly: true,
+                  tools: ['read_file'],
+                });
+
+              if (entry.mode === 'team' && !observed.some((message) => message.toolName === 'session_wait'))
+                return tool('session_wait', {
+                  sessionId: JSON.parse(started!.content.split('\n')[0]).sessionId,
+                });
+
+              if (!observed.some((message) => message.toolName === 'edit_file'))
+                return tool('edit_file', {
+                  path: 'src/value.mjs',
+                  find: 'return 1;',
+                  replace: 'return 2;',
+                });
+
+              if (!observed.some((message) => message.toolName === 'verification_run'))
+                return tool('verification_run', {
+                  command: 'npm test && npm run lint',
+                });
+
+              return done();
+            }
+
             if (entry.id === 'collaborator') {
               if (requested === 'Read facts/token.txt and return the token.' || observed[0]?.toolName === 'read_file')
                 return observed.length
@@ -126,7 +169,8 @@ for (const entry of actionCases('FRESH_ACTION_TOKEN'))
     const activities = await app.activity.list({
       runId: run.id,
     });
-    const result = actionVerdict({
+    const verdict = entry.kind === 'workflow' ? workflowVerdict : actionVerdict;
+    const result = verdict({
       entry,
       run,
       sessions,
@@ -153,7 +197,7 @@ for (const entry of actionCases('FRESH_ACTION_TOKEN'))
       }).passed, false);
     }
 
-    assert.equal(actionVerdict({
+    assert.equal(verdict({
       entry,
       run,
       sessions: [],
@@ -161,7 +205,7 @@ for (const entry of actionCases('FRESH_ACTION_TOKEN'))
       files,
       changedPaths: [],
     }).passed, false);
-    assert.equal(actionVerdict({
+    assert.equal(verdict({
       entry,
       run,
       sessions,

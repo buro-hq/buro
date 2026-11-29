@@ -1,0 +1,1617 @@
+{
+  "suite": "workflow",
+  "sourceRevision": "1943bacde3fe580dc8fb36b5a7573cd326209ac6",
+  "runtimeRevision": "1943bacde3fe580dc8fb36b5a7573cd326209ac6",
+  "scriptHash": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf",
+  "harnessManifest": [
+    {
+      "path": "tooling/research/rtx-validation.mjs",
+      "sha256": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf"
+    },
+    {
+      "path": "tooling/research/llama-cpp-profile.mjs",
+      "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+    },
+    {
+      "path": "tooling/research/action-cases.mjs",
+      "sha256": "42aac755c5225e266f9431e7276d20772bbfdaee7b7c109741e2f23968800507"
+    },
+    {
+      "path": "tooling/research/workflow-cases.mjs",
+      "sha256": "25f483de742729291ae1b5a1a6cb92be648a4737db723d0aa4b553477c9229ac"
+    },
+    {
+      "path": "tooling/research/repository-cases.mjs",
+      "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+    },
+    {
+      "path": "tooling/research/analyze-team.mjs",
+      "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+    },
+    {
+      "path": "tooling/research/runtime.mjs",
+      "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+    }
+  ],
+  "protocol": {
+    "contextTokens": 32768,
+    "outputTokens": 2048,
+    "thinking": true,
+    "physicalRequestLimit": 47,
+    "retries": 0,
+    "capacity": 1
+  },
+  "plan": [
+    {
+      "id": "solo-1",
+      "label": "workflow-solo-1",
+      "kind": "workflow",
+      "mode": "solo",
+      "maxRequests": 10,
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "team-1",
+      "label": "workflow-team-1",
+      "kind": "workflow",
+      "mode": "team",
+      "maxRequests": 12,
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "solo-2",
+      "label": "workflow-solo-2",
+      "kind": "workflow",
+      "mode": "solo",
+      "maxRequests": 10,
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "team-2",
+      "label": "workflow-team-2",
+      "kind": "workflow",
+      "mode": "team",
+      "maxRequests": 12,
+      "timeoutSeconds": 240
+    }
+  ],
+  "model": {
+    "id": "qwen3.5:9b-q4_K_M",
+    "transport": "ollama",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "size": 6550825550,
+    "details": {
+      "parent_model": "model.gguf",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "9.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 4096,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "initialLoadedModels": []
+  },
+  "controls": [
+    {
+      "name": "action-regression",
+      "passed": false
+    },
+    {
+      "name": "action-fixed",
+      "passed": true
+    }
+  ],
+  "preflight": {
+    "toolCallPassed": true,
+    "followUpPassed": true,
+    "gpuResident": true,
+    "cancellation": {
+      "passed": true,
+      "firstDataSeconds": 0.2019657500000003,
+      "elapsedSeconds": 0.3616244580000002,
+      "code": "MODEL_ABORTED"
+    },
+    "loadedAfterProbe": [
+      {
+        "name": "qwen3.5:9b-q4_K_M",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "size": 6575221636,
+        "size_vram": 6575221636,
+        "context_length": 32768,
+        "runner": "llamacpp"
+      }
+    ],
+    "finalLoadedModels": [
+      {
+        "name": "qwen3.5:9b-q4_K_M",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "size": 6575221636,
+        "size_vram": 6575221636,
+        "context_length": 32768,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "label": "workflow-solo-1",
+      "mode": "solo",
+      "kind": "workflow",
+      "checks": {
+        "completed": true,
+        "scope": true,
+        "contents": true,
+        "shape": true,
+        "test": true,
+        "lint": true
+      },
+      "fixtureHash": "bfaed8bca49e9fbbe30840bbb1e129fecb464664b02c079012e0c9afa5343ba5",
+      "status": "completed",
+      "passed": true,
+      "executionSeconds": 24.666417833,
+      "wallSeconds": 24.818641833,
+      "attempts": 9,
+      "unknownAttempts": 0,
+      "usage": {
+        "inputTokens": 39816,
+        "outputTokens": 1031,
+        "cachedInputTokens": 35083
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 9,
+          "reportedAttempts": 9,
+          "usage": {
+            "inputTokens": 39816,
+            "outputTokens": 1031,
+            "cachedInputTokens": 35083
+          },
+          "toolCounts": {
+            "list_files": 3,
+            "read_file": 5,
+            "edit_file": 1,
+            "verification_run": 2
+          },
+          "failedTools": 0,
+          "finalReportBytes": 586,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "directCollaborators": 0,
+      "nestedCollaborators": 0,
+      "identicalReadRepeats": 1,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 149,
+      "handoffs": [],
+      "finishCounts": {
+        "tools": 8,
+        "stop": 1,
+        "length": 0
+      }
+    },
+    {
+      "label": "workflow-team-1",
+      "mode": "team",
+      "kind": "workflow",
+      "checks": {
+        "completed": false,
+        "scope": true,
+        "contents": true,
+        "shape": true,
+        "test": true,
+        "lint": true,
+        "childCompleted": true,
+        "childRead": true,
+        "received": true
+      },
+      "fixtureHash": "81f62d6c3315b7c0315f3d8bb15f5136e9ba2a1711ac20ca5402a446bcde4d82",
+      "status": "failed",
+      "failureKind": "shared-request-limit",
+      "passed": false,
+      "executionSeconds": 56.66572154200001,
+      "wallSeconds": 56.77013875000001,
+      "attempts": 13,
+      "unknownAttempts": 0,
+      "usage": {
+        "inputTokens": 49932,
+        "outputTokens": 2624,
+        "cachedInputTokens": 44223
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "attempts": 9,
+          "reportedAttempts": 8,
+          "usage": {
+            "inputTokens": 36188,
+            "outputTokens": 1194,
+            "cachedInputTokens": 34063
+          },
+          "toolCounts": {
+            "list_files": 1,
+            "read_file": 3,
+            "session_start": 2,
+            "agents_list": 1,
+            "session_wait": 1,
+            "edit_file": 1,
+            "command": 2
+          },
+          "failedTools": 1,
+          "finalReportBytes": 0,
+          "compactions": 0,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 4,
+          "reportedAttempts": 4,
+          "usage": {
+            "inputTokens": 13744,
+            "outputTokens": 1430,
+            "cachedInputTokens": 10160
+          },
+          "toolCounts": {
+            "read_file": 5,
+            "list_files": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1375,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "directCollaborators": 1,
+      "nestedCollaborators": 0,
+      "identicalReadRepeats": 3,
+      "crossSessionReadRepeats": 3,
+      "duplicateReadBytes": 643,
+      "handoffs": [
+        {
+          "argumentBytes": 474,
+          "inputBytes": 211,
+          "facts": 3,
+          "paths": 3
+        },
+        {
+          "argumentBytes": 442,
+          "inputBytes": 211,
+          "facts": 3,
+          "paths": 3
+        }
+      ],
+      "finishCounts": {
+        "tools": 11,
+        "stop": 1,
+        "length": 0
+      }
+    },
+    {
+      "label": "workflow-solo-2",
+      "mode": "solo",
+      "kind": "workflow",
+      "checks": {
+        "completed": true,
+        "scope": true,
+        "contents": true,
+        "shape": true,
+        "test": true,
+        "lint": true
+      },
+      "fixtureHash": "bfaed8bca49e9fbbe30840bbb1e129fecb464664b02c079012e0c9afa5343ba5",
+      "status": "completed",
+      "passed": true,
+      "executionSeconds": 20.960446249999993,
+      "wallSeconds": 21.120820875000003,
+      "attempts": 7,
+      "unknownAttempts": 0,
+      "usage": {
+        "inputTokens": 29379,
+        "outputTokens": 943,
+        "cachedInputTokens": 27811
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 7,
+          "reportedAttempts": 7,
+          "usage": {
+            "inputTokens": 29379,
+            "outputTokens": 943,
+            "cachedInputTokens": 27811
+          },
+          "toolCounts": {
+            "list_files": 2,
+            "read_file": 4,
+            "edit_file": 1,
+            "command": 2
+          },
+          "failedTools": 0,
+          "finalReportBytes": 546,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "directCollaborators": 0,
+      "nestedCollaborators": 0,
+      "identicalReadRepeats": 0,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 0,
+      "handoffs": [],
+      "finishCounts": {
+        "tools": 6,
+        "stop": 1,
+        "length": 0
+      }
+    },
+    {
+      "label": "workflow-team-2",
+      "mode": "team",
+      "kind": "workflow",
+      "checks": {
+        "completed": false,
+        "scope": true,
+        "contents": true,
+        "shape": true,
+        "test": true,
+        "lint": true,
+        "childCompleted": true,
+        "childRead": true,
+        "received": true
+      },
+      "fixtureHash": "81f62d6c3315b7c0315f3d8bb15f5136e9ba2a1711ac20ca5402a446bcde4d82",
+      "status": "failed",
+      "failureKind": "shared-request-limit",
+      "passed": false,
+      "executionSeconds": 51.22399800000001,
+      "wallSeconds": 51.34108208400001,
+      "attempts": 13,
+      "unknownAttempts": 0,
+      "usage": {
+        "inputTokens": 54757,
+        "outputTokens": 2365,
+        "cachedInputTokens": 50535
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "attempts": 10,
+          "reportedAttempts": 9,
+          "usage": {
+            "inputTokens": 44351,
+            "outputTokens": 1122,
+            "cachedInputTokens": 41419
+          },
+          "toolCounts": {
+            "list_files": 3,
+            "work_read": 1,
+            "read_file": 6,
+            "session_start": 1,
+            "session_wait": 1,
+            "edit_file": 1,
+            "command": 2
+          },
+          "failedTools": 0,
+          "finalReportBytes": 0,
+          "compactions": 0,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 3,
+          "reportedAttempts": 3,
+          "usage": {
+            "inputTokens": 10406,
+            "outputTokens": 1243,
+            "cachedInputTokens": 9116
+          },
+          "toolCounts": {
+            "read_file": 5
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1300,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "directCollaborators": 1,
+      "nestedCollaborators": 0,
+      "identicalReadRepeats": 5,
+      "crossSessionReadRepeats": 5,
+      "duplicateReadBytes": 1310,
+      "handoffs": [
+        {
+          "argumentBytes": 617,
+          "inputBytes": 253,
+          "facts": 3,
+          "paths": 5
+        }
+      ],
+      "finishCounts": {
+        "tools": 11,
+        "stop": 1,
+        "length": 0
+      }
+    }
+  ],
+  "observedRequests": 43,
+  "unknownUsageRequests": 1,
+  "incompleteRequests": 0,
+  "requests": [
+    {
+      "sequence": 1,
+      "label": "preflight",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 548,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 4.010776167,
+      "usage": {
+        "inputTokens": 305,
+        "outputTokens": 74,
+        "cachedInputTokens": 0
+      },
+      "timing": {
+        "totalSeconds": 5.3805612,
+        "loadSeconds": 3.7233911,
+        "inputSeconds": 0.276995,
+        "outputSeconds": 1.366854
+      },
+      "finish": "tools",
+      "wallSeconds": 5.4002996670000005,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 54.13892046992583
+    },
+    {
+      "sequence": 2,
+      "label": "cancellation",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 245,
+      "status": "failed",
+      "httpStatus": 200,
+      "headerSeconds": 0.19794716599999992,
+      "wallSeconds": 0.3601467499999999,
+      "failureCode": "MODEL_ABORTED",
+      "outcome": "unknown"
+    },
+    {
+      "sequence": 3,
+      "label": "tool-follow-up",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 754,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.1962234579999995,
+      "usage": {
+        "inputTokens": 161,
+        "outputTokens": 100,
+        "cachedInputTokens": 0
+      },
+      "timing": {
+        "totalSeconds": 2.0270953,
+        "loadSeconds": 0.0052338,
+        "inputSeconds": 0.142062,
+        "outputSeconds": 1.837623
+      },
+      "finish": "stop",
+      "wallSeconds": 2.036501042,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 54.418126024761335
+    },
+    {
+      "sequence": 4,
+      "label": "workflow-solo-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 14631,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 1.8365926670000008,
+      "usage": {
+        "inputTokens": 3303,
+        "outputTokens": 175,
+        "cachedInputTokens": 0
+      },
+      "timing": {
+        "totalSeconds": 5.1459235,
+        "loadSeconds": 0.0105944,
+        "inputSeconds": 1.77809,
+        "outputSeconds": 3.31128
+      },
+      "finish": "tools",
+      "wallSeconds": 5.158950667000001,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.84965330627431
+    },
+    {
+      "sequence": 5,
+      "label": "workflow-solo-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 16608,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.24935370899999906,
+      "usage": {
+        "inputTokens": 3734,
+        "outputTokens": 87,
+        "cachedInputTokens": 3477
+      },
+      "timing": {
+        "totalSeconds": 1.8838869,
+        "loadSeconds": 0.0134645,
+        "inputSeconds": 0.210765,
+        "outputSeconds": 1.64038
+      },
+      "finish": "tools",
+      "wallSeconds": 1.8974446669999998,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 53.0364915446421
+    },
+    {
+      "sequence": 6,
+      "label": "workflow-solo-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 17892,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.23187333300000137,
+      "usage": {
+        "inputTokens": 4011,
+        "outputTokens": 68,
+        "cachedInputTokens": 3820
+      },
+      "timing": {
+        "totalSeconds": 1.5062127,
+        "loadSeconds": 0.0172649,
+        "inputSeconds": 0.185092,
+        "outputSeconds": 1.279298
+      },
+      "finish": "tools",
+      "wallSeconds": 1.5186748750000005,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 53.15415173008947
+    },
+    {
+      "sequence": 7,
+      "label": "workflow-solo-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 18663,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.1837218329999996,
+      "usage": {
+        "inputTokens": 4190,
+        "outputTokens": 121,
+        "cachedInputTokens": 4078
+      },
+      "timing": {
+        "totalSeconds": 2.4594445,
+        "loadSeconds": 0.0157173,
+        "inputSeconds": 0.138284,
+        "outputSeconds": 2.2798
+      },
+      "finish": "tools",
+      "wallSeconds": 2.4750301249999973,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 53.07483112553733
+    },
+    {
+      "sequence": 8,
+      "label": "workflow-solo-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 19465,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.1834158329999991,
+      "usage": {
+        "inputTokens": 4391,
+        "outputTokens": 75,
+        "cachedInputTokens": 4310
+      },
+      "timing": {
+        "totalSeconds": 1.5895839,
+        "loadSeconds": 0.0258811,
+        "inputSeconds": 0.125197,
+        "outputSeconds": 1.412239
+      },
+      "finish": "tools",
+      "wallSeconds": 1.6026052920000002,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 53.10715820764049
+    },
+    {
+      "sequence": 9,
+      "label": "workflow-solo-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 20303,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.19775400000000082,
+      "usage": {
+        "inputTokens": 4577,
+        "outputTokens": 99,
+        "cachedInputTokens": 4465
+      },
+      "timing": {
+        "totalSeconds": 2.0781523,
+        "loadSeconds": 0.025934,
+        "inputSeconds": 0.137541,
+        "outputSeconds": 1.886545
+      },
+      "finish": "tools",
+      "wallSeconds": 2.0964959999999992,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.4768823431193
+    },
+    {
+      "sequence": 10,
+      "label": "workflow-solo-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 21193,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.21090308399999777,
+      "usage": {
+        "inputTokens": 4767,
+        "outputTokens": 80,
+        "cachedInputTokens": 4675
+      },
+      "timing": {
+        "totalSeconds": 1.7133244,
+        "loadSeconds": 0.0403339,
+        "inputSeconds": 0.133828,
+        "outputSeconds": 1.516641
+      },
+      "finish": "tools",
+      "wallSeconds": 1.7310345000000016,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.74814540817504
+    },
+    {
+      "sequence": 11,
+      "label": "workflow-solo-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 22976,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.3883562920000004,
+      "usage": {
+        "inputTokens": 5319,
+        "outputTokens": 94,
+        "cachedInputTokens": 4846
+      },
+      "timing": {
+        "totalSeconds": 2.1751472,
+        "loadSeconds": 0.0153676,
+        "inputSeconds": 0.338484,
+        "outputSeconds": 1.792823
+      },
+      "finish": "tools",
+      "wallSeconds": 2.1954564590000007,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.431277376517365
+    },
+    {
+      "sequence": 12,
+      "label": "workflow-solo-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 23890,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.18575587499999893,
+      "usage": {
+        "inputTokens": 5524,
+        "outputTokens": 232,
+        "cachedInputTokens": 5412
+      },
+      "timing": {
+        "totalSeconds": 4.6140263,
+        "loadSeconds": 0.0115738,
+        "inputSeconds": 0.137877,
+        "outputSeconds": 4.437171
+      },
+      "finish": "stop",
+      "wallSeconds": 4.627748458000002,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.285566636940516
+    },
+    {
+      "sequence": 13,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 14829,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.45134704200000125,
+      "usage": {
+        "inputTokens": 3336,
+        "outputTokens": 190,
+        "cachedInputTokens": 2791
+      },
+      "timing": {
+        "totalSeconds": 4.0418929,
+        "loadSeconds": 0.0145712,
+        "inputSeconds": 0.406966,
+        "outputSeconds": 3.598229
+      },
+      "finish": "tools",
+      "wallSeconds": 4.071267249999997,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.80375429134722
+    },
+    {
+      "sequence": 14,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 16692,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.2375686249999999,
+      "usage": {
+        "inputTokens": 3741,
+        "outputTokens": 110,
+        "cachedInputTokens": 3525
+      },
+      "timing": {
+        "totalSeconds": 2.3050022,
+        "loadSeconds": 0.0130029,
+        "inputSeconds": 0.196612,
+        "outputSeconds": 2.076085
+      },
+      "finish": "tools",
+      "wallSeconds": 2.323268750000003,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.98434312660609
+    },
+    {
+      "sequence": 15,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 18354,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.326781084000002,
+      "usage": {
+        "inputTokens": 4117,
+        "outputTokens": 229,
+        "cachedInputTokens": 3850
+      },
+      "timing": {
+        "totalSeconds": 4.6794228,
+        "loadSeconds": 0.0456407,
+        "inputSeconds": 0.233851,
+        "outputSeconds": 4.354415
+      },
+      "finish": "tools",
+      "wallSeconds": 4.696619375000002,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.590302026793495
+    },
+    {
+      "sequence": 16,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 19578,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.3162517500000031,
+      "usage": {
+        "inputTokens": 4414,
+        "outputTokens": 43,
+        "cachedInputTokens": 4113
+      },
+      "timing": {
+        "totalSeconds": 1.1203305,
+        "loadSeconds": 0.0255793,
+        "inputSeconds": 0.260892999,
+        "outputSeconds": 0.810006
+      },
+      "finish": "tools",
+      "wallSeconds": 1.1412792500000069,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 53.08602652326032
+    },
+    {
+      "sequence": 17,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 20149,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.19272079200000009,
+      "usage": {
+        "inputTokens": 4525,
+        "outputTokens": 212,
+        "cachedInputTokens": 4456
+      },
+      "timing": {
+        "totalSeconds": 4.248958,
+        "loadSeconds": 0.031245,
+        "inputSeconds": 0.124408,
+        "outputSeconds": 4.060021
+      },
+      "finish": "tools",
+      "wallSeconds": 4.2637401670000035,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.21647868323834
+    },
+    {
+      "sequence": 18,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 12222,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 1.6439735409999994,
+      "usage": {
+        "inputTokens": 2760,
+        "outputTokens": 190,
+        "cachedInputTokens": 0
+      },
+      "timing": {
+        "totalSeconds": 5.2362443,
+        "loadSeconds": 0.0220079,
+        "inputSeconds": 1.511774,
+        "outputSeconds": 3.595821
+      },
+      "finish": "tools",
+      "wallSeconds": 5.2556759170000005,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.83911518398719
+    },
+    {
+      "sequence": 19,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 21425,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.27486370899999746,
+      "usage": {
+        "inputTokens": 4844,
+        "outputTokens": 83,
+        "cachedInputTokens": 4736
+      },
+      "timing": {
+        "totalSeconds": 1.8454267,
+        "loadSeconds": 0.0124764,
+        "inputSeconds": 0.137521,
+        "outputSeconds": 1.57727
+      },
+      "finish": "tools",
+      "wallSeconds": 1.8817796659999948,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.62256937620065
+    },
+    {
+      "sequence": 20,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 14703,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.43356820799999696,
+      "usage": {
+        "inputTokens": 3315,
+        "outputTokens": 206,
+        "cachedInputTokens": 2949
+      },
+      "timing": {
+        "totalSeconds": 4.3393299,
+        "loadSeconds": 0.0225444,
+        "inputSeconds": 0.273206,
+        "outputSeconds": 3.912029
+      },
+      "finish": "tools",
+      "wallSeconds": 4.365853333000007,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.658096348467765
+    },
+    {
+      "sequence": 21,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 16006,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.18750637500000447,
+      "usage": {
+        "inputTokens": 3612,
+        "outputTokens": 80,
+        "cachedInputTokens": 3520
+      },
+      "timing": {
+        "totalSeconds": 1.697236,
+        "loadSeconds": 0.0251032,
+        "inputSeconds": 0.131518,
+        "outputSeconds": 1.51708
+      },
+      "finish": "tools",
+      "wallSeconds": 1.716746500000001,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.73288158831439
+    },
+    {
+      "sequence": 22,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 17738,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.33577187499999855,
+      "usage": {
+        "inputTokens": 4057,
+        "outputTokens": 954,
+        "cachedInputTokens": 3691
+      },
+      "timing": {
+        "totalSeconds": 18.6179663,
+        "loadSeconds": 0.0258325,
+        "inputSeconds": 0.274937,
+        "outputSeconds": 18.289764
+      },
+      "finish": "stop",
+      "wallSeconds": 18.641165125000008,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.16032311843936
+    },
+    {
+      "sequence": 23,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 23675,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.5560798329999962,
+      "usage": {
+        "inputTokens": 5463,
+        "outputTokens": 204,
+        "cachedInputTokens": 4926
+      },
+      "timing": {
+        "totalSeconds": 4.4646263,
+        "loadSeconds": 0.0133228,
+        "inputSeconds": 0.380762,
+        "outputSeconds": 3.918089
+      },
+      "finish": "tools",
+      "wallSeconds": 4.490679000000004,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.066198598347306
+    },
+    {
+      "sequence": 24,
+      "label": "workflow-team-1",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 24740,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.1715204159999994,
+      "usage": {
+        "inputTokens": 5748,
+        "outputTokens": 123,
+        "cachedInputTokens": 5666
+      },
+      "timing": {
+        "totalSeconds": 2.5095149,
+        "loadSeconds": 0.0130263,
+        "inputSeconds": 0.127071,
+        "outputSeconds": 2.344048
+      },
+      "finish": "tools",
+      "wallSeconds": 2.5263475000000035,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.47332819123158
+    },
+    {
+      "sequence": 25,
+      "label": "workflow-solo-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 14631,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.42098462499999734,
+      "usage": {
+        "inputTokens": 3304,
+        "outputTokens": 140,
+        "cachedInputTokens": 2824
+      },
+      "timing": {
+        "totalSeconds": 3.0671263,
+        "loadSeconds": 0.0107545,
+        "inputSeconds": 0.365167,
+        "outputSeconds": 2.654672
+      },
+      "finish": "tools",
+      "wallSeconds": 3.077802582999997,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.73721197948372
+    },
+    {
+      "sequence": 26,
+      "label": "workflow-solo-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 15832,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.20451945900000282,
+      "usage": {
+        "inputTokens": 3556,
+        "outputTokens": 102,
+        "cachedInputTokens": 3443
+      },
+      "timing": {
+        "totalSeconds": 2.1230909,
+        "loadSeconds": 0.0293052,
+        "inputSeconds": 0.13837,
+        "outputSeconds": 1.929484
+      },
+      "finish": "tools",
+      "wallSeconds": 2.1392302500000078,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.86387448665032
+    },
+    {
+      "sequence": 27,
+      "label": "workflow-solo-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 17824,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.296294041000001,
+      "usage": {
+        "inputTokens": 3992,
+        "outputTokens": 93,
+        "cachedInputTokens": 3657
+      },
+      "timing": {
+        "totalSeconds": 2.051609,
+        "loadSeconds": 0.0136346,
+        "inputSeconds": 0.253502,
+        "outputSeconds": 1.761096
+      },
+      "finish": "tools",
+      "wallSeconds": 2.067757874999996,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.80802409408687
+    },
+    {
+      "sequence": 28,
+      "label": "workflow-solo-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 18709,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.17978741699999956,
+      "usage": {
+        "inputTokens": 4196,
+        "outputTokens": 135,
+        "cachedInputTokens": 4084
+      },
+      "timing": {
+        "totalSeconds": 2.7356605,
+        "loadSeconds": 0.0133704,
+        "inputSeconds": 0.138661,
+        "outputSeconds": 2.560715
+      },
+      "finish": "tools",
+      "wallSeconds": 2.747621625,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.71965056634573
+    },
+    {
+      "sequence": 29,
+      "label": "workflow-solo-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 19538,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.1699854580000101,
+      "usage": {
+        "inputTokens": 4411,
+        "outputTokens": 124,
+        "cachedInputTokens": 4330
+      },
+      "timing": {
+        "totalSeconds": 2.5204246,
+        "loadSeconds": 0.0142853,
+        "inputSeconds": 0.125154,
+        "outputSeconds": 2.354362
+      },
+      "finish": "tools",
+      "wallSeconds": 2.532833958000003,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.66819630965841
+    },
+    {
+      "sequence": 30,
+      "label": "workflow-solo-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 21105,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.32527675000000456,
+      "usage": {
+        "inputTokens": 4869,
+        "outputTokens": 71,
+        "cachedInputTokens": 4534
+      },
+      "timing": {
+        "totalSeconds": 1.6677759,
+        "loadSeconds": 0.0222328,
+        "inputSeconds": 0.254617,
+        "outputSeconds": 1.348698
+      },
+      "finish": "tools",
+      "wallSeconds": 1.6847071659999928,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.64336419272514
+    },
+    {
+      "sequence": 31,
+      "label": "workflow-solo-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 21917,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.19533091699999933,
+      "usage": {
+        "inputTokens": 5051,
+        "outputTokens": 278,
+        "cachedInputTokens": 4939
+      },
+      "timing": {
+        "totalSeconds": 5.4905962,
+        "loadSeconds": 0.013372,
+        "inputSeconds": 0.138866,
+        "outputSeconds": 5.30258
+      },
+      "finish": "stop",
+      "wallSeconds": 5.519884207999988,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.42730897035028
+    },
+    {
+      "sequence": 32,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 14829,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.4368804580000142,
+      "usage": {
+        "inputTokens": 3339,
+        "outputTokens": 164,
+        "cachedInputTokens": 2824
+      },
+      "timing": {
+        "totalSeconds": 3.5253607,
+        "loadSeconds": 0.0147198,
+        "inputSeconds": 0.390782,
+        "outputSeconds": 3.097434
+      },
+      "finish": "tools",
+      "wallSeconds": 3.5453405829999975,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.94705230200224
+    },
+    {
+      "sequence": 33,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 16537,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.27234112499999175,
+      "usage": {
+        "inputTokens": 3706,
+        "outputTokens": 105,
+        "cachedInputTokens": 3502
+      },
+      "timing": {
+        "totalSeconds": 2.2443186,
+        "loadSeconds": 0.0340573,
+        "inputSeconds": 0.194596,
+        "outputSeconds": 1.981697
+      },
+      "finish": "tools",
+      "wallSeconds": 2.2570690410000096,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.98489123211066
+    },
+    {
+      "sequence": 34,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 18517,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.3058355830000073,
+      "usage": {
+        "inputTokens": 4148,
+        "outputTokens": 109,
+        "cachedInputTokens": 3810
+      },
+      "timing": {
+        "totalSeconds": 2.3803533,
+        "loadSeconds": 0.0296595,
+        "inputSeconds": 0.253736,
+        "outputSeconds": 2.068851999
+      },
+      "finish": "tools",
+      "wallSeconds": 2.386793833000003,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.68622407629266
+    },
+    {
+      "sequence": 35,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 19866,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.25804187499999537,
+      "usage": {
+        "inputTokens": 4449,
+        "outputTokens": 91,
+        "cachedInputTokens": 4256
+      },
+      "timing": {
+        "totalSeconds": 1.9731777,
+        "loadSeconds": 0.0430378,
+        "inputSeconds": 0.184594,
+        "outputSeconds": 1.722615
+      },
+      "finish": "tools",
+      "wallSeconds": 2.010609666999997,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.826661790359424
+    },
+    {
+      "sequence": 36,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 21636,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.3283804170000076,
+      "usage": {
+        "inputTokens": 4905,
+        "outputTokens": 275,
+        "cachedInputTokens": 4539
+      },
+      "timing": {
+        "totalSeconds": 5.5803756,
+        "loadSeconds": 0.0164901,
+        "inputSeconds": 0.279577,
+        "outputSeconds": 5.260192
+      },
+      "finish": "tools",
+      "wallSeconds": 5.6151486670000015,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.27946052159313
+    },
+    {
+      "sequence": 37,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 12404,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.5821901669999934,
+      "usage": {
+        "inputTokens": 2806,
+        "outputTokens": 238,
+        "cachedInputTokens": 2248
+      },
+      "timing": {
+        "totalSeconds": 5.0690643,
+        "loadSeconds": 0.039154,
+        "inputSeconds": 0.400084,
+        "outputSeconds": 4.486097
+      },
+      "finish": "tools",
+      "wallSeconds": 5.084201499999995,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 53.05279845709979
+    },
+    {
+      "sequence": 38,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 23142,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.4547922079999989,
+      "usage": {
+        "inputTokens": 5282,
+        "outputTokens": 80,
+        "cachedInputTokens": 4901
+      },
+      "timing": {
+        "totalSeconds": 1.9699416,
+        "loadSeconds": 0.0278315,
+        "inputSeconds": 0.287844,
+        "outputSeconds": 1.516592
+      },
+      "finish": "tools",
+      "wallSeconds": 1.9976579170000042,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.74984966292846
+    },
+    {
+      "sequence": 39,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 15309,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.503931292000023,
+      "usage": {
+        "inputTokens": 3510,
+        "outputTokens": 316,
+        "cachedInputTokens": 3043
+      },
+      "timing": {
+        "totalSeconds": 6.4915637,
+        "loadSeconds": 0.0195075,
+        "inputSeconds": 0.340143,
+        "outputSeconds": 5.99238
+      },
+      "finish": "tools",
+      "wallSeconds": 6.514680208000005,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.73363838741869
+    },
+    {
+      "sequence": 40,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 17828,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.2840466249999881,
+      "usage": {
+        "inputTokens": 4090,
+        "outputTokens": 689,
+        "cachedInputTokens": 3825
+      },
+      "timing": {
+        "totalSeconds": 13.4409591,
+        "loadSeconds": 0.0173935,
+        "inputSeconds": 0.23101,
+        "outputSeconds": 13.162061
+      },
+      "finish": "stop",
+      "wallSeconds": 13.455318708000005,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.34742492076279
+    },
+    {
+      "sequence": 41,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 25306,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.5582952919999953,
+      "usage": {
+        "inputTokens": 5874,
+        "outputTokens": 156,
+        "cachedInputTokens": 5361
+      },
+      "timing": {
+        "totalSeconds": 3.5470861,
+        "loadSeconds": 0.0260967,
+        "inputSeconds": 0.367502,
+        "outputSeconds": 2.994705
+      },
+      "finish": "tools",
+      "wallSeconds": 3.564898750000022,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.09194227812088
+    },
+    {
+      "sequence": 42,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 26237,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.18952312500000698,
+      "usage": {
+        "inputTokens": 6111,
+        "outputTokens": 87,
+        "cachedInputTokens": 6029
+      },
+      "timing": {
+        "totalSeconds": 1.8453199,
+        "loadSeconds": 0.0165794,
+        "inputSeconds": 0.127464,
+        "outputSeconds": 1.662394
+      },
+      "finish": "tools",
+      "wallSeconds": 1.8626605829999898,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.33416386247785
+    },
+    {
+      "sequence": 43,
+      "label": "workflow-team-2",
+      "model": "qwen3.5:9b-q4_K_M",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "bytes": 27748,
+      "status": "completed",
+      "httpStatus": 200,
+      "headerSeconds": 0.34386233400000493,
+      "usage": {
+        "inputTokens": 6537,
+        "outputTokens": 55,
+        "cachedInputTokens": 6197
+      },
+      "timing": {
+        "totalSeconds": 1.3876233,
+        "loadSeconds": 0.0443976,
+        "inputSeconds": 0.258875,
+        "outputSeconds": 1.048416999
+      },
+      "finish": "tools",
+      "wallSeconds": 1.4047568330000213,
+      "continuationObserved": true,
+      "decodeTokensPerSecond": 52.460042189758504
+    }
+  ],
+  "limitations": [
+    "Small isolated actions do not establish repository completion or a general model ranking.",
+    "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+    "No direct NVIDIA telemetry is available through the model API.",
+    "No native process-reuse claim follows from a portable HTTP transport.",
+    "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+    "Hardware, model, fixture and wall deadline must be considered before comparing studies."
+  ],
+  "summaryScriptHash": "0c627e4351435490601d14aa8261441e6389aa8184204bfdae49507558157761"
+}

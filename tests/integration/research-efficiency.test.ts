@@ -169,6 +169,11 @@ test('local RTX validation plans bounded solo/team work and refuses incomplete o
   assert.deepEqual(actions.plan.map((entry: { id: string }) => entry.id), ['read', 'edit', 'command', 'collaborator']);
   assert.equal(actions.protocol.physicalRequestLimit, 22);
   assert.equal(actions.protocol.outputTokens, 2048);
+  const workflow = JSON.parse((await exec(process.execPath, [script, '--suite=workflow'], {
+    cwd: os.tmpdir(),
+  })).stdout);
+  assert.equal(workflow.plan.length, 4);
+  assert.equal(workflow.protocol.physicalRequestLimit, 47);
   await assert.rejects(exec(process.execPath, [script, '--live', '--transport=llama-cpp', '--source=HEAD', '--revision=HEAD', '--endpoint=http://192.168.1.2:18081/v1/', '--model=fixture'], {
     cwd: os.tmpdir(),
   }), /explicit private credential and observed GPU profile/);
