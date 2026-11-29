@@ -73,6 +73,8 @@ The [architecture boundary corrections](docs/ARCHITECTURE-BOUNDARIES-2026-11-29.
 
 The [shared-budget and continuity checkpoint](docs/WORK-CONTINUITY-2026-11-29.md) covers application admission limits, team recovery, saved progress and repeated observations.
 
+The [completion and repeated-work comparison](docs/COMPLETION-EFFICIENCY-2026-11-29.md) records the shared context corrections and an eight-case matched study. Lower task cost and reliable completion were not established.
+
 See [architecture, diagrams and comparisons](ARCHITECTURE.md), [model connections](docs/MODELS.md) and the [refactor checkpoint](docs/ARCHITECTURE-REFACTOR-2026-11-25.md). Earlier designs and workflow tests belong to the archived implementation; historical documents are under [docs/archive](docs/archive/README.md).
 
 For an explicitly requested live model check, use `npm run evaluate:model -- queue MODEL_CONNECTION_ID` or `npm run evaluate:model -- review MODEL_CONNECTION_ID` while the daemon is stopped. These create synthetic projects and call the saved model connection. Reports retain the fixture identity, code revision, final independent checks, actual sessions, reported tokens and whole-run time. Token throughput over wall time is separate from provider decode speed.

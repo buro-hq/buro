@@ -1,0 +1,3576 @@
+{
+  "sourceRevision": "cafb29cd446e783ac950a0eabab7d589d3df431d",
+  "runtimeRevisions": {
+    "baseline": "da6fad433f6f7da346bb8a1ca7fddbef9bfbeace",
+    "candidate": "19e3ac4dedd240492e9751a564c9b3ed40300380"
+  },
+  "scriptHash": "b31a2dd6e8b3f53a000f5adbd607a02dbda94336a98f8af8e6599631f7d1bb02",
+  "harnessManifest": [
+    {
+      "path": "tooling/research/completion-efficiency.mjs",
+      "sha256": "b31a2dd6e8b3f53a000f5adbd607a02dbda94336a98f8af8e6599631f7d1bb02"
+    },
+    {
+      "path": "tooling/research/repository-cases.mjs",
+      "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+    },
+    {
+      "path": "tooling/research/experiment-budget.mjs",
+      "sha256": "dd80523bb589a24ac156db52c6bdfc7d80b2315d1cb27345873976ff9ed0dfa0"
+    },
+    {
+      "path": "tooling/research/analyze-team.mjs",
+      "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+    },
+    {
+      "path": "tooling/research/runtime.mjs",
+      "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+    },
+    {
+      "path": "tests/fixtures/repository-verification.mjs",
+      "sha256": "339cf7b18eb08c4a1bf3ef1e981202e9a642be31c8a5dc10fca38d7d0a7e031f"
+    }
+  ],
+  "protocol": {
+    "sharedRequestLimit": 20,
+    "perCaseCostUsd": 0.06,
+    "experimentCostUsd": 0.25,
+    "physicalRequestLimit": 160,
+    "timeoutSeconds": 180,
+    "retries": 0
+  },
+  "model": {
+    "transport": "deepseek",
+    "model": "deepseek-flash",
+    "contextTokens": 32768,
+    "outputTokens": 4096,
+    "thinking": true
+  },
+  "pricing": {
+    "asOf": "2026-11-29",
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "model": "deepseek-flash",
+    "note": "Pricing revalidated on 29 November. Upper rates are peak rates; estimates use Sunday off-peak rates for this experiment only.",
+    "upperRates": {
+      "inputPerMillion": 0.3,
+      "cachedInputPerMillion": 0.006,
+      "outputPerMillion": 1.2
+    },
+    "estimateRates": {
+      "inputPerMillion": 0.15,
+      "cachedInputPerMillion": 0.003,
+      "outputPerMillion": 0.6
+    }
+  },
+  "plan": [
+    {
+      "label": "connection-admission-solo-baseline",
+      "fixtureId": "connection-admission",
+      "mode": "solo",
+      "arm": "baseline"
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "fixtureId": "connection-admission",
+      "mode": "solo",
+      "arm": "candidate"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "fixtureId": "connection-admission",
+      "mode": "team",
+      "arm": "candidate"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "fixtureId": "connection-admission",
+      "mode": "team",
+      "arm": "baseline"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "fixtureId": "verification-fail-fast",
+      "mode": "solo",
+      "arm": "candidate"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "fixtureId": "verification-fail-fast",
+      "mode": "solo",
+      "arm": "baseline"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "fixtureId": "verification-fail-fast",
+      "mode": "team",
+      "arm": "baseline"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "fixtureId": "verification-fail-fast",
+      "mode": "team",
+      "arm": "candidate"
+    }
+  ],
+  "controls": [
+    {
+      "fixtureId": "source-types",
+      "passed": true
+    },
+    {
+      "fixtureId": "connection-admission",
+      "originalPassed": true,
+      "regressedPassed": false
+    },
+    {
+      "fixtureId": "verification-fail-fast",
+      "originalPassed": true,
+      "regressedPassed": false
+    }
+  ],
+  "allowance": {
+    "budgetUsd": 0.25,
+    "maxPhysicalRequests": 160,
+    "physicalRequests": 150,
+    "allocatedUsdAtUpperRates": 0.20860314000000002,
+    "knownUsdAtUpperRates": 0.20860314000000002,
+    "unknownUsageRequests": 0
+  },
+  "groups": [
+    {
+      "arm": "baseline",
+      "planned": 4,
+      "observed": 4,
+      "passed": 0,
+      "filesPassed": 3,
+      "typesPassed": 4,
+      "lintPassed": 2,
+      "completed": 0,
+      "assignmentShapeMatched": 4,
+      "physicalRequests": 80,
+      "knownEstimateUsd": 0.05112982799999999,
+      "partialCostRequests": 0,
+      "identicalReadRepeats": 5,
+      "crossSessionReadRepeats": 5,
+      "toolCounts": {
+        "list_files": 6,
+        "read_file": 40,
+        "command": 39,
+        "edit_file": 3,
+        "write_file": 1,
+        "work_read": 3,
+        "command_read": 13,
+        "verification_run": 3,
+        "session_start": 2,
+        "session_wait": 2,
+        "verification_list": 2
+      }
+    },
+    {
+      "arm": "candidate",
+      "planned": 4,
+      "observed": 4,
+      "passed": 0,
+      "filesPassed": 3,
+      "typesPassed": 4,
+      "lintPassed": 2,
+      "completed": 0,
+      "assignmentShapeMatched": 4,
+      "physicalRequests": 70,
+      "knownEstimateUsd": 0.05317174200000001,
+      "partialCostRequests": 0,
+      "identicalReadRepeats": 5,
+      "crossSessionReadRepeats": 3,
+      "toolCounts": {
+        "work_read": 6,
+        "list_files": 5,
+        "read_file": 23,
+        "command": 16,
+        "verification_run": 10,
+        "command_read": 24,
+        "session_start": 2,
+        "session_wait": 2,
+        "edit_file": 3,
+        "write_file": 2
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "fixtureId": "connection-admission",
+      "mode": "solo",
+      "complete": true,
+      "arms": [
+        {
+          "arm": "baseline",
+          "passed": false,
+          "filesPassed": true,
+          "typesPassed": true,
+          "lintPassed": false,
+          "completed": false,
+          "physicalRequests": 20,
+          "executionSeconds": 101.705615208
+        },
+        {
+          "arm": "candidate",
+          "passed": false,
+          "filesPassed": false,
+          "typesPassed": true,
+          "lintPassed": false,
+          "completed": false,
+          "physicalRequests": 10,
+          "executionSeconds": 72.43214129199998
+        }
+      ]
+    },
+    {
+      "fixtureId": "connection-admission",
+      "mode": "team",
+      "complete": true,
+      "arms": [
+        {
+          "arm": "candidate",
+          "passed": false,
+          "filesPassed": true,
+          "typesPassed": true,
+          "lintPassed": false,
+          "completed": false,
+          "physicalRequests": 20,
+          "executionSeconds": 120.42410516600002
+        },
+        {
+          "arm": "baseline",
+          "passed": false,
+          "filesPassed": true,
+          "typesPassed": true,
+          "lintPassed": false,
+          "completed": false,
+          "physicalRequests": 20,
+          "executionSeconds": 74.572242584
+        }
+      ]
+    },
+    {
+      "fixtureId": "verification-fail-fast",
+      "mode": "solo",
+      "complete": true,
+      "arms": [
+        {
+          "arm": "candidate",
+          "passed": false,
+          "filesPassed": true,
+          "typesPassed": true,
+          "lintPassed": true,
+          "completed": false,
+          "physicalRequests": 20,
+          "executionSeconds": 92.13629237499995
+        },
+        {
+          "arm": "baseline",
+          "passed": false,
+          "filesPassed": true,
+          "typesPassed": true,
+          "lintPassed": true,
+          "completed": false,
+          "physicalRequests": 20,
+          "executionSeconds": 80.40647654199996
+        }
+      ]
+    },
+    {
+      "fixtureId": "verification-fail-fast",
+      "mode": "team",
+      "complete": true,
+      "arms": [
+        {
+          "arm": "baseline",
+          "passed": false,
+          "filesPassed": false,
+          "typesPassed": true,
+          "lintPassed": true,
+          "completed": false,
+          "physicalRequests": 20,
+          "executionSeconds": 71.22246525000001
+        },
+        {
+          "arm": "candidate",
+          "passed": false,
+          "filesPassed": true,
+          "typesPassed": true,
+          "lintPassed": true,
+          "completed": false,
+          "physicalRequests": 20,
+          "executionSeconds": 106.12833333299996
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "label": "connection-admission-solo-baseline",
+      "fixtureId": "connection-admission",
+      "mode": "solo",
+      "arm": "baseline",
+      "status": "failed",
+      "failureKind": "shared-request-limit",
+      "passed": false,
+      "filesPassed": true,
+      "allowedFilesOnly": true,
+      "typesPassed": true,
+      "lintPassed": false,
+      "assignmentShapeMatched": true,
+      "physicalRequests": 20,
+      "executionSeconds": 101.705615208,
+      "wallSeconds": 107.38258975000001,
+      "usage": {
+        "inputTokens": 370640,
+        "outputTokens": 13907,
+        "cachedInputTokens": 312704
+      },
+      "estimatedCostUsd": 0.017972712,
+      "unknownAttempts": 0,
+      "partialCost": false,
+      "budget": {
+        "limits": {
+          "maxRequests": 20,
+          "maxCostUsd": 0.06
+        },
+        "requests": 20,
+        "allocatedCost": 0.017972712,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "diagnostics": {
+        "sessions": [
+          {
+            "role": "main",
+            "status": "failed",
+            "attempts": 21,
+            "reportedAttempts": 20,
+            "usage": {
+              "inputTokens": 370640,
+              "outputTokens": 13907,
+              "cachedInputTokens": 312704
+            },
+            "toolCounts": {
+              "list_files": 1,
+              "read_file": 11,
+              "command": 15,
+              "edit_file": 1,
+              "write_file": 1
+            },
+            "failedTools": 0,
+            "finalReportBytes": 0,
+            "compactions": 2,
+            "repeatWarnings": 0
+          }
+        ],
+        "finishes": {
+          "tools": 20,
+          "stop": 0,
+          "length": 0
+        },
+        "directCollaborators": 0,
+        "nestedCollaborators": 0,
+        "identicalReadRepeats": 0,
+        "crossSessionReadRepeats": 0,
+        "duplicateReadBytes": 0,
+        "handoffs": []
+      }
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "fixtureId": "connection-admission",
+      "mode": "solo",
+      "arm": "candidate",
+      "status": "failed",
+      "failureKind": "malformed-model-response",
+      "passed": false,
+      "filesPassed": false,
+      "allowedFilesOnly": true,
+      "typesPassed": true,
+      "lintPassed": false,
+      "assignmentShapeMatched": true,
+      "physicalRequests": 10,
+      "executionSeconds": 72.43214129199998,
+      "wallSeconds": 78.149473,
+      "usage": {
+        "inputTokens": 154629,
+        "outputTokens": 10135,
+        "cachedInputTokens": 133760
+      },
+      "estimatedCostUsd": 0.009612629999999999,
+      "unknownAttempts": 0,
+      "partialCost": false,
+      "budget": {
+        "limits": {
+          "maxRequests": 20,
+          "maxCostUsd": 0.06
+        },
+        "requests": 10,
+        "allocatedCost": 0.009612629999999999,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "diagnostics": {
+        "sessions": [
+          {
+            "role": "main",
+            "status": "failed",
+            "attempts": 10,
+            "reportedAttempts": 10,
+            "usage": {
+              "inputTokens": 128334,
+              "outputTokens": 6039,
+              "cachedInputTokens": 109056
+            },
+            "toolCounts": {
+              "work_read": 1,
+              "list_files": 1,
+              "read_file": 4,
+              "command": 6,
+              "verification_run": 1
+            },
+            "failedTools": 1,
+            "finalReportBytes": 0,
+            "compactions": 0,
+            "repeatWarnings": 0
+          }
+        ],
+        "finishes": {
+          "tools": 9,
+          "stop": 0,
+          "length": 0
+        },
+        "directCollaborators": 0,
+        "nestedCollaborators": 0,
+        "identicalReadRepeats": 0,
+        "crossSessionReadRepeats": 0,
+        "duplicateReadBytes": 0,
+        "handoffs": []
+      }
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "fixtureId": "connection-admission",
+      "mode": "team",
+      "arm": "candidate",
+      "status": "failed",
+      "failureKind": "shared-request-limit",
+      "passed": false,
+      "filesPassed": true,
+      "allowedFilesOnly": true,
+      "typesPassed": true,
+      "lintPassed": false,
+      "assignmentShapeMatched": true,
+      "physicalRequests": 20,
+      "executionSeconds": 120.42410516600002,
+      "wallSeconds": 126.14410470800003,
+      "usage": {
+        "inputTokens": 254437,
+        "outputTokens": 15699,
+        "cachedInputTokens": 225664
+      },
+      "estimatedCostUsd": 0.014412341999999996,
+      "unknownAttempts": 0,
+      "partialCost": false,
+      "budget": {
+        "limits": {
+          "maxRequests": 20,
+          "maxCostUsd": 0.06
+        },
+        "requests": 20,
+        "allocatedCost": 0.014412342000000005,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "diagnostics": {
+        "sessions": [
+          {
+            "role": "main",
+            "status": "failed",
+            "attempts": 12,
+            "reportedAttempts": 11,
+            "usage": {
+              "inputTokens": 156359,
+              "outputTokens": 9469,
+              "cachedInputTokens": 139008
+            },
+            "toolCounts": {
+              "work_read": 1,
+              "list_files": 1,
+              "command_read": 8,
+              "read_file": 3,
+              "command": 1,
+              "session_start": 1,
+              "session_wait": 1,
+              "verification_run": 1
+            },
+            "failedTools": 0,
+            "finalReportBytes": 0,
+            "compactions": 1,
+            "repeatWarnings": 0
+          },
+          {
+            "role": "collaborator-1",
+            "status": "completed",
+            "attempts": 9,
+            "reportedAttempts": 9,
+            "usage": {
+              "inputTokens": 98078,
+              "outputTokens": 6230,
+              "cachedInputTokens": 86656
+            },
+            "toolCounts": {
+              "work_read": 1,
+              "list_files": 1,
+              "read_file": 1,
+              "command_read": 1,
+              "edit_file": 1,
+              "verification_run": 3,
+              "write_file": 1
+            },
+            "failedTools": 0,
+            "finalReportBytes": 2847,
+            "compactions": 0,
+            "repeatWarnings": 0
+          }
+        ],
+        "finishes": {
+          "tools": 18,
+          "stop": 1,
+          "length": 1
+        },
+        "directCollaborators": 1,
+        "nestedCollaborators": 0,
+        "identicalReadRepeats": 2,
+        "crossSessionReadRepeats": 2,
+        "duplicateReadBytes": 7581,
+        "handoffs": [
+          {
+            "argumentBytes": 3867,
+            "inputBytes": 3041,
+            "facts": 4,
+            "paths": 6
+          }
+        ]
+      }
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "fixtureId": "connection-admission",
+      "mode": "team",
+      "arm": "baseline",
+      "status": "failed",
+      "failureKind": "shared-request-limit",
+      "passed": false,
+      "filesPassed": true,
+      "allowedFilesOnly": true,
+      "typesPassed": true,
+      "lintPassed": false,
+      "assignmentShapeMatched": true,
+      "physicalRequests": 20,
+      "executionSeconds": 74.572242584,
+      "wallSeconds": 80.54208358400001,
+      "usage": {
+        "inputTokens": 237926,
+        "outputTokens": 9460,
+        "cachedInputTokens": 209792
+      },
+      "estimatedCostUsd": 0.010525476,
+      "unknownAttempts": 0,
+      "partialCost": false,
+      "budget": {
+        "limits": {
+          "maxRequests": 20,
+          "maxCostUsd": 0.06
+        },
+        "requests": 20,
+        "allocatedCost": 0.010525476,
+        "heldCost": -1.734723475976807e-18,
+        "unknownCost": false
+      },
+      "diagnostics": {
+        "sessions": [
+          {
+            "role": "main",
+            "status": "failed",
+            "attempts": 11,
+            "reportedAttempts": 10,
+            "usage": {
+              "inputTokens": 98695,
+              "outputTokens": 5018,
+              "cachedInputTokens": 85888
+            },
+            "toolCounts": {
+              "work_read": 1,
+              "list_files": 1,
+              "command_read": 4,
+              "read_file": 2,
+              "verification_run": 1,
+              "session_start": 1,
+              "session_wait": 1
+            },
+            "failedTools": 1,
+            "finalReportBytes": 0,
+            "compactions": 0,
+            "repeatWarnings": 0
+          },
+          {
+            "role": "collaborator-1",
+            "status": "failed",
+            "attempts": 11,
+            "reportedAttempts": 10,
+            "usage": {
+              "inputTokens": 139231,
+              "outputTokens": 4442,
+              "cachedInputTokens": 123904
+            },
+            "toolCounts": {
+              "read_file": 8,
+              "command": 3,
+              "verification_list": 1,
+              "verification_run": 2,
+              "edit_file": 1
+            },
+            "failedTools": 1,
+            "finalReportBytes": 0,
+            "compactions": 0,
+            "repeatWarnings": 0
+          }
+        ],
+        "finishes": {
+          "tools": 20,
+          "stop": 0,
+          "length": 0
+        },
+        "directCollaborators": 1,
+        "nestedCollaborators": 0,
+        "identicalReadRepeats": 2,
+        "crossSessionReadRepeats": 2,
+        "duplicateReadBytes": 14222,
+        "handoffs": [
+          {
+            "argumentBytes": 4235,
+            "inputBytes": 3386,
+            "facts": 4,
+            "paths": 6
+          }
+        ]
+      }
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "fixtureId": "verification-fail-fast",
+      "mode": "solo",
+      "arm": "candidate",
+      "status": "failed",
+      "failureKind": "shared-request-limit",
+      "passed": false,
+      "filesPassed": true,
+      "allowedFilesOnly": true,
+      "typesPassed": true,
+      "lintPassed": true,
+      "assignmentShapeMatched": true,
+      "physicalRequests": 20,
+      "executionSeconds": 92.13629237499995,
+      "wallSeconds": 98.795707459,
+      "usage": {
+        "inputTokens": 347458,
+        "outputTokens": 12629,
+        "cachedInputTokens": 291072
+      },
+      "estimatedCostUsd": 0.016908516,
+      "unknownAttempts": 0,
+      "partialCost": false,
+      "budget": {
+        "limits": {
+          "maxRequests": 20,
+          "maxCostUsd": 0.06
+        },
+        "requests": 20,
+        "allocatedCost": 0.016908516000000002,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "diagnostics": {
+        "sessions": [
+          {
+            "role": "main",
+            "status": "failed",
+            "attempts": 21,
+            "reportedAttempts": 20,
+            "usage": {
+              "inputTokens": 347458,
+              "outputTokens": 12629,
+              "cachedInputTokens": 291072
+            },
+            "toolCounts": {
+              "work_read": 1,
+              "list_files": 1,
+              "read_file": 11,
+              "command": 8,
+              "edit_file": 1,
+              "verification_run": 2,
+              "write_file": 1
+            },
+            "failedTools": 1,
+            "finalReportBytes": 0,
+            "compactions": 2,
+            "repeatWarnings": 0
+          }
+        ],
+        "finishes": {
+          "tools": 20,
+          "stop": 0,
+          "length": 0
+        },
+        "directCollaborators": 0,
+        "nestedCollaborators": 0,
+        "identicalReadRepeats": 2,
+        "crossSessionReadRepeats": 0,
+        "duplicateReadBytes": 7727,
+        "handoffs": []
+      }
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "fixtureId": "verification-fail-fast",
+      "mode": "solo",
+      "arm": "baseline",
+      "status": "failed",
+      "failureKind": "shared-request-limit",
+      "passed": false,
+      "filesPassed": true,
+      "allowedFilesOnly": true,
+      "typesPassed": true,
+      "lintPassed": true,
+      "assignmentShapeMatched": true,
+      "physicalRequests": 20,
+      "executionSeconds": 80.40647654199996,
+      "wallSeconds": 86.81278808299999,
+      "usage": {
+        "inputTokens": 329643,
+        "outputTokens": 9821,
+        "cachedInputTokens": 293760
+      },
+      "estimatedCostUsd": 0.01215633,
+      "unknownAttempts": 0,
+      "partialCost": false,
+      "budget": {
+        "limits": {
+          "maxRequests": 20,
+          "maxCostUsd": 0.06
+        },
+        "requests": 20,
+        "allocatedCost": 0.012156330000000003,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "diagnostics": {
+        "sessions": [
+          {
+            "role": "main",
+            "status": "failed",
+            "attempts": 21,
+            "reportedAttempts": 20,
+            "usage": {
+              "inputTokens": 329643,
+              "outputTokens": 9821,
+              "cachedInputTokens": 293760
+            },
+            "toolCounts": {
+              "work_read": 1,
+              "list_files": 2,
+              "read_file": 11,
+              "command": 12,
+              "edit_file": 1
+            },
+            "failedTools": 0,
+            "finalReportBytes": 0,
+            "compactions": 1,
+            "repeatWarnings": 0
+          }
+        ],
+        "finishes": {
+          "tools": 20,
+          "stop": 0,
+          "length": 0
+        },
+        "directCollaborators": 0,
+        "nestedCollaborators": 0,
+        "identicalReadRepeats": 0,
+        "crossSessionReadRepeats": 0,
+        "duplicateReadBytes": 0,
+        "handoffs": []
+      }
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "fixtureId": "verification-fail-fast",
+      "mode": "team",
+      "arm": "baseline",
+      "status": "failed",
+      "failureKind": "shared-request-limit",
+      "passed": false,
+      "filesPassed": false,
+      "allowedFilesOnly": true,
+      "typesPassed": true,
+      "lintPassed": true,
+      "assignmentShapeMatched": true,
+      "physicalRequests": 20,
+      "executionSeconds": 71.22246525000001,
+      "wallSeconds": 77.23404112499999,
+      "usage": {
+        "inputTokens": 261425,
+        "outputTokens": 9021,
+        "cachedInputTokens": 232320
+      },
+      "estimatedCostUsd": 0.01047531,
+      "unknownAttempts": 0,
+      "partialCost": false,
+      "budget": {
+        "limits": {
+          "maxRequests": 20,
+          "maxCostUsd": 0.06
+        },
+        "requests": 20,
+        "allocatedCost": 0.010475309999999995,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "diagnostics": {
+        "sessions": [
+          {
+            "role": "main",
+            "status": "failed",
+            "attempts": 10,
+            "reportedAttempts": 9,
+            "usage": {
+              "inputTokens": 101753,
+              "outputTokens": 3580,
+              "cachedInputTokens": 90880
+            },
+            "toolCounts": {
+              "work_read": 1,
+              "read_file": 4,
+              "list_files": 2,
+              "command": 3,
+              "session_start": 1,
+              "verification_list": 1,
+              "session_wait": 1
+            },
+            "failedTools": 0,
+            "finalReportBytes": 0,
+            "compactions": 0,
+            "repeatWarnings": 0
+          },
+          {
+            "role": "collaborator-1",
+            "status": "failed",
+            "attempts": 12,
+            "reportedAttempts": 11,
+            "usage": {
+              "inputTokens": 159672,
+              "outputTokens": 5441,
+              "cachedInputTokens": 141440
+            },
+            "toolCounts": {
+              "read_file": 4,
+              "command": 6,
+              "command_read": 9
+            },
+            "failedTools": 1,
+            "finalReportBytes": 0,
+            "compactions": 0,
+            "repeatWarnings": 0
+          }
+        ],
+        "finishes": {
+          "tools": 20,
+          "stop": 0,
+          "length": 0
+        },
+        "directCollaborators": 1,
+        "nestedCollaborators": 0,
+        "identicalReadRepeats": 3,
+        "crossSessionReadRepeats": 3,
+        "duplicateReadBytes": 22935,
+        "handoffs": [
+          {
+            "argumentBytes": 4243,
+            "inputBytes": 3504,
+            "facts": 4,
+            "paths": 4
+          }
+        ]
+      }
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "fixtureId": "verification-fail-fast",
+      "mode": "team",
+      "arm": "candidate",
+      "status": "failed",
+      "failureKind": "shared-request-limit",
+      "passed": false,
+      "filesPassed": true,
+      "allowedFilesOnly": true,
+      "typesPassed": true,
+      "lintPassed": true,
+      "assignmentShapeMatched": true,
+      "physicalRequests": 20,
+      "executionSeconds": 106.12833333299996,
+      "wallSeconds": 112.62436225,
+      "usage": {
+        "inputTokens": 232181,
+        "outputTokens": 13500,
+        "cachedInputTokens": 208768
+      },
+      "estimatedCostUsd": 0.012238253999999999,
+      "unknownAttempts": 0,
+      "partialCost": false,
+      "budget": {
+        "limits": {
+          "maxRequests": 20,
+          "maxCostUsd": 0.06
+        },
+        "requests": 20,
+        "allocatedCost": 0.012238254,
+        "heldCost": 3.469446951953614e-18,
+        "unknownCost": false
+      },
+      "diagnostics": {
+        "sessions": [
+          {
+            "role": "main",
+            "status": "failed",
+            "attempts": 9,
+            "reportedAttempts": 8,
+            "usage": {
+              "inputTokens": 69190,
+              "outputTokens": 3602,
+              "cachedInputTokens": 60672
+            },
+            "toolCounts": {
+              "work_read": 1,
+              "list_files": 1,
+              "read_file": 1,
+              "command_read": 8,
+              "session_start": 1,
+              "session_wait": 1
+            },
+            "failedTools": 0,
+            "finalReportBytes": 0,
+            "compactions": 0,
+            "repeatWarnings": 0
+          },
+          {
+            "role": "collaborator-1",
+            "status": "completed",
+            "attempts": 12,
+            "reportedAttempts": 12,
+            "usage": {
+              "inputTokens": 162991,
+              "outputTokens": 9898,
+              "cachedInputTokens": 148096
+            },
+            "toolCounts": {
+              "read_file": 3,
+              "work_read": 1,
+              "command_read": 7,
+              "edit_file": 1,
+              "verification_run": 3,
+              "command": 1
+            },
+            "failedTools": 1,
+            "finalReportBytes": 4206,
+            "compactions": 0,
+            "repeatWarnings": 0
+          }
+        ],
+        "finishes": {
+          "tools": 19,
+          "stop": 1,
+          "length": 0
+        },
+        "directCollaborators": 1,
+        "nestedCollaborators": 0,
+        "identicalReadRepeats": 1,
+        "crossSessionReadRepeats": 1,
+        "duplicateReadBytes": 7855,
+        "handoffs": [
+          {
+            "argumentBytes": 2528,
+            "inputBytes": 2324,
+            "facts": 0,
+            "paths": 4
+          }
+        ]
+      }
+    }
+  ],
+  "requests": [
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 14247,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3363,
+        "outputTokens": 81,
+        "cachedInputTokens": 128
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.001068468,
+      "wallSeconds": 1.0864434580000006,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:12.073Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 22791,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 5553,
+        "outputTokens": 130,
+        "cachedInputTokens": 3328
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.000843468,
+      "wallSeconds": 1.5116226670000015,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:13.444Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 29884,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 7344,
+        "outputTokens": 80,
+        "cachedInputTokens": 5632
+      },
+      "reservedUsd": 0.016338,
+      "settledUsd": 0.000643392,
+      "wallSeconds": 1.134144625000001,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:15.238Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 46032,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 12181,
+        "outputTokens": 1151,
+        "cachedInputTokens": 7424
+      },
+      "reservedUsd": 0.021182399999999997,
+      "settledUsd": 0.002852844,
+      "wallSeconds": 7.8432084999999985,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:16.529Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 57281,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 14946,
+        "outputTokens": 119,
+        "cachedInputTokens": 13312
+      },
+      "reservedUsd": 0.0245571,
+      "settledUsd": 0.000712872,
+      "wallSeconds": 1.5999400000000024,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:24.637Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 61524,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 16164,
+        "outputTokens": 120,
+        "cachedInputTokens": 14976
+      },
+      "reservedUsd": 0.02583,
+      "settledUsd": 0.000590256,
+      "wallSeconds": 1.204552208000001,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:26.625Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 67936,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 18050,
+        "outputTokens": 1573,
+        "cachedInputTokens": 16256
+      },
+      "reservedUsd": 0.0277536,
+      "settledUsd": 0.0025233359999999997,
+      "wallSeconds": 10.681170541999997,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:28.447Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 77143,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 19993,
+        "outputTokens": 75,
+        "cachedInputTokens": 19584
+      },
+      "reservedUsd": 0.0305157,
+      "settledUsd": 0.000330204,
+      "wallSeconds": 1.4766234170000025,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:39.537Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 82313,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 21396,
+        "outputTokens": 2070,
+        "cachedInputTokens": 19968
+      },
+      "reservedUsd": 0.032066700000000004,
+      "settledUsd": 0.0030322079999999998,
+      "wallSeconds": 13.344363249999995,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:41.099Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 93577,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 23747,
+        "outputTokens": 712,
+        "cachedInputTokens": 23424
+      },
+      "reservedUsd": 0.035445899999999995,
+      "settledUsd": 0.001091844,
+      "wallSeconds": 3.3767635420000004,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:54.834Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 96992,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 24486,
+        "outputTokens": 75,
+        "cachedInputTokens": 24320
+      },
+      "reservedUsd": 0.03647039999999999,
+      "settledUsd": 0.00028572,
+      "wallSeconds": 1.0059960409999986,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:58.467Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 100553,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 25434,
+        "outputTokens": 311,
+        "cachedInputTokens": 24448
+      },
+      "reservedUsd": 0.037538699999999994,
+      "settledUsd": 0.000815688,
+      "wallSeconds": 2.345698666999997,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:28:59.545Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 102556,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 25918,
+        "outputTokens": 1735,
+        "cachedInputTokens": 25728
+      },
+      "reservedUsd": 0.038139599999999996,
+      "settledUsd": 0.002293368,
+      "wallSeconds": 12.137820584000002,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:29:02.373Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 81656,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 19623,
+        "outputTokens": 183,
+        "cachedInputTokens": 3328
+      },
+      "reservedUsd": 0.0318696,
+      "settledUsd": 0.005128068,
+      "wallSeconds": 1.4227130420000031,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:29:14.738Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 91460,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 22523,
+        "outputTokens": 724,
+        "cachedInputTokens": 19712
+      },
+      "reservedUsd": 0.034810799999999996,
+      "settledUsd": 0.0018303719999999998,
+      "wallSeconds": 5.295316916000011,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:29:16.302Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 99183,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 24561,
+        "outputTokens": 3089,
+        "cachedInputTokens": 23168
+      },
+      "reservedUsd": 0.0371277,
+      "settledUsd": 0.004263708,
+      "wallSeconds": 20.272960208000004,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:29:21.692Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 82138,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 20190,
+        "outputTokens": 1249,
+        "cachedInputTokens": 3456
+      },
+      "reservedUsd": 0.0320142,
+      "settledUsd": 0.006539736,
+      "wallSeconds": 4.743832792000001,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:29:42.047Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 87442,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 21472,
+        "outputTokens": 78,
+        "cachedInputTokens": 21248
+      },
+      "reservedUsd": 0.0336054,
+      "settledUsd": 0.00028828800000000004,
+      "wallSeconds": 0.9141779999999999,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:29:47.045Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 88319,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 21704,
+        "outputTokens": 196,
+        "cachedInputTokens": 21504
+      },
+      "reservedUsd": 0.0338685,
+      "settledUsd": 0.00042422399999999996,
+      "wallSeconds": 2.2214397499999903,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:29:48.349Z"
+    },
+    {
+      "label": "connection-admission-solo-baseline",
+      "bytes": 89621,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 21992,
+        "outputTokens": 156,
+        "cachedInputTokens": 21760
+      },
+      "reservedUsd": 0.0342591,
+      "settledUsd": 0.00038736,
+      "wallSeconds": 1.889366000000009,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:29:50.944Z"
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "bytes": 14308,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3372,
+        "outputTokens": 61,
+        "cachedInputTokens": 0
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.0010848,
+      "wallSeconds": 0.9022714169999962,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:29:59.454Z"
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "bytes": 17146,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 4000,
+        "outputTokens": 82,
+        "cachedInputTokens": 3328
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.000319968,
+      "wallSeconds": 1.4244733750000014,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:30:00.616Z"
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "bytes": 28326,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 7080,
+        "outputTokens": 102,
+        "cachedInputTokens": 3968
+      },
+      "reservedUsd": 0.0158706,
+      "settledUsd": 0.0010798079999999998,
+      "wallSeconds": 2.281473625000013,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:30:02.296Z"
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "bytes": 45325,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 12114,
+        "outputTokens": 2334,
+        "cachedInputTokens": 7168
+      },
+      "reservedUsd": 0.0209703,
+      "settledUsd": 0.004327607999999999,
+      "wallSeconds": 15.748174249999996,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:30:04.718Z"
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "bytes": 65350,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 16872,
+        "outputTokens": 397,
+        "cachedInputTokens": 14336
+      },
+      "reservedUsd": 0.0269778,
+      "settledUsd": 0.0013232159999999999,
+      "wallSeconds": 3.4212479580000217,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:30:20.747Z"
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "bytes": 70072,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 18142,
+        "outputTokens": 1336,
+        "cachedInputTokens": 17152
+      },
+      "reservedUsd": 0.0283944,
+      "settledUsd": 0.002003112,
+      "wallSeconds": 7.2067834999999905,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:30:24.916Z"
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "bytes": 77312,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 20204,
+        "outputTokens": 356,
+        "cachedInputTokens": 19456
+      },
+      "reservedUsd": 0.0305664,
+      "settledUsd": 0.000768336,
+      "wallSeconds": 3.3085439999999946,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:30:32.451Z"
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "bytes": 84393,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 22019,
+        "outputTokens": 1180,
+        "cachedInputTokens": 20480
+      },
+      "reservedUsd": 0.0326907,
+      "settledUsd": 0.00200058,
+      "wallSeconds": 8.39354233299999,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:30:35.984Z"
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "bytes": 94723,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 24531,
+        "outputTokens": 191,
+        "cachedInputTokens": 23168
+      },
+      "reservedUsd": 0.035789699999999994,
+      "settledUsd": 0.0007771079999999999,
+      "wallSeconds": 1.7806852920000091,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:30:44.590Z"
+    },
+    {
+      "label": "connection-admission-solo-candidate",
+      "bytes": 101860,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 26295,
+        "outputTokens": 4096,
+        "cachedInputTokens": 24704
+      },
+      "reservedUsd": 0.037930799999999994,
+      "settledUsd": 0.0055407239999999995,
+      "wallSeconds": 24.759740542000014,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:30:46.635Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 14521,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3412,
+        "outputTokens": 61,
+        "cachedInputTokens": 128
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.0010591679999999999,
+      "wallSeconds": 1.3950367499999994,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:31:17.624Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 17396,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 4052,
+        "outputTokens": 148,
+        "cachedInputTokens": 3456
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.00037713600000000003,
+      "wallSeconds": 1.3404164999999921,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:31:19.272Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 19700,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 4596,
+        "outputTokens": 96,
+        "cachedInputTokens": 4096
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.000289776,
+      "wallSeconds": 1.191342708000011,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:31:20.704Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 35652,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 9155,
+        "outputTokens": 774,
+        "cachedInputTokens": 4608
+      },
+      "reservedUsd": 0.0180684,
+      "settledUsd": 0.0023205479999999995,
+      "wallSeconds": 4.910950624999997,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:31:22.022Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 45068,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 11465,
+        "outputTokens": 886,
+        "cachedInputTokens": 9856
+      },
+      "reservedUsd": 0.0208932,
+      "settledUsd": 0.001605036,
+      "wallSeconds": 5.83302470899999,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:31:27.021Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 56751,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 14323,
+        "outputTokens": 183,
+        "cachedInputTokens": 12288
+      },
+      "reservedUsd": 0.0243981,
+      "settledUsd": 0.0009038280000000001,
+      "wallSeconds": 1.6668816660000012,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:31:32.938Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 61955,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 15784,
+        "outputTokens": 1578,
+        "cachedInputTokens": 14464
+      },
+      "reservedUsd": 0.025959299999999998,
+      "settledUsd": 0.0023763839999999996,
+      "wallSeconds": 11.099830916000005,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:31:35.075Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 76326,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 19453,
+        "outputTokens": 4096,
+        "cachedInputTokens": 17280
+      },
+      "reservedUsd": 0.030270599999999998,
+      "settledUsd": 0.005670779999999999,
+      "wallSeconds": 26.656245624999983,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:31:46.256Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 96289,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 23603,
+        "outputTokens": 1064,
+        "cachedInputTokens": 23424
+      },
+      "reservedUsd": 0.0362595,
+      "settledUsd": 0.0014710440000000001,
+      "wallSeconds": 6.862487082999985,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:32:12.967Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 18373,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 4232,
+        "outputTokens": 62,
+        "cachedInputTokens": 128
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.001306368,
+      "wallSeconds": 1.5962905840000021,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:32:19.870Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 101802,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 24796,
+        "outputTokens": 66,
+        "cachedInputTokens": 24576
+      },
+      "reservedUsd": 0.03791339999999999,
+      "settledUsd": 0.000292656,
+      "wallSeconds": 1.7874684160000178,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:32:19.873Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 21279,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 4882,
+        "outputTokens": 63,
+        "cachedInputTokens": 4224
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.000298344,
+      "wallSeconds": 1.0278869999999878,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:32:21.573Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 28622,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 6815,
+        "outputTokens": 148,
+        "cachedInputTokens": 4864
+      },
+      "reservedUsd": 0.0159594,
+      "settledUsd": 0.000792084,
+      "wallSeconds": 2.073542708000023,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:32:22.678Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 38438,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 9544,
+        "outputTokens": 3033,
+        "cachedInputTokens": 6912
+      },
+      "reservedUsd": 0.0189042,
+      "settledUsd": 0.004470672,
+      "wallSeconds": 16.837960749999997,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:32:24.801Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 52855,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 12700,
+        "outputTokens": 217,
+        "cachedInputTokens": 12544
+      },
+      "reservedUsd": 0.023229299999999998,
+      "settledUsd": 0.000382464,
+      "wallSeconds": 2.095609750000003,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:32:41.896Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 56643,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 13580,
+        "outputTokens": 190,
+        "cachedInputTokens": 12800
+      },
+      "reservedUsd": 0.0243657,
+      "settledUsd": 0.0005388,
+      "wallSeconds": 2.3959852920000557,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:32:46.182Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 58231,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 13968,
+        "outputTokens": 1718,
+        "cachedInputTokens": 13696
+      },
+      "reservedUsd": 0.0248421,
+      "settledUsd": 0.002225376,
+      "wallSeconds": 8.76897854099999,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:32:50.942Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 66418,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 15815,
+        "outputTokens": 111,
+        "cachedInputTokens": 15616
+      },
+      "reservedUsd": 0.0272982,
+      "settledUsd": 0.00028659599999999996,
+      "wallSeconds": 1.8003549999999813,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:32:59.935Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 69429,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 16542,
+        "outputTokens": 688,
+        "cachedInputTokens": 15872
+      },
+      "reservedUsd": 0.0282015,
+      "settledUsd": 0.0011218320000000001,
+      "wallSeconds": 4.6887213749999646,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:33:05.229Z"
+    },
+    {
+      "label": "connection-admission-team-candidate",
+      "bytes": 105602,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 25720,
+        "outputTokens": 517,
+        "cachedInputTokens": 24832
+      },
+      "reservedUsd": 0.039053399999999995,
+      "settledUsd": 0.001035792,
+      "wallSeconds": 4.027411333999946,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:33:09.956Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 14460,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3403,
+        "outputTokens": 60,
+        "cachedInputTokens": 128
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.001055268,
+      "wallSeconds": 1.3997519159999792,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:33:23.787Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 16575,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3863,
+        "outputTokens": 64,
+        "cachedInputTokens": 3456
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.00021963599999999997,
+      "wallSeconds": 1.3747944170000264,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:33:25.443Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 20304,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 4984,
+        "outputTokens": 43,
+        "cachedInputTokens": 3840
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.00041784,
+      "wallSeconds": 0.772977499999979,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:33:26.877Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 27150,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 6801,
+        "outputTokens": 61,
+        "cachedInputTokens": 4992
+      },
+      "reservedUsd": 0.0155178,
+      "settledUsd": 0.0006458519999999999,
+      "wallSeconds": 1.458544292000006,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:33:27.743Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 35586,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 9381,
+        "outputTokens": 249,
+        "cachedInputTokens": 6784
+      },
+      "reservedUsd": 0.018048599999999998,
+      "settledUsd": 0.001118604,
+      "wallSeconds": 2.064179208000016,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:33:29.284Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 40914,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 10734,
+        "outputTokens": 1203,
+        "cachedInputTokens": 9600
+      },
+      "reservedUsd": 0.019647,
+      "settledUsd": 0.0018414,
+      "wallSeconds": 8.646481666999986,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:33:31.416Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 50541,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 12941,
+        "outputTokens": 102,
+        "cachedInputTokens": 11904
+      },
+      "reservedUsd": 0.0225351,
+      "settledUsd": 0.0005049239999999999,
+      "wallSeconds": 1.1556458330000168,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:33:40.120Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 52154,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 13377,
+        "outputTokens": 1924,
+        "cachedInputTokens": 12928
+      },
+      "reservedUsd": 0.023019,
+      "settledUsd": 0.0025210679999999996,
+      "wallSeconds": 12.257571832999995,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:33:41.318Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 63918,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 15971,
+        "outputTokens": 1223,
+        "cachedInputTokens": 15232
+      },
+      "reservedUsd": 0.0265482,
+      "settledUsd": 0.001780692,
+      "wallSeconds": 8.172037291000015,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:33:54.356Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 18680,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 4309,
+        "outputTokens": 92,
+        "cachedInputTokens": 512
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.001252572,
+      "wallSeconds": 1.54444100000005,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:02.575Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 69800,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 17240,
+        "outputTokens": 89,
+        "cachedInputTokens": 17024
+      },
+      "reservedUsd": 0.0283128,
+      "settledUsd": 0.00027374400000000003,
+      "wallSeconds": 1.2470679170000367,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:02.578Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 33865,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 8690,
+        "outputTokens": 102,
+        "cachedInputTokens": 4352
+      },
+      "reservedUsd": 0.0175323,
+      "settledUsd": 0.0014499119999999998,
+      "wallSeconds": 1.093091875000042,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:04.248Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 46285,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 12243,
+        "outputTokens": 123,
+        "cachedInputTokens": 8704
+      },
+      "reservedUsd": 0.0212583,
+      "settledUsd": 0.001261524,
+      "wallSeconds": 1.340368666000024,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:05.465Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 47597,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 12561,
+        "outputTokens": 119,
+        "cachedInputTokens": 12288
+      },
+      "reservedUsd": 0.0216519,
+      "settledUsd": 0.000298428,
+      "wallSeconds": 1.5933464159999857,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:07.211Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 49271,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 12965,
+        "outputTokens": 140,
+        "cachedInputTokens": 12672
+      },
+      "reservedUsd": 0.0221541,
+      "settledUsd": 0.00033193199999999995,
+      "wallSeconds": 1.2041157499999973,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:09.030Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 54223,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 14297,
+        "outputTokens": 2949,
+        "cachedInputTokens": 13056
+      },
+      "reservedUsd": 0.0236397,
+      "settledUsd": 0.003989436,
+      "wallSeconds": 17.259133415999997,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:10.368Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 68966,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 17477,
+        "outputTokens": 108,
+        "cachedInputTokens": 17152
+      },
+      "reservedUsd": 0.0280626,
+      "settledUsd": 0.000330012,
+      "wallSeconds": 1.5268890419999952,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:28.192Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 71637,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 18256,
+        "outputTokens": 601,
+        "cachedInputTokens": 17536
+      },
+      "reservedUsd": 0.0288639,
+      "settledUsd": 0.001042416,
+      "wallSeconds": 3.2502915420000207,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:30.490Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 74595,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 18884,
+        "outputTokens": 75,
+        "cachedInputTokens": 18688
+      },
+      "reservedUsd": 0.029751299999999998,
+      "settledUsd": 0.000260928,
+      "wallSeconds": 1.5889505420000058,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:33.978Z"
+    },
+    {
+      "label": "connection-admission-team-baseline",
+      "bytes": 77134,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 19549,
+        "outputTokens": 133,
+        "cachedInputTokens": 18944
+      },
+      "reservedUsd": 0.030513,
+      "settledUsd": 0.00045476399999999997,
+      "wallSeconds": 1.7913395419999725,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:35.639Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 14303,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3382,
+        "outputTokens": 65,
+        "cachedInputTokens": 3072
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.000189432,
+      "wallSeconds": 1.7981570420000352,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:44.658Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 16040,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3761,
+        "outputTokens": 46,
+        "cachedInputTokens": 3328
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.000205068,
+      "wallSeconds": 1.0713069159999722,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:46.725Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 24722,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 5995,
+        "outputTokens": 375,
+        "cachedInputTokens": 3712
+      },
+      "reservedUsd": 0.014789399999999998,
+      "settledUsd": 0.0011571720000000001,
+      "wallSeconds": 3.350965250000008,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:47.883Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 29276,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 7159,
+        "outputTokens": 183,
+        "cachedInputTokens": 6272
+      },
+      "reservedUsd": 0.0161556,
+      "settledUsd": 0.0005233319999999999,
+      "wallSeconds": 1.569464250000019,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:51.512Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 38320,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 9643,
+        "outputTokens": 102,
+        "cachedInputTokens": 7296
+      },
+      "reservedUsd": 0.018868799999999998,
+      "settledUsd": 0.0008702760000000001,
+      "wallSeconds": 1.0009814999999944,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:53.345Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 45505,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 11787,
+        "outputTokens": 646,
+        "cachedInputTokens": 9728
+      },
+      "reservedUsd": 0.0210243,
+      "settledUsd": 0.001451268,
+      "wallSeconds": 4.983931541000027,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:54.433Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 57401,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 15244,
+        "outputTokens": 887,
+        "cachedInputTokens": 12416
+      },
+      "reservedUsd": 0.0245931,
+      "settledUsd": 0.001987296,
+      "wallSeconds": 6.5933067499999884,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:34:59.501Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 67850,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 17802,
+        "outputTokens": 150,
+        "cachedInputTokens": 16128
+      },
+      "reservedUsd": 0.0277278,
+      "settledUsd": 0.000778968,
+      "wallSeconds": 1.5692038340000436,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:06.318Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 71277,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 18765,
+        "outputTokens": 529,
+        "cachedInputTokens": 17920
+      },
+      "reservedUsd": 0.0287559,
+      "settledUsd": 0.00099582,
+      "wallSeconds": 3.3071266250000337,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:07.964Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 74130,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 19513,
+        "outputTokens": 708,
+        "cachedInputTokens": 19200
+      },
+      "reservedUsd": 0.0296118,
+      "settledUsd": 0.0010587,
+      "wallSeconds": 4.859421042000002,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:11.588Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 79301,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 20888,
+        "outputTokens": 1911,
+        "cachedInputTokens": 20096
+      },
+      "reservedUsd": 0.0311631,
+      "settledUsd": 0.002651376,
+      "wallSeconds": 12.715964457999974,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:16.661Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 87727,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 22915,
+        "outputTokens": 171,
+        "cachedInputTokens": 22656
+      },
+      "reservedUsd": 0.0336909,
+      "settledUsd": 0.000418836,
+      "wallSeconds": 2.029245166000037,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:29.632Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 90476,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 23670,
+        "outputTokens": 515,
+        "cachedInputTokens": 23040
+      },
+      "reservedUsd": 0.0345156,
+      "settledUsd": 0.00094524,
+      "wallSeconds": 4.139080833999964,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:32.603Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 93150,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 24331,
+        "outputTokens": 418,
+        "cachedInputTokens": 24064
+      },
+      "reservedUsd": 0.035317799999999996,
+      "settledUsd": 0.0007260839999999999,
+      "wallSeconds": 3.0672540409999782,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:36.964Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 97239,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 25448,
+        "outputTokens": 679,
+        "cachedInputTokens": 24704
+      },
+      "reservedUsd": 0.0365445,
+      "settledUsd": 0.001186224,
+      "wallSeconds": 4.471034834000049,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:40.242Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 101428,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 26435,
+        "outputTokens": 809,
+        "cachedInputTokens": 26112
+      },
+      "reservedUsd": 0.0378012,
+      "settledUsd": 0.001224372,
+      "wallSeconds": 6.2629805829999965,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:44.988Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 81103,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 20696,
+        "outputTokens": 235,
+        "cachedInputTokens": 3328
+      },
+      "reservedUsd": 0.0317037,
+      "settledUsd": 0.005512368,
+      "wallSeconds": 2.2645112910000025,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:51.382Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 90834,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 23169,
+        "outputTokens": 657,
+        "cachedInputTokens": 20864
+      },
+      "reservedUsd": 0.034623,
+      "settledUsd": 0.001605084,
+      "wallSeconds": 4.162341625000001,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:53.703Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 102479,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 26270,
+        "outputTokens": 3405,
+        "cachedInputTokens": 23808
+      },
+      "reservedUsd": 0.03811649999999999,
+      "settledUsd": 0.004967448,
+      "wallSeconds": 15.122849208999948,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:35:57.988Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-candidate",
+      "bytes": 82696,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 20585,
+        "outputTokens": 138,
+        "cachedInputTokens": 3328
+      },
+      "reservedUsd": 0.0321816,
+      "settledUsd": 0.005362668,
+      "wallSeconds": 1.6149399170000107,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:13.358Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 14242,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3373,
+        "outputTokens": 63,
+        "cachedInputTokens": 3072
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.000184332,
+      "wallSeconds": 1.3036373330000206,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:23.464Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 16375,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3836,
+        "outputTokens": 75,
+        "cachedInputTokens": 3328
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.000262368,
+      "wallSeconds": 1.4171101250000064,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:25.044Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 28331,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 7144,
+        "outputTokens": 533,
+        "cachedInputTokens": 3840
+      },
+      "reservedUsd": 0.0158721,
+      "settledUsd": 0.0016538400000000002,
+      "wallSeconds": 3.601879499999981,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:26.586Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 32415,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 8100,
+        "outputTokens": 354,
+        "cachedInputTokens": 7552
+      },
+      "reservedUsd": 0.0170973,
+      "settledUsd": 0.000634512,
+      "wallSeconds": 2.501126082999981,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:30.546Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 41525,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 10739,
+        "outputTokens": 731,
+        "cachedInputTokens": 8448
+      },
+      "reservedUsd": 0.0198303,
+      "settledUsd": 0.001615188,
+      "wallSeconds": 4.962529957999999,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:33.449Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 46213,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 11922,
+        "outputTokens": 142,
+        "cachedInputTokens": 11392
+      },
+      "reservedUsd": 0.0212367,
+      "settledUsd": 0.000397752,
+      "wallSeconds": 2.33337612500001,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:38.675Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 47457,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 12239,
+        "outputTokens": 47,
+        "cachedInputTokens": 12032
+      },
+      "reservedUsd": 0.0216099,
+      "settledUsd": 0.00019069199999999998,
+      "wallSeconds": 1.137064207999967,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:41.222Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 54357,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 14183,
+        "outputTokens": 1164,
+        "cachedInputTokens": 12160
+      },
+      "reservedUsd": 0.0236799,
+      "settledUsd": 0.00207666,
+      "wallSeconds": 7.899992917000025,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:42.437Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 61041,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 15886,
+        "outputTokens": 360,
+        "cachedInputTokens": 15232
+      },
+      "reservedUsd": 0.0256851,
+      "settledUsd": 0.000719592,
+      "wallSeconds": 2.7392060830000555,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:51.190Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 68241,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 17982,
+        "outputTokens": 450,
+        "cachedInputTokens": 16128
+      },
+      "reservedUsd": 0.027845099999999998,
+      "settledUsd": 0.001192968,
+      "wallSeconds": 3.2048009590000146,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:54.028Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 71717,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 19109,
+        "outputTokens": 451,
+        "cachedInputTokens": 18432
+      },
+      "reservedUsd": 0.0288879,
+      "settledUsd": 0.0008548919999999999,
+      "wallSeconds": 3.1391484169999604,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:36:57.489Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 74188,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 19801,
+        "outputTokens": 1263,
+        "cachedInputTokens": 19456
+      },
+      "reservedUsd": 0.0296292,
+      "settledUsd": 0.001735836,
+      "wallSeconds": 9.334040250000077,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:00.949Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 79851,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 21120,
+        "outputTokens": 194,
+        "cachedInputTokens": 20864
+      },
+      "reservedUsd": 0.0313281,
+      "settledUsd": 0.000434784,
+      "wallSeconds": 1.733936083999928,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:10.511Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 80730,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 21344,
+        "outputTokens": 451,
+        "cachedInputTokens": 21120
+      },
+      "reservedUsd": 0.031591799999999996,
+      "settledUsd": 0.0007351199999999999,
+      "wallSeconds": 3.6238050829999846,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:12.500Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 82925,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 21842,
+        "outputTokens": 77,
+        "cachedInputTokens": 21632
+      },
+      "reservedUsd": 0.0322503,
+      "settledUsd": 0.000285192,
+      "wallSeconds": 1.2379172920000274,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:16.365Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 87606,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 23166,
+        "outputTokens": 79,
+        "cachedInputTokens": 21888
+      },
+      "reservedUsd": 0.0336546,
+      "settledUsd": 0.000609528,
+      "wallSeconds": 1.3829607090000062,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:17.814Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 90635,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 24105,
+        "outputTokens": 359,
+        "cachedInputTokens": 23168
+      },
+      "reservedUsd": 0.0345633,
+      "settledUsd": 0.000850908,
+      "wallSeconds": 3.2667249999999766,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:19.281Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 94665,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 25106,
+        "outputTokens": 1226,
+        "cachedInputTokens": 24448
+      },
+      "reservedUsd": 0.03577229999999999,
+      "settledUsd": 0.001815288,
+      "wallSeconds": 7.7512226249999365,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:22.641Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 102954,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 27275,
+        "outputTokens": 1756,
+        "cachedInputTokens": 26240
+      },
+      "reservedUsd": 0.038258999999999994,
+      "settledUsd": 0.0025751399999999996,
+      "wallSeconds": 11.101516042000032,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:30.524Z"
+    },
+    {
+      "label": "verification-fail-fast-solo-baseline",
+      "bytes": 81683,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 21371,
+        "outputTokens": 46,
+        "cachedInputTokens": 3328
+      },
+      "reservedUsd": 0.0318777,
+      "settledUsd": 0.0054880680000000005,
+      "wallSeconds": 1.571028667000006,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:41.720Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 14455,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3413,
+        "outputTokens": 72,
+        "cachedInputTokens": 3072
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.00020713199999999998,
+      "wallSeconds": 1.244453332999954,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:50.189Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 23241,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 5651,
+        "outputTokens": 291,
+        "cachedInputTokens": 3456
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.001028436,
+      "wallSeconds": 2.4549288750000997,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:51.670Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 26361,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 6403,
+        "outputTokens": 124,
+        "cachedInputTokens": 5888
+      },
+      "reservedUsd": 0.015281099999999999,
+      "settledUsd": 0.000338628,
+      "wallSeconds": 1.3315398750000167,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:54.268Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 42581,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 11145,
+        "outputTokens": 774,
+        "cachedInputTokens": 6400
+      },
+      "reservedUsd": 0.020147099999999998,
+      "settledUsd": 0.0023907,
+      "wallSeconds": 5.415828584000002,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:37:55.731Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 47001,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 12186,
+        "outputTokens": 79,
+        "cachedInputTokens": 11904
+      },
+      "reservedUsd": 0.0214731,
+      "settledUsd": 0.00025082399999999997,
+      "wallSeconds": 1.038655999999959,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:01.427Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 54479,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 14485,
+        "outputTokens": 441,
+        "cachedInputTokens": 12160
+      },
+      "reservedUsd": 0.0237165,
+      "settledUsd": 0.0012996599999999998,
+      "wallSeconds": 3.5460071250000036,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:02.682Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 56635,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 14983,
+        "outputTokens": 1681,
+        "cachedInputTokens": 14848
+      },
+      "reservedUsd": 0.0243633,
+      "settledUsd": 0.0021467879999999997,
+      "wallSeconds": 10.509282583000022,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:06.447Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 18679,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 4443,
+        "outputTokens": 127,
+        "cachedInputTokens": 512
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.001334772,
+      "wallSeconds": 0.9810069580000127,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:17.002Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 63888,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 16710,
+        "outputTokens": 54,
+        "cachedInputTokens": 16512
+      },
+      "reservedUsd": 0.026539200000000002,
+      "settledUsd": 0.000223272,
+      "wallSeconds": 1.0184645829999355,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:17.006Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 33061,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 8465,
+        "outputTokens": 324,
+        "cachedInputTokens": 4480
+      },
+      "reservedUsd": 0.0172911,
+      "settledUsd": 0.0016111799999999998,
+      "wallSeconds": 2.0248553750000426,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:18.129Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 64310,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 16777,
+        "outputTokens": 64,
+        "cachedInputTokens": 16640
+      },
+      "reservedUsd": 0.0266658,
+      "settledUsd": 0.00021774,
+      "wallSeconds": 1.0814011249999749,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:18.212Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 36059,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 9268,
+        "outputTokens": 217,
+        "cachedInputTokens": 8704
+      },
+      "reservedUsd": 0.0181905,
+      "settledUsd": 0.000481824,
+      "wallSeconds": 1.9800048340000211,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:20.817Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 44124,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 11499,
+        "outputTokens": 425,
+        "cachedInputTokens": 9472
+      },
+      "reservedUsd": 0.02061,
+      "settledUsd": 0.001174932,
+      "wallSeconds": 3.5963657499999973,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:23.020Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 56322,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 14986,
+        "outputTokens": 430,
+        "cachedInputTokens": 11904
+      },
+      "reservedUsd": 0.0242694,
+      "settledUsd": 0.0015120239999999998,
+      "wallSeconds": 3.8635782920001076,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:26.739Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 59198,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 15665,
+        "outputTokens": 329,
+        "cachedInputTokens": 15360
+      },
+      "reservedUsd": 0.0251322,
+      "settledUsd": 0.00057846,
+      "wallSeconds": 2.4789676250000485,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:30.676Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 64718,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 17139,
+        "outputTokens": 98,
+        "cachedInputTokens": 15872
+      },
+      "reservedUsd": 0.0267882,
+      "settledUsd": 0.000592932,
+      "wallSeconds": 1.5826309170000021,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:33.239Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 67495,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 17966,
+        "outputTokens": 536,
+        "cachedInputTokens": 17152
+      },
+      "reservedUsd": 0.027621299999999998,
+      "settledUsd": 0.000990312,
+      "wallSeconds": 4.069245709000039,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:34.878Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 71795,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 19067,
+        "outputTokens": 540,
+        "cachedInputTokens": 18432
+      },
+      "reservedUsd": 0.0289113,
+      "settledUsd": 0.000949092,
+      "wallSeconds": 3.8812222499999915,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:39.361Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 75510,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 19932,
+        "outputTokens": 149,
+        "cachedInputTokens": 19584
+      },
+      "reservedUsd": 0.0300258,
+      "settledUsd": 0.000400704,
+      "wallSeconds": 1.3576527500000084,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:45.289Z"
+    },
+    {
+      "label": "verification-fail-fast-team-baseline",
+      "bytes": 80249,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 21242,
+        "outputTokens": 2266,
+        "cachedInputTokens": 19968
+      },
+      "reservedUsd": 0.0314475,
+      "settledUsd": 0.0032212079999999997,
+      "wallSeconds": 13.877660207999986,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:38:46.716Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 14516,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3422,
+        "outputTokens": 61,
+        "cachedInputTokens": 3072
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.00019663200000000002,
+      "wallSeconds": 1.3383228749999543,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:07.492Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 17392,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 4062,
+        "outputTokens": 156,
+        "cachedInputTokens": 3456
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.00038973599999999996,
+      "wallSeconds": 2.6186056249999674,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:09.104Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 27318,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 6571,
+        "outputTokens": 433,
+        "cachedInputTokens": 4096
+      },
+      "reservedUsd": 0.0155682,
+      "settledUsd": 0.001286676,
+      "wallSeconds": 3.8596560840000165,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:11.844Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 32047,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 7653,
+        "outputTokens": 154,
+        "cachedInputTokens": 6912
+      },
+      "reservedUsd": 0.0169869,
+      "settledUsd": 0.000448572,
+      "wallSeconds": 1.5921306249999907,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:15.790Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 36997,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 8976,
+        "outputTokens": 701,
+        "cachedInputTokens": 7680
+      },
+      "reservedUsd": 0.0184719,
+      "settledUsd": 0.00127608,
+      "wallSeconds": 5.025258125000051,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:17.476Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 46242,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 11243,
+        "outputTokens": 336,
+        "cachedInputTokens": 9600
+      },
+      "reservedUsd": 0.021245399999999998,
+      "settledUsd": 0.0009537,
+      "wallSeconds": 2.8655245839999988,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:22.591Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 51871,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 12718,
+        "outputTokens": 1698,
+        "cachedInputTokens": 11520
+      },
+      "reservedUsd": 0.0229341,
+      "settledUsd": 0.00246612,
+      "wallSeconds": 11.881702415999957,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:25.519Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 16975,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 3988,
+        "outputTokens": 70,
+        "cachedInputTokens": 256
+      },
+      "reservedUsd": 0.0147456,
+      "settledUsd": 0.0012051359999999999,
+      "wallSeconds": 0.9781039579999633,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:37.442Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 59657,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 14545,
+        "outputTokens": 63,
+        "cachedInputTokens": 14336
+      },
+      "reservedUsd": 0.0252699,
+      "settledUsd": 0.000224316,
+      "wallSeconds": 1.4026330000000307,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:37.446Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 26518,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 6417,
+        "outputTokens": 578,
+        "cachedInputTokens": 3968
+      },
+      "reservedUsd": 0.0153282,
+      "settledUsd": 0.0014521080000000001,
+      "wallSeconds": 3.9356662500000095,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:38.517Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 34777,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 8752,
+        "outputTokens": 1179,
+        "cachedInputTokens": 6912
+      },
+      "reservedUsd": 0.0178059,
+      "settledUsd": 0.0020082719999999997,
+      "wallSeconds": 7.452830207999912,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:42.530Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 40325,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 10056,
+        "outputTokens": 467,
+        "cachedInputTokens": 9856
+      },
+      "reservedUsd": 0.0194703,
+      "settledUsd": 0.000679536,
+      "wallSeconds": 3.372871042000013,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:50.247Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 46442,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 11683,
+        "outputTokens": 397,
+        "cachedInputTokens": 10496
+      },
+      "reservedUsd": 0.021305400000000002,
+      "settledUsd": 0.000895476,
+      "wallSeconds": 3.3126830420000477,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:54.549Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 48710,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 12245,
+        "outputTokens": 73,
+        "cachedInputTokens": 12032
+      },
+      "reservedUsd": 0.0219858,
+      "settledUsd": 0.00022369199999999997,
+      "wallSeconds": 1.0805095420000144,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:57.921Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 56127,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 14311,
+        "outputTokens": 270,
+        "cachedInputTokens": 12288
+      },
+      "reservedUsd": 0.0242109,
+      "settledUsd": 0.001004628,
+      "wallSeconds": 2.7506045000000157,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:39:59.099Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 58406,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 14900,
+        "outputTokens": 760,
+        "cachedInputTokens": 14464
+      },
+      "reservedUsd": 0.0248946,
+      "settledUsd": 0.001129584,
+      "wallSeconds": 5.69285379199998,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:40:01.923Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 65199,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 16808,
+        "outputTokens": 1362,
+        "cachedInputTokens": 15616
+      },
+      "reservedUsd": 0.0269325,
+      "settledUsd": 0.0020856959999999997,
+      "wallSeconds": 8.981931250000024,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:40:07.742Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 71649,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 18430,
+        "outputTokens": 2974,
+        "cachedInputTokens": 18048
+      },
+      "reservedUsd": 0.0288675,
+      "settledUsd": 0.0037916879999999997,
+      "wallSeconds": 20.079264084000023,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:40:17.040Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 87687,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 22167,
+        "outputTokens": 703,
+        "cachedInputTokens": 21376
+      },
+      "reservedUsd": 0.033678900000000005,
+      "settledUsd": 0.001209156,
+      "wallSeconds": 5.991161291000084,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:40:40.205Z"
+    },
+    {
+      "label": "verification-fail-fast-team-candidate",
+      "bytes": 92239,
+      "status": "completed",
+      "httpStatus": 200,
+      "usage": {
+        "inputTokens": 23234,
+        "outputTokens": 1065,
+        "cachedInputTokens": 22784
+      },
+      "reservedUsd": 0.0350445,
+      "settledUsd": 0.001549704,
+      "wallSeconds": 6.695443624999956,
+      "thinking": "enabled",
+      "model": "deepseek-flash",
+      "sentAt": "2026-11-29T19:40:46.435Z"
+    }
+  ],
+  "limitations": [
+    "Two controlled reintroductions of observed Buro bugs in one frozen source snapshot; not naturally occurring new tasks.",
+    "Eight planned cases, one per fixture/mode/arm, with counterbalanced arm order. No statistical, provider or workflow ranking follows.",
+    "Existing tests are available to agents; separate host-owned copies of those tests determine acceptance.",
+    "The verification oracle supplies an isolated shell adapter because macOS rejects nested sandbox-exec in the application integration test.",
+    "No synthetic conversation history is added; this study does not isolate cache warmth or post-compaction recovery.",
+    "Dollar estimates use configured rates and are not provider invoices.",
+    "Repeated-read diagnostics match exact tool arguments and results, not all semantically duplicate work.",
+    "Different observed case counts are not a balanced aggregate comparison. Use complete matched pairs and retain incomplete cases."
+  ],
+  "summaryScriptHash": "422ace449a50e6e6a04e22c55bfda18a885bb377f1a95a0204d76b513830e2ef"
+}
