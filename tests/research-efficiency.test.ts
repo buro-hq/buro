@@ -64,6 +64,23 @@ test('matrix plan covers paired modes, tasks and histories without opening a sav
   assert.ok(Buffer.byteLength(JSON.stringify(completedHistory())) > 65536);
 });
 
+test('repository study plans repeated solo/team cases and refuses live inference without explicit inputs', async () => {
+  const script = fileURLToPath(new URL('../tooling/research/repository-efficiency.mjs', import.meta.url));
+  const exec = promisify(execFile);
+  const { stdout } = await exec(process.execPath, [script], {
+    cwd: os.tmpdir(),
+  });
+  const result = JSON.parse(stdout);
+  assert.equal(result.paid, false);
+  assert.equal(result.plan.length, 12);
+  for (const fixture of ['connection-admission', 'native-lifecycle', 'verification-fail-fast'])
+    for (const mode of ['solo', 'team'])
+      assert.equal(result.plan.filter((row: { fixtureId: string; mode: string }) => row.fixtureId === fixture && row.mode === mode).length, 2);
+  await assert.rejects(exec(process.execPath, [script, '--live'], {
+    cwd: os.tmpdir(),
+  }), /immutable revision is required/);
+});
+
 test('independent matrix oracles reject original defects and accept immutable contract implementations', async (t) => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'buro-matrix-oracles-'));
   const commands = new SandboxedCommands();
