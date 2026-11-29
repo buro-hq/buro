@@ -16,6 +16,7 @@ export const progressNote = (messages: SessionMessage[], limit: number): string 
   const actions = new Map<string, Record<string, unknown>>();
   const collaborators = new Map<string, Record<string, unknown>>();
   const issues: Record<string, unknown>[] = [];
+  const checkpoints = new Map<string, Record<string, unknown>>();
   for (const message of messages) {
     for (const call of message.toolCalls ?? [])
       calls.set(call.id, call);
@@ -30,6 +31,37 @@ export const progressNote = (messages: SessionMessage[], limit: number): string 
     const result = object(message.content);
     const nested = typeof result.output === 'string' ? object(result.output) : result;
     const observed = message.observation;
+    if (['work_read', 'work_update'].includes(call.name)) {
+      const states = [result.state, result.own, ...(Array.isArray(result.states) ? result.states : [])];
+      for (const value of states) {
+        if (!value || typeof value !== 'object')
+          continue;
+
+        const state = value as Record<string, unknown>;
+        if (typeof state.id !== 'string')
+          continue;
+
+        const previous = checkpoints.get(state.id);
+        if (previous && Number(previous.revision) > Number(state.revision))
+          continue;
+
+        checkpoints.delete(state.id);
+        checkpoints.set(state.id, {
+          id: state.id,
+          revision: state.revision,
+          summary: preview(state.summary, 180),
+          openQuestions: Array.isArray(state.openQuestions) ? state.openQuestions.slice(0, 2).map((entry) => preview(entry, 150)) : [],
+          evidence: Array.isArray(state.evidence) ? state.evidence.slice(-2).map((entry) => preview(entry, 120)) : [],
+          nextCheck: state.nextCheck && typeof state.nextCheck === 'object'
+            ? {
+                reason: preview((state.nextCheck as Record<string, unknown>).reason, 200),
+                command: preview((state.nextCheck as Record<string, unknown>).command, 120),
+              }
+            : undefined,
+        });
+      }
+    }
+
     const status = { ...(observed ? { isError: observed.isError } : {}), ...(observed?.exitCode !== undefined || nested.exitCode !== undefined ? { exitCode: observed?.exitCode ?? nested.exitCode } : {}) };
     if (observed?.effect === 'write' || ['write_file', 'edit_file', 'delete_file'].includes(call.name)) {
       const path = preview(args.path, 160);
@@ -74,6 +106,7 @@ export const progressNote = (messages: SessionMessage[], limit: number): string 
       });
   }
   const data: Record<string, Record<string, unknown>[]> = {
+    checkpoints: [...checkpoints.values()].slice(-3),
     writes: [...writes.values()].slice(-4),
     actions: [...actions.values()].slice(-4),
     collaborators: [...collaborators.values()].slice(-4),

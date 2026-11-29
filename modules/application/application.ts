@@ -1,5 +1,5 @@
 import type { Agents } from '../agents/agent.ts';
-import type { Usage, Presets } from '#shared/contracts';
+import type { Usage, Presets, WorkStates } from '#shared/contracts';
 import type { Notifications } from '../events/notifications.ts';
 import type { ModelConfigurations, ModelTransport } from '../models/model-configuration.ts';
 import type { Models } from '../models/model.ts';
@@ -43,6 +43,7 @@ export interface Application {
   sessions: Sessions;
   activity: ActivityHistory;
   usage: Usage;
+  workState: WorkStates;
   settings: Settings;
   tasks: Tasks;
   tools: Tools;

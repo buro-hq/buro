@@ -9,3 +9,4 @@ export type {
 export type { LaunchOptions, LaunchPreset, PresetInput, PresetResult, Presets, WorkBudget } from './preset.ts';
 
 export type { ModelPricing, UsageAttempt, UsageSummary, Usage } from './usage.ts';
+export type { WorkState, WorkStateUpdate, WorkStatePage, WorkStateResult, WorkStates } from './work-state.ts';

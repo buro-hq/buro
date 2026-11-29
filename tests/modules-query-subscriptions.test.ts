@@ -85,6 +85,11 @@ test('a failed refresh retains the visible data and the next change can recover'
 });
 
 test('notifications affect their own feature and owner, with conservative deletion handling', () => {
+  assert.equal(queryAffected({
+    method: 'work-state.read',
+    params: { sessionId: 'coordinator' },
+    notification: { type: 'work-state.changed', data: { sessionId: 'helper', workId: 'shared' } },
+  }), true, 'A collaborator checkpoint refreshes the coordinator view.');
   const affects = (type: string, data: unknown) =>
     queryAffected({
       method: 'previews.list',

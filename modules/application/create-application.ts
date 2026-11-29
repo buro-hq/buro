@@ -18,6 +18,7 @@ import { DeliveryService } from '../deliveries/delivery-service.ts';
 import { GitHubPublisher } from '../deliveries/github-publisher.ts';
 import { previewTools } from '../previews/preview-tools.ts';
 import { UsageService } from '../usage/index.ts';
+import { WorkStateService, workStateTools } from '../work-state/index.ts';
 import { captureGitTree } from '../repositories/snapshot.ts';
 import { RunService } from '../runs/run-service.ts';
 import { ResultService } from '../results/result-service.ts';
@@ -154,7 +155,16 @@ const composeApplication = async (scope: {
   const commands = new SandboxedCommands({
     privatePaths: [privateDirectory],
   });
+  const workState = new WorkStateService({
+    store: storage.records('work-state', {
+      indexes: [['workId']],
+    }),
+    sessions,
+    runs: { get: (input) => runs.get(input) },
+    events,
+  });
   for (const tool of [
+    ...workStateTools(workState),
     ...fileTools({
       commands,
       projects,
@@ -269,6 +279,7 @@ const composeApplication = async (scope: {
     activity,
     usage,
     settings,
+    workState,
     tools,
     stopWork,
     close() {

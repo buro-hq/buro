@@ -1,5 +1,5 @@
 import type { Agent } from '../agents/agent.ts';
-import type { LaunchPreset, PresetInput, PresetResult, UsageSummary, UsageAttempt } from '#shared/contracts';
+import type { LaunchPreset, PresetInput, PresetResult, UsageSummary, UsageAttempt, WorkStatePage } from '#shared/contracts';
 import type { Notification } from '../events/notifications.ts';
 import type {
   ModelConfigurationInput,
@@ -21,6 +21,7 @@ import type { Task, TaskInput } from '../tasks/task.ts';
 
 /** Read operations are safe to refresh after notifications or reconnecting. */
 export interface ApiQueries {
+  'work-state.read': { params: { sessionId: string; offset?: number }; result: WorkStatePage };
   'usage.summary': { params: { runId: string; includePrevious?: boolean }; result: UsageSummary };
   'usage.list': { params: { runId: string }; result: UsageAttempt[] };
   'presets.list': { params: {}; result: LaunchPreset[] };

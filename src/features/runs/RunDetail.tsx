@@ -13,6 +13,7 @@ import { SessionView } from './SessionView.tsx';
 import { PreviewsPanel } from './PreviewsPanel.tsx';
 import { DeliveriesPanel } from './DeliveriesPanel.tsx';
 import { ReviewResults } from '@/features/run-review';
+import { WorkStatePanel } from '@/features/work-state';
 
 const fileStatusLabels: Record<string, string> = {
   A: 'Added',
@@ -225,11 +226,15 @@ export const RunDetail = (input: {
       <Tabs value={tab} onChange={setTab}>
         <Tabs.List>
           <Tabs.Tab value="conversation">{t('Conversations')}</Tabs.Tab>
+          <Tabs.Tab value="work-state">{t('Work checkpoints')}</Tabs.Tab>
           <Tabs.Tab value="changes">{t('Changes')}</Tabs.Tab>
           {run.data?.review && <Tabs.Tab value="review">{t('Automatic review')}</Tabs.Tab>}
           <Tabs.Tab value="preview">{t('Preview')}</Tabs.Tab>
           <Tabs.Tab value="publish">{t('Publish')}</Tabs.Tab>
         </Tabs.List>
+        <Tabs.Panel value="work-state" pt="md">
+          {run.data && <WorkStatePanel key={run.data.sessionId} sessionId={run.data.sessionId} />}
+        </Tabs.Panel>
         <Tabs.Panel value="conversation" pt="md">
           <Stack>
             <QueryFeedback loading={sessions.loading} error={sessions.error} />

@@ -83,6 +83,10 @@ const method = <P, R>(
 
 /** Validates untrusted command input once, at the application transport boundary. */
 export const apiMethods = (app: Application): ApiHandlers => ({
+  'work-state.read': method(z.strictObject({
+    sessionId: z.string().min(1),
+    offset: z.number().int().nonnegative().optional(),
+  }), (input) => app.workState.read(input)),
   'usage.summary': method(z.object({
     runId: z.string(),
     includePrevious: z.boolean().optional(),

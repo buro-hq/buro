@@ -245,5 +245,14 @@
   "Maximum estimated cost (USD)": "Maximum estimated cost (USD)",
   "Model attempts": "Model attempts",
   "Held for active or unknown usage": "Held for active or unknown usage",
-  "Budget for the next attempt": "Budget for the next attempt"
+  "Budget for the next attempt": "Budget for the next attempt",
+  "Work checkpoints": "Work checkpoints",
+  "Saved agent notes may be stale. Evidence references are not automatic verification.": "Saved agent notes may be stale. Evidence references are not automatic verification.",
+  "No saved checkpoints yet": "No saved checkpoints yet",
+  "Open questions": "Open questions",
+  "No open questions recorded": "No open questions recorded",
+  "Evidence references": "Evidence references",
+  "Reason for the next check": "Reason for the next check",
+  "Previous checkpoints": "Previous checkpoints",
+  "More checkpoints": "More checkpoints"
 }

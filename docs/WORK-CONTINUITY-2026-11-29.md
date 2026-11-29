@@ -103,4 +103,10 @@ Connection admission now survives backend replacement, so editing metadata or co
 
 Native conversations reject concurrent turns before controller acquisition, including the idle-controller reuse path. Shutdown tracks every owned connection, including active processes with process reuse disabled and catalogue processes, and rejects queued work before another process can start. Four regression scenarios cover these races and lifecycle boundaries. The application suite now has 179 passing tests.
 
-The operator's instruction to stop Codex work at five percent remaining weekly quota concerns the developer's Codex session only. It is not an application rule. Buro applies only explicitly configured run budgets.
+## Explicit work checkpoints
+
+`work_update` saves a bounded checkpoint owned by the calling session: a summary, open questions, evidence references and an optional proposed check with its reason. Updates replace only that session's note and require the current revision; a conflict returns the saved state. Collaborators cannot silently overwrite each other's checkpoint. Read-only reviewers can save conversation notes without changing workspace files.
+
+`work_read` recovers the caller's note and pages through related notes. Run participants and linked successor attempts share the existing work lineage; unrelated runs and standalone session families remain isolated. Notes survive restart independently of transcript compaction. Compaction can retain a bounded literal checkpoint preview; the complete record remains available through the tool. No checkpoint declares a task complete, verifies a claim, executes a proposed command or requires a fixed sequence of roles.
+
+The run's Work checkpoints tab and `work-state.read` API expose these notes and refresh when collaborators update them. Four integration scenarios cover ownership, restart, linked attempts, revision conflicts, input bounds, pagination, API composition and compaction reload. The browser workflow verifies that a collaborator's note appears without reloading the run. The full application suite has 183 passing tests and all three browser scenarios pass.

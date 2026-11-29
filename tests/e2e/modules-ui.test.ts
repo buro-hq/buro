@@ -84,6 +84,17 @@ test(
                       content: '',
                       toolCalls: [
                         {
+                          id: 'save-checkpoint',
+                          name: 'work_update',
+                          arguments: {
+                            expectedRevision: 0,
+                            summary: 'The result file has been requested.',
+                            openQuestions: ['Does the result file contain the requested text?'],
+                            evidence: ['result.txt'],
+                            nextCheck: { reason: 'Confirm the file content before reporting completion.', command: 'cat result.txt' },
+                          },
+                        },
+                        {
                           id: 'write-file',
                           name: 'write_file',
                           arguments: {
@@ -240,6 +251,35 @@ test(
     await expect(page.getByText('Reported tokens', {
       exact: true,
     })).toBeVisible();
+    await page.getByRole('tab', {
+      name: 'Work checkpoints',
+      exact: true,
+    }).click();
+    await expect(page.getByText('Does the result file contain the requested text?', {
+      exact: true,
+    })).toBeVisible();
+    await expect(page.getByText('Confirm the file content before reporting completion.', {
+      exact: true,
+    })).toBeVisible();
+    const completedRun = (await app.runs.list())[0];
+    const helper = await app.sessions.create({
+      runId: completedRun.id,
+      parentId: completedRun.sessionId,
+    });
+    await app.workState.update({
+      sessionId: helper.sessionId,
+      expectedRevision: 0,
+      summary: 'A collaborator confirmed the result independently.',
+      openQuestions: [],
+      evidence: ['Independent fixture observation'],
+    });
+    await expect(page.getByText('A collaborator confirmed the result independently.', {
+      exact: true,
+    })).toBeVisible();
+    await page.getByRole('tab', {
+      name: 'Conversations',
+      exact: true,
+    }).click();
     // Reopening starts with the recent page; an already open view retains its earlier messages.
     await page.getByRole('button', {
       name: 'All runs',

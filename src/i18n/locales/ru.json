@@ -245,5 +245,14 @@
   "Maximum estimated cost (USD)": "Максимальная расчетная стоимость (USD)",
   "Model attempts": "Обращения к модели",
   "Held for active or unknown usage": "Зарезервировано для активных или неизвестных расходов",
-  "Budget for the next attempt": "Бюджет следующей попытки"
+  "Budget for the next attempt": "Бюджет следующей попытки",
+  "Work checkpoints": "Состояние работы",
+  "Saved agent notes may be stale. Evidence references are not automatic verification.": "Заметки агентов могут устареть. Ссылки на результаты не означают автоматическую проверку.",
+  "No saved checkpoints yet": "Сохраненных заметок пока нет",
+  "Open questions": "Открытые вопросы",
+  "No open questions recorded": "Открытые вопросы не записаны",
+  "Evidence references": "Ссылки на результаты",
+  "Reason for the next check": "Зачем нужна следующая проверка",
+  "Previous checkpoints": "Предыдущие заметки",
+  "More checkpoints": "Еще заметки"
 }
