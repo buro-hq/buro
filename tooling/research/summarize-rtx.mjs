@@ -31,6 +31,7 @@ export const summarizeRtx = (report) => {
     ...(nativeTiming?.predicted_n !== undefined && nativeTiming?.predicted_ms > 0 ? { nativeDecodeTokensPerSecond: nativeTiming.predicted_n * 1000 / nativeTiming.predicted_ms } : {}),
   }));
   return {
+    suite: report.suite,
     sourceRevision: report.sourceRevision,
     runtimeRevision: report.runtimeRevision,
     scriptHash: report.scriptHash,
@@ -51,13 +52,16 @@ export const summarizeRtx = (report) => {
     cases: report.cases.map((entry) => ({
       label: entry.label,
       mode: entry.mode,
+      kind: entry.kind,
+      checks: entry.checks,
+      fixtureHash: entry.fixtureHash,
       status: entry.status,
       failureKind: entry.status === 'completed' ? undefined : entry.error?.includes('model-attempt budget') ? 'shared-request-limit' : entry.error?.includes('malformed JSON') ? 'malformed-model-response' : 'other',
       passed: entry.passed,
-      targetPassed: entry.verification.passed,
+      targetPassed: entry.verification?.passed,
       allowedFilesOnly: entry.allowedFilesOnly,
-      typesPassed: entry.types.passed,
-      lintPassed: entry.lint.passed,
+      typesPassed: entry.types?.passed,
+      lintPassed: entry.lint?.passed,
       assignmentShapeMatched: entry.assignmentShapeMatched,
       executionSeconds: entry.executionSeconds,
       wallSeconds: entry.wallSeconds,

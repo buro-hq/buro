@@ -11,6 +11,7 @@ import { archivedRuntime } from './runtime.mjs';
 import { repositoryCases, introduceRegression } from './repository-cases.mjs';
 import { analyzeTeam } from './analyze-team.mjs';
 import { llamaCppTransport, llamaCppTiming } from './llama-cpp-profile.mjs';
+import { actionCases, actionVerdict } from './action-cases.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const flags = Object.fromEntries(process.argv.slice(2).map((value) => value.replace(/^--/, '').split(/=(.*)/s, 2)));
@@ -19,12 +20,23 @@ if (!['ollama', 'llama-cpp'].includes(transportId))
   throw new Error('Select ollama or the pinned llama-cpp profile.');
 
 const native = transportId === 'llama-cpp';
+const suite = flags.suite ?? 'repository';
+if (!['repository', 'actions'].includes(suite) || (suite === 'actions' && flags.mode))
+  throw new Error('Select repository or actions; action cases define their own assignment shape.');
+
+const actions = suite === 'actions';
 if (flags.mode && !['solo', 'team'].includes(flags.mode))
   throw new Error('Select solo or team, or omit mode for both.');
 
 const modes = flags.mode ? [flags.mode] : ['solo', 'team'];
-const protocol = { contextTokens: 32768, outputTokens: 4096, thinking: true, sharedRequestLimit: 20, physicalRequestLimit: modes.length * 20 + 3, timeoutSeconds: 480, retries: 0, capacity: 1 };
-const plan = modes.map((mode) => ({ label: 'connection-admission-' + mode, mode }));
+const selectedActions = actionCases(randomUUID()).filter((entry) => !flags.case || entry.id === flags.case);
+if (flags.case && (!actions || !selectedActions.length))
+  throw new Error('Select an existing action case with --suite=actions.');
+
+const protocol = actions
+  ? { contextTokens: 32768, outputTokens: 2048, thinking: true, physicalRequestLimit: selectedActions.reduce((sum, entry) => sum + entry.maxRequests, 3), retries: 0, capacity: 1 }
+  : { contextTokens: 32768, outputTokens: 4096, thinking: true, sharedRequestLimit: 20, physicalRequestLimit: modes.length * 20 + 3, timeoutSeconds: 480, retries: 0, capacity: 1 };
+const plan = actions ? selectedActions.map(({ id, label, kind, mode, maxRequests, timeoutSeconds }) => ({ id, label, kind, mode, maxRequests, timeoutSeconds })) : modes.map((mode) => ({ label: 'connection-admission-' + mode, mode }));
 if (!Object.hasOwn(flags, 'prepare') && !Object.hasOwn(flags, 'live')) {
   console.log(JSON.stringify({
     live: false,
@@ -77,13 +89,25 @@ const [{ createApplication }, { modelTransports }, { SandboxedCommands }, { Nati
 ]);
 const fixture = repositoryCases.find((entry) => entry.id === 'connection-admission');
 const archive = path.join(output, 'source.tar');
-await safeGit(['archive', '--format=tar', '--output', archive, sourceRevision], {
-  cwd: root,
-});
 const source = path.join(output, 'source');
 await fs.mkdir(source);
-await promisify(execFile)('tar', ['-xf', archive, '-C', source]);
-await fs.symlink(path.join(root, 'node_modules'), path.join(source, 'node_modules'), 'dir');
+if (!actions) {
+  await safeGit(['archive', '--format=tar', '--output', archive, sourceRevision], {
+    cwd: root,
+  });
+  await promisify(execFile)('tar', ['-xf', archive, '-C', source]);
+  await fs.symlink(path.join(root, 'node_modules'), path.join(source, 'node_modules'), 'dir');
+}
+
+const writeFiles = async (directory, files) => {
+  for (const [relative, text] of Object.entries(files)) {
+    const filename = path.join(directory, relative);
+    await fs.mkdir(path.dirname(filename), {
+      recursive: true,
+    });
+    await fs.writeFile(filename, text);
+  }
+};
 const oracles = path.join(output, 'oracles');
 await fs.mkdir(oracles);
 const protectedPaths = [path.join(root, '.buro/private'), oracles, ...(credentialFile ? [credentialFile] : []), ...plan.map((entry) => path.join(output, entry.label, 'data/private'))];
@@ -110,9 +134,9 @@ const interrupt = () => {
 process.once('SIGINT', interrupt);
 process.once('SIGTERM', interrupt);
 const scriptHash = createHash('sha256').update(await fs.readFile(fileURLToPath(import.meta.url))).digest('hex');
-const harnessManifest = await Promise.all(['rtx-validation.mjs', 'llama-cpp-profile.mjs', 'repository-cases.mjs', 'analyze-team.mjs', 'runtime.mjs'].map(async (file) => ({ path: 'tooling/research/' + file, sha256: createHash('sha256').update(await fs.readFile(new URL(file, import.meta.url))).digest('hex') })));
+const harnessManifest = await Promise.all(['rtx-validation.mjs', 'llama-cpp-profile.mjs', 'action-cases.mjs', 'repository-cases.mjs', 'analyze-team.mjs', 'runtime.mjs'].map(async (file) => ({ path: 'tooling/research/' + file, sha256: createHash('sha256').update(await fs.readFile(new URL(file, import.meta.url))).digest('hex') })));
 let writes = Promise.resolve();
-const report = () => ({ sourceRevision, runtimeRevision: revision, scriptHash, harnessManifest, protocol, plan, model: { id: flags.model, transport: transportId, ...metadata }, controls, preflight, cases, requests, privateEndpoint: endpoint?.origin, limitations: ['One controlled repository regression, one solo and one one-helper run; no general model ranking.', 'Client cancellation and subsequent recovery do not prove physical GPU termination.', 'No direct NVIDIA telemetry is available through the model API.', 'No native process-reuse claim follows from a portable HTTP transport.', 'Missing terminal token/timing data remains unknown. No local dollar cost is inferred.', 'The runtime and task match the preceding cloud study, but hardware, model and wall deadline differ.'] });
+const report = () => ({ suite, sourceRevision, runtimeRevision: revision, scriptHash, harnessManifest, protocol, plan, model: { id: flags.model, transport: transportId, ...metadata }, controls, preflight, cases, requests, privateEndpoint: endpoint?.origin, limitations: [actions ? 'Small isolated actions do not establish repository completion or a general model ranking.' : 'One controlled repository regression, one solo and one one-helper run; no general model ranking.', 'Client cancellation and subsequent recovery do not prove physical GPU termination.', 'No direct NVIDIA telemetry is available through the model API.', 'No native process-reuse claim follows from a portable HTTP transport.', 'Missing terminal token/timing data remains unknown. No local dollar cost is inferred.', 'Hardware, model, fixture and wall deadline must be considered before comparing studies.'] });
 const persist = () => {
   const body = JSON.stringify(report(), null, 2) + '\n';
   const pending = writes.then(async () => {
@@ -272,21 +296,37 @@ const transports = availableTransports.map((transport) => ({ ...transport, creat
 } }));
 const configuration = { id: 'rtx-validation', name: 'Local RTX validation', transport: transportId, model: flags.model, endpoint: endpoint?.href, local: true, thinking: true, contextTokens: protocol.contextTokens, outputTokens: protocol.outputTokens, capacity: 1, resourceGroup: 'selected-local-gpu', resourceCapacity: 1, retries: 0, revision: 'rtx-validation' };
 try {
-  controls.push({
-    name: 'source-types',
-    ...await qa(source, ['npm', 'run', 'typecheck']),
-  });
-  controls.push({
-    name: 'fixed-source',
-    ...await verify(source, 'green'),
-  });
-  await fs.writeFile(path.join(source, fixture.files[0]), introduceRegression(await fs.readFile(path.join(source, fixture.files[0]), 'utf8'), fixture.mutations));
-  controls.push({
-    name: 'regressed-source',
-    ...await verify(source, 'red'),
-  });
-  if (!controls[0].passed || !controls[1].passed || controls[2].passed)
-    throw new Error('Source controls failed; inference is refused.');
+  if (actions) {
+    const control = actionCases('CONTROL').find((entry) => entry.id === 'edit');
+    await writeFiles(source, control.files);
+    controls.push({
+      name: 'action-regression',
+      ...await qa(source, [process.execPath, '--test', 'checks/value.test.mjs']),
+    });
+    await writeFiles(source, control.expectedFiles);
+    controls.push({
+      name: 'action-fixed',
+      ...await qa(source, [process.execPath, '--test', 'checks/value.test.mjs']),
+    });
+    if (controls[0].passed || !controls[1].passed)
+      throw new Error('Action controls failed; inference is refused.');
+  } else {
+    controls.push({
+      name: 'source-types',
+      ...await qa(source, ['npm', 'run', 'typecheck']),
+    });
+    controls.push({
+      name: 'fixed-source',
+      ...await verify(source, 'green'),
+    });
+    await fs.writeFile(path.join(source, fixture.files[0]), introduceRegression(await fs.readFile(path.join(source, fixture.files[0]), 'utf8'), fixture.mutations));
+    controls.push({
+      name: 'regressed-source',
+      ...await verify(source, 'red'),
+    });
+    if (!controls[0].passed || !controls[1].passed || controls[2].passed)
+      throw new Error('Source controls failed; inference is refused.');
+  }
 
   await safeGit(['init', '-q'], {
     cwd: source,
@@ -399,6 +439,22 @@ try {
       const controller = new AbortController();
       phaseSignal = controller.signal;
       const directory = path.join(output, entry.label);
+      const action = actions && selectedActions.find((item) => item.id === entry.id);
+      let taskSource = source;
+      if (action) {
+        taskSource = path.join(directory, 'source');
+        await writeFiles(taskSource, action.files);
+        await safeGit(['init', '-q'], {
+          cwd: taskSource,
+        });
+        await safeGit(['add', '.'], {
+          cwd: taskSource,
+        });
+        await safeGit(['-c', 'user.name=Research', '-c', 'user.email=research@example.invalid', 'commit', '-qm', action.title], {
+          cwd: taskSource,
+        });
+      }
+
       const commands = new SandboxedCommands({
         sandbox: new NativeSandbox({
           readPaths: [path.join(root, 'node_modules')],
@@ -429,20 +485,20 @@ try {
           review: { enabled: false },
         });
         const project = await app.projects.connect({
-          root: source,
+          root: taskSource,
         });
         if (!project.ok)
           throw new Error(project.error);
 
         const task = await app.tasks.create({
           projectId: project.project.id,
-          title: fixture.title,
-          description: fixture.description + '\nOnly edit ' + fixture.files.join(', ') + ', and optionally add tests/integration/solution-' + fixture.id + '.test.ts. Dependencies are installed. Use focused local checks. No network, dependency changes, commits or changes to existing tests. Report changed paths, verification and unresolved issues.',
+          title: action ? action.title : fixture.title,
+          description: action ? action.description : fixture.description + '\nOnly edit ' + fixture.files.join(', ') + ', and optionally add tests/integration/solution-' + fixture.id + '.test.ts. Dependencies are installed. Use focused local checks. No network, dependency changes, commits or changes to existing tests. Report changed paths, verification and unresolved issues.',
         });
         const mode = entry.mode === 'solo' ? 'Implement directly without delegation.' : 'Use one collaborator to implement directly without nested delegation. Give it a concise assignment and paths. Wait for it, inspect its changes, assess its check evidence and complete any necessary independent review. Do not start another collaborator.';
         const run = await app.runs.start({
           taskId: task.id,
-          options: { modelId: configuration.id, budget: { maxRequests: protocol.sharedRequestLimit }, instructions: mode + ' Complete the stated task and report observed checks and remaining limitations.' },
+          options: { modelId: configuration.id, budget: { maxRequests: entry.maxRequests ?? protocol.sharedRequestLimit }, instructions: action ? 'Complete only the stated short action and report the observed result.' : mode + ' Complete the stated task and report observed checks and remaining limitations.' },
         });
         if (!run.ok)
           throw new Error(run.error);
@@ -464,12 +520,58 @@ try {
           void app.runs.cancel({
             id: run.run.id,
           });
-        }, protocol.timeoutSeconds * 1000);
+        }, (entry.timeoutSeconds ?? protocol.timeoutSeconds) * 1000);
         const finished = await app.runs.wait({
           id: run.run.id,
         });
         clearTimeout(timer);
         const executionSeconds = (performance.now() - started) / 1000;
+        if (action) {
+          const changes = await app.results.inspect({
+            runId: finished.id,
+          });
+          if (!changes.ok)
+            throw new Error('Action changes could not be inspected.');
+
+          const inspected = await qa(finished.workspace, [process.execPath, '-e', 'const fs=require("node:fs");const names=JSON.parse(process.argv[1]);const files={};for(const name of names){try{const stat=fs.lstatSync(name);if(stat.isFile()&&stat.size<=8192)files[name]=fs.readFileSync(name,"utf8");}catch{}}console.log(JSON.stringify(files));', JSON.stringify(Object.keys(action.files))]);
+          const files = inspected.passed && !inspected.truncated ? JSON.parse(inspected.stdout) : {};
+          const verdict = actionVerdict({
+            entry: action,
+            run: finished,
+            files,
+            changedPaths: changes.files.map((file) => file.path),
+            sessions: await app.sessions.list({
+              runId: finished.id,
+            }),
+            activities: await app.activity.list({
+              runId: finished.id,
+            }),
+          });
+          const ledger = await app.usage.summary({
+            runId: finished.id,
+            includePrevious: true,
+          });
+          cases.push({
+            ...entry,
+            ...verdict,
+            fixtureHash: action.fixtureHash,
+            status: finished.status,
+            error: finished.error,
+            executionSeconds,
+            wallSeconds: (performance.now() - started) / 1000,
+            ledger: { ...ledger, runIds: undefined },
+            analysis: analyzeTeam(path.join(directory, 'data/private/state.sqlite')),
+          });
+          await persist();
+          console.log(JSON.stringify({
+            label: entry.label,
+            status: finished.status,
+            ...verdict,
+            executionSeconds,
+          }));
+          continue;
+        }
+
         const verification = await verify(finished.workspace, entry.label);
         const changes = await app.results.inspect({
           runId: finished.id,

@@ -84,3 +84,5 @@ The [DeepSeek Flash thinking validation](docs/FLASH-VALIDATION-2026-11-25.md) re
 The [RTX thinking matrix](docs/RTX-THINKING-VALIDATION-2026-11-25.md) compares five local models on ordinary and review tasks, including actual tool execution, final file checks, whole-task time and server-reported generation rates.
 
 The [native Windows RTX checkpoint](docs/RTX-VALIDATION-2026-11-30.md) records engine restoration, reasoning continuity and bounded Gemma, Qwen 9B and Qwen 35B repository trials. GPU decoding works; none of these repository trials passed full acceptance.
+
+The [short action follow-up](docs/ACTION-VALIDATION-2026-11-30.md) isolates file reads, exact edits, offline commands and real collaborator results, and records the truncated-argument and editable-text corrections.
