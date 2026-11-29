@@ -64,6 +64,8 @@ export const analyzeTeam = (filename) => {
           repeatWarnings: messages.filter((message) => (message.observation?.repeats ?? 0) >= 3).length,
         };
       }),
+      directCollaborators: sessions.filter((session) => session.parentId === sessions.find((entry) => !entry.parentId)?.id).length,
+      nestedCollaborators: sessions.filter((session) => session.parentId && session.parentId !== sessions.find((entry) => !entry.parentId)?.id).length,
       handoffs,
       identicalReadRepeats,
       crossSessionReadRepeats,

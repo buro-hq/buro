@@ -1,6 +1,6 @@
 import type { Notifications } from '#modules/events';
 import type { ToolContext, ToolResult, Tools } from '#modules/tools';
-import type { SessionMessage } from '#shared/contracts';
+import type { SessionMessage, Usage } from '#shared/contracts';
 import { randomUUID } from 'node:crypto';
 import type { ModelToolCall } from '../../agent/contracts/model.ts';
 import type { ActivityHistory } from './activity.ts';
@@ -21,9 +21,11 @@ export class SessionToolExecution {
   private events: Notifications;
   private receipts?: ReceiptStore;
   private evidence?: WorkspaceEvidence;
+  private usage?: Pick<Usage, 'summary'>;
 
-  constructor(input: { tools: Tools; activity: ActivityHistory; events: Notifications; receipts?: ReceiptStore; workspaceState?: (workspace: string, signal: AbortSignal) => Promise<string | undefined> }) {
+  constructor(input: { usage?: Pick<Usage, 'summary'>; tools: Tools; activity: ActivityHistory; events: Notifications; receipts?: ReceiptStore; workspaceState?: (workspace: string, signal: AbortSignal) => Promise<string | undefined> }) {
     this.tools = input.tools;
+    this.usage = input.usage;
     this.activity = input.activity;
     this.events = input.events;
     this.receipts = input.receipts;
@@ -74,9 +76,16 @@ export class SessionToolExecution {
     if (effect === 'read' && tree !== before)
       tree = undefined;
 
+    // Planning feedback must not discard an already observed tool result if its read fails.
+    const budget = context.runId
+      ? (await this.usage?.summary({
+          runId: context.runId,
+        }).catch(() => undefined))?.budget
+      : undefined;
     const observation: NonNullable<SessionMessage['observation']> = {
       effect,
       command: result.command,
+      ...(budget ? { budget: structuredClone(budget) } : {}),
       inputHash: observationHash([call.name, call.arguments]),
       resultHash: observationHash(result),
       tree,

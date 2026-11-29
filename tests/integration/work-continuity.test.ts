@@ -570,3 +570,44 @@ test('actual repeated reads warn in their own conversation and an edit clears th
   assert.ok(requests[3].some((message) => message.content.includes('same invocation')));
   assert.equal(requests.at(-1)!.some((message) => message.content.includes('same invocation')), false);
 });
+
+for (const unavailable of [false, true])
+  test(`budget planning evidence ${unavailable ? 'failure preserves an observed result' : 'reaches the next request without extra work-read calls'}`, async (t) => {
+    const requests: ModelMessage[][] = [];
+    const f = await appFixture(t, async (request) => {
+      requests.push(request.messages);
+      if (!request.messages.some((message) => message.role === 'tool'))
+        return { ...answer(), finish: 'tools', message: { role: 'assistant', content: '', toolCalls: [{ id: 'observe-budget', name: 'observe_budget_fixture', arguments: {} }] } };
+
+      return answer();
+    });
+    if (unavailable)
+      f.app.usage.summary = async () => { throw new Error('Fixture read failure'); };
+
+    f.app.tools.register({
+      effect: 'read',
+      definition: { name: 'observe_budget_fixture', description: 'Observe fixture', parameters: {} },
+      async execute() { return { content: 'Unchanged observation' }; },
+    });
+    const started = await f.app.runs.start({
+      taskId: f.task.id,
+      options: { budget: { maxRequests: 4 } },
+    });
+    const finished = await f.app.runs.wait({
+      id: started.run!.id,
+    });
+    assert.equal(finished!.status, 'completed');
+    assert.equal(requests.length, 2);
+    if (unavailable)
+      assert.equal(requests[1].at(-1)!.content, 'Unchanged observation');
+    else
+      assert.match(requests[1].at(-1)!.content, /"remainingRequests":3/);
+
+    assert.equal(requests[0][0].content, requests[1][0].content);
+    const history = await f.app.sessions.history({
+      sessionId: finished!.sessionId,
+    });
+    const observed = history.messages.find((message) => message.role === 'tool')!;
+    assert.equal(observed.content, 'Unchanged observation');
+    assert.equal(observed.observation!.budget?.requests, unavailable ? undefined : 1);
+  });

@@ -1,5 +1,6 @@
 import type { ModelMessage, ModelUsage } from '../../agent/contracts/model.ts';
 import type { CommandObservation } from './command.ts';
+import type { WorkBudgetStatus } from './usage.ts';
 
 /** A portable conversation whose identity does not change when its model changes. */
 export interface Session {
@@ -37,6 +38,8 @@ export interface SessionMessage extends Omit<ModelMessage, 'continuation'> {
   modelId?: string;
   observation?: {
     command?: CommandObservation;
+    /** Frozen at this observation; later participants may consume more shared allowance. */
+    budget?: WorkBudgetStatus;
     effect?: 'read' | 'write' | 'command';
     inputHash: string;
     resultHash: string;

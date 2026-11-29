@@ -1,7 +1,7 @@
 import type { ModelMessage } from '../../agent/contracts/model.ts';
 
 import type { SessionMessage } from '#shared/contracts';
-import { progressNote, repetitionFeedback } from './progress.ts';
+import { progressNote, repetitionFeedback, budgetFeedback } from './progress.ts';
 
 /** Request context is a view of complete stored history, never a second session state machine. */
 export interface ContextInput {
@@ -14,7 +14,9 @@ export interface ContextInput {
 }
 
 type ContextMessage = ModelMessage & { id?: string; modelId?: string; observation?: SessionMessage['observation']; summaryIds?: string[]; progressThrough?: string; progressLimit?: number };
-const stripMetadata = ({ id: _id, modelId: _modelId, observation: _observation, summaryIds: _summaryIds, progressThrough: _progressThrough, progressLimit: _progressLimit, ...message }: ContextMessage): ModelMessage => message;
+const stripMetadata = ({ id: _id, modelId: _modelId, observation: _observation, summaryIds: _summaryIds, progressThrough: _progressThrough, progressLimit: _progressLimit, ...message }: ContextMessage): ModelMessage => _observation?.budget
+  ? { ...message, content: message.content + '\n\n' + budgetFeedback(_observation.budget) }
+  : message;
 const bytes = (value: ContextMessage[]): number => Buffer.byteLength(JSON.stringify(value.map(stripMetadata)), 'utf8');
 const omittedOutput = '[Large tool output omitted from this request. The complete result remains in session history; read a narrower range if needed.]';
 const historyNote = 'Some conversation content is outside this request context; complete history is still saved. Files and completed actions are preserved. Inspect current files as needed. Do not repeat external actions merely because older context is missing.';

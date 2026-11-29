@@ -71,6 +71,7 @@ export class SessionService implements Sessions {
       events: input.events,
     });
     this.toolExecution = new SessionToolExecution({
+      usage: input.usage,
       tools: input.tools,
       activity: input.activity,
       events: input.events,

@@ -126,3 +126,22 @@ test('independent matrix oracles reject original defects and accept immutable co
     assert.equal(corrected.passed, corrected.total, JSON.stringify(corrected));
   }
 });
+
+test('completion comparison is paired and stays free until immutable arms and live inputs are explicit', async () => {
+  const script = fileURLToPath(new URL('../../tooling/research/completion-efficiency.mjs', import.meta.url));
+  const exec = promisify(execFile);
+  const { stdout } = await exec(process.execPath, [script], {
+    cwd: os.tmpdir(),
+  });
+  const result = JSON.parse(stdout);
+  assert.equal(result.paid, false);
+  assert.equal(result.plan.length, 8);
+  for (const fixture of ['connection-admission', 'verification-fail-fast'])
+    for (const mode of ['solo', 'team']) {
+      const pair = result.plan.filter((row: { fixtureId: string; mode: string }) => row.fixtureId === fixture && row.mode === mode);
+      assert.deepEqual(new Set(pair.map((row: { arm: string }) => row.arm)), new Set(['baseline', 'candidate']));
+    }
+  await assert.rejects(exec(process.execPath, [script, '--live'], {
+    cwd: os.tmpdir(),
+  }), /Immutable source, baseline and candidate/);
+});
