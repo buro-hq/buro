@@ -13,6 +13,8 @@ import { EventBus } from '../../modules/events/event-bus.ts';
 import { createApplication } from '../../modules/application/create-application.ts';
 import { ModelBackend } from '../../modules/engines/model-backend.ts';
 import { ProviderFailure } from '../../agent/contracts/provider-errors.ts';
+import { OpenAICompatibleProvider } from '../../agent/providers/openai-compatible.ts';
+import { OllamaProvider } from '../../agent/providers/ollama.ts';
 import { safeGit } from '../../modules/repositories/git.ts';
 import { projectContext } from '../../modules/sessions/context.ts';
 import { repeatedObservation, WorkspaceEvidence } from '../../modules/sessions/observations.ts';
@@ -150,6 +152,106 @@ const appFixture = async (t: { after(callback: () => Promise<void>): void }, com
   return { app, source, task };
 };
 const answer = () => ({ model: 'fixture', finish: 'stop' as const, message: { role: 'assistant' as const, content: 'Done' }, usage: { inputTokens: 10, outputTokens: 1 } });
+
+for (const transport of ['openai-compatible', 'ollama'])
+  test(`${transport}: malformed tool arguments retain reported usage and release only settled reservations before retry`, async (t) => {
+    let calls = 0;
+    const fetch = async () => {
+      const count = ++calls;
+      const malformed = count === 1;
+      if (transport === 'ollama')
+        return new Response(JSON.stringify({
+          done: true,
+          done_reason: 'stop',
+          prompt_eval_count: count * 100,
+          prompt_eval_cached_count: count * 80,
+          eval_count: count * 10,
+          message: malformed
+            ? { role: 'assistant', content: '', tool_calls: [{ function: { name: 'must_not_run', arguments: '{broken' } }] }
+            : { role: 'assistant', content: 'Done' },
+        }) + '\n');
+
+      return new Response('data: ' + JSON.stringify({
+        choices: [{ index: 0, finish_reason: malformed ? 'tool_calls' : 'stop', delta: malformed
+          ? { tool_calls: [{ index: 0, id: 'invalid-call', function: { name: 'must_not_run', arguments: '{broken' } }] }
+          : { content: 'Done' } }],
+        usage: { prompt_tokens: count * 100, prompt_tokens_details: { cached_tokens: count * 80 }, completion_tokens: count * 10 },
+      }) + '\n\ndata: [DONE]\n\n');
+    };
+    const options = { id: 'fixture', revision: 'one', local: true, endpoint: 'http://127.0.0.1:1', fetch };
+    const provider = transport === 'ollama' ? new OllamaProvider(options) : new OpenAICompatibleProvider(options);
+    const f = await appFixture(t, (request) => provider.complete(request));
+    const started = await f.app.runs.start({
+      taskId: f.task.id,
+      options: { budget: { maxRequests: 2, maxCostUsd: 1 } },
+    });
+    const finished = await f.app.runs.wait({
+      id: started.run!.id,
+    });
+    assert.equal(finished!.status, 'completed');
+    assert.equal(calls, 2);
+    const attempts = await f.app.usage.list({
+      runId: finished!.id,
+    });
+    assert.deepEqual(attempts.map((row) => row.status), ['failed', 'completed']);
+    assert.equal(attempts[0].errorCode, 'MODEL_INVALID_RESPONSE');
+    assert.deepEqual(attempts[0].usage, {
+      inputTokens: 100,
+      cachedInputTokens: 80,
+      outputTokens: 10,
+    });
+    assert.deepEqual(attempts[1].usage, {
+      inputTokens: 200,
+      cachedInputTokens: 160,
+      outputTokens: 20,
+    });
+    const summary = await f.app.usage.summary({
+      runId: finished!.id,
+    });
+    assert.equal(summary.unknownAttempts, 0);
+    assert.equal(summary.partial, false);
+    assert.equal(summary.budget!.heldCost, 0);
+    assert.equal((await f.app.activity.list({
+      runId: finished!.id,
+    })).some((row) => row.type === 'tool.started'), false, 'Malformed proposals never execute a tool.');
+  });
+
+test('partial terminal usage stays partial and retains its unknown output reservation', async (t) => {
+  const provider = new OpenAICompatibleProvider({
+    id: 'fixture',
+    revision: 'one',
+    local: true,
+
+    endpoint: 'http://127.0.0.1:1',
+    fetch: async () => new Response('data: ' + JSON.stringify({
+      choices: [{ index: 0, finish_reason: 'tool_calls', delta: { tool_calls: [{ index: 0, id: 'broken', function: { name: 'must_not_run', arguments: '{broken' } }] } }],
+      usage: { prompt_tokens: 100, prompt_cache_hit_tokens: 80 },
+    }) + '\n\ndata: [DONE]\n\n'),
+  });
+  const f = await appFixture(t, (request) => provider.complete(request));
+  const started = await f.app.runs.start({
+    taskId: f.task.id,
+    options: { budget: { maxRequests: 1, maxCostUsd: 1 } },
+  });
+  const finished = await f.app.runs.wait({
+    id: started.run!.id,
+  });
+  assert.equal(finished!.status, 'failed');
+  const attempts = await f.app.usage.list({
+    runId: finished!.id,
+  });
+  assert.deepEqual(attempts[0].usage, {
+    inputTokens: 100,
+    cachedInputTokens: 80,
+  });
+  assert.equal(attempts[0].usage!.outputTokens, undefined);
+  const summary = await f.app.usage.summary({
+    runId: finished!.id,
+  });
+  assert.equal(summary.partial, true);
+  assert.ok(summary.budget!.heldCost > 0);
+  assert.equal(summary.budget!.requests, 1);
+});
 
 test('coordinator and two collaborators cannot exceed a shared run request allowance', async (t) => {
   let calls = 0;

@@ -251,9 +251,19 @@ for (const kind of ['ollama', 'deepseek', 'openai-compatible'] as const) {
 
   test(`${kind}: lost terminal preserves provisional deltas but emits no usage or completion receipt`, async () => {
     const events: ModelStreamEvent[] = [];
+    const unsealedUsage = kind === 'ollama'
+      ? JSON.stringify({
+        done: false,
+        prompt_eval_count: 3,
+        eval_count: 2,
+      }) + '\n'
+      : 'data: ' + JSON.stringify({
+        choices: [],
+        usage: { prompt_tokens: 3, completion_tokens: 2 },
+      }) + '\n\n';
     const transport = provider(
       kind,
-      async () => new Response(textFrame(kind, 'Provisional', privateReasoning)),
+      async () => new Response(textFrame(kind, 'Provisional', privateReasoning) + unsealedUsage),
     );
     await assert.rejects(
       transport.complete(input({
@@ -319,9 +329,10 @@ for (const kind of ['ollama', 'deepseek', 'openai-compatible'] as const) {
       outcome('MODEL_INVALID_RESPONSE', 'unknown'),
     );
     assert.equal(
-      events.some((event) => event.type === 'usage' || event.type === 'response.completed'),
+      events.some((event) => event.type === 'response.completed'),
       false,
     );
+    assert.deepEqual(events.filter((event) => event.type === 'usage'), [{ type: 'usage', usage: { inputTokens: 3, outputTokens: 2 } }]);
   });
 
   test(`${kind}: absent usage stays unknown and length remains incomplete despite a wire terminal`, async () => {

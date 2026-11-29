@@ -208,6 +208,20 @@ export class OllamaProvider implements ModelProvider {
         if (typeof chunk.model === 'string')
           reportedModel = chunk.model;
 
+        if (chunk.done === true) {
+          done = true;
+          reason = typeof chunk.done_reason === 'string' ? chunk.done_reason : 'stop';
+          inputTokens = tokenCount(chunk.prompt_eval_count);
+          cachedInputTokens = tokenCount(chunk.prompt_eval_cached_count);
+          outputTokens = tokenCount(chunk.eval_count);
+          timing = reportedTiming(chunk);
+          if (inputTokens !== undefined || outputTokens !== undefined || cachedInputTokens !== undefined)
+            emit({
+              type: 'usage',
+              usage: { inputTokens, outputTokens, ...(cachedInputTokens === undefined ? {} : { cachedInputTokens }) },
+            });
+        }
+
         if (Array.isArray(message.tool_calls))
           for (const raw of message.tool_calls) {
             const call = object(raw);
@@ -242,15 +256,8 @@ export class OllamaProvider implements ModelProvider {
             calls.set(index, current);
           }
 
-        if (chunk.done === true) {
-          done = true;
-          reason = typeof chunk.done_reason === 'string' ? chunk.done_reason : 'stop';
-          inputTokens = tokenCount(chunk.prompt_eval_count);
-          cachedInputTokens = tokenCount(chunk.prompt_eval_cached_count);
-          outputTokens = tokenCount(chunk.eval_count);
-          timing = reportedTiming(chunk);
+        if (done)
           break;
-        }
       }
       if (!done)
         throw failure(
@@ -297,12 +304,6 @@ export class OllamaProvider implements ModelProvider {
           ? { usage: { inputTokens, outputTokens, ...(cachedInputTokens === undefined ? {} : { cachedInputTokens }) } }
           : {}),
       };
-      if (completion.usage)
-        emit({
-          type: 'usage',
-          usage: completion.usage,
-        });
-
       emit({
         type: 'response.completed',
         model: completion.model,

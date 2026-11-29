@@ -39,7 +39,8 @@ export type ModelCompletion = {
 /**
  * Public response observations, not durable receipts or authority to dispatch a tool.
  * Text is provisional until a validated response terminal; reasoning and private
- * continuation never appear here. Usage is emitted only when actually reported.
+ * continuation never appear here. Usage is emitted only when reported at a wire
+ * terminal; it remains observable if later tool validation rejects the response.
  */
 export type ModelStreamEvent =
   | { type: 'text.delta'; text: string }

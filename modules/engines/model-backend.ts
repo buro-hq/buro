@@ -1,6 +1,7 @@
 import type {
   ModelCompletion,
   ModelProvider,
+  ModelUsage,
   AvailableModel,
 } from '../../agent/contracts/model.ts';
 import type { BackendRequest, SessionBackend } from './backend.ts';
@@ -56,17 +57,25 @@ export class ModelBackend implements SessionBackend {
         status: 'running',
       });
       let response: ModelCompletion;
+      let reportedUsage: ModelUsage | undefined;
       try {
         response = await this.provider.complete({
           ...request,
           messages: structuredClone(request.messages),
           tools: structuredClone(request.tools),
           schema: structuredClone(request.schema),
+          onEvent(event) {
+            if (event.type === 'usage')
+              reportedUsage = structuredClone(event.usage);
+
+            observer(() => request.onEvent?.(event));
+          },
         });
       } catch (error) {
         await onAttempt?.({
           attempt,
           status: 'failed',
+          usage: reportedUsage,
           errorCode: isProviderFailure(error) ? error.code : undefined,
           outcome: isProviderFailure(error) ? error.outcome : 'unknown',
         });
@@ -91,10 +100,10 @@ export class ModelBackend implements SessionBackend {
       await onAttempt?.({
         attempt,
         status: 'completed',
-        usage: response.usage,
+        usage: response.usage ?? reportedUsage,
         timing: response.timing,
       });
-      return response;
+      return { ...response, ...(reportedUsage && !response.usage ? { usage: reportedUsage } : {}) };
     }
   }
 }

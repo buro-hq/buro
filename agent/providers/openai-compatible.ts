@@ -279,6 +279,12 @@ export class OpenAICompatibleProvider implements ModelProvider {
           'Model endpoint generation ended without a terminal response.',
         );
 
+      if (inputTokens !== undefined || outputTokens !== undefined || cachedInputTokens !== undefined)
+        emit({
+          type: 'usage',
+          usage: { inputTokens, outputTokens, ...(cachedInputTokens === undefined ? {} : { cachedInputTokens }) },
+        });
+
       const toolCalls: ModelToolCall[] = [...calls.entries()]
         .sort(([a], [b]) => a - b)
         .map(([, call]) => {
@@ -326,12 +332,6 @@ export class OpenAICompatibleProvider implements ModelProvider {
             }
           : {}),
       };
-      if (completion.usage)
-        emit({
-          type: 'usage',
-          usage: completion.usage,
-        });
-
       emit({
         type: 'response.completed',
         model: completion.model,
