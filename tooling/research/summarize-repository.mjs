@@ -9,9 +9,10 @@ import { NativeSandbox } from '../../modules/commands/native-sandbox.ts';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const directory = path.resolve(process.argv[2] ?? '');
 if (!process.argv[2])
-  throw new Error('Pass a private repository study directory. Optional second argument is a public output path.');
+  throw new Error('Pass a private repository study directory. Optional second argument is a public output path; third is an earlier interrupted setup report.');
 
 const report = JSON.parse(await fs.readFile(path.join(directory, 'report.json'), 'utf8'));
+const setup = process.argv[4] ? JSON.parse(await fs.readFile(path.resolve(process.argv[4]), 'utf8')) : undefined;
 const checksFile = path.join(directory, 'code-checks.json');
 const secondaryDirectory = path.join(directory, 'secondary-oracles');
 await fs.mkdir(secondaryDirectory, {
@@ -87,12 +88,15 @@ try {
     const nestedHelpers = sessions.filter((session) => session.parentId && session.parentId !== main?.id).length;
     const shapeMatched = row.mode === 'solo' ? directHelpers === 0 && nestedHelpers === 0 : directHelpers === 1 && nestedHelpers === 0;
     const toolCount = (name) => row.analysis.sessions.reduce((sum, session) => sum + (session.toolCounts[name] ?? 0), 0);
+    const requests = report.requests.filter((request) => request.label === row.label).length;
     cases.push({
       label: row.label,
       fixtureId: row.fixtureId,
       mode: row.mode,
       repeat: row.repeat,
       status: row.status,
+      dispatched: requests > 0,
+      stoppingCondition: row.stopReason ? 'experiment-allowance' : row.error?.includes('shared model-attempt budget') ? 'application-request-allowance' : row.error?.includes('malformed JSON') ? 'invalid-model-response' : row.status,
       filesPassed: row.filesPassed,
       allowedFilesOnly: row.allowedFilesOnly,
       oraclePassed: row.verification.passed,
@@ -103,7 +107,7 @@ try {
       shapeMatched,
       passed: row.passed && shapeMatched && checks[row.label].passed && checks[row.label].shutdown?.passed !== false,
       attempts: row.ledger.attempts,
-      requests: report.requests.filter((request) => request.label === row.label).length,
+      requests,
       unknownUsageAttempts: row.ledger.unknownAttempts,
       estimatedCost: row.ledger.estimatedCost,
       partialCost: row.ledger.partial,
@@ -128,13 +132,20 @@ try {
 const sum = (rows, field) => rows.reduce((value, row) => value + (row[field] ?? 0), 0);
 const byMode = Object.fromEntries(['solo', 'team'].map((mode) => {
   const rows = cases.filter((row) => row.mode === mode);
-  return [mode, { cases: rows.length, passed: rows.filter((row) => row.passed).length, filesPassed: rows.filter((row) => row.filesPassed).length, completed: rows.filter((row) => row.status === 'completed').length, shapeMatched: rows.filter((row) => row.shapeMatched).length, requests: sum(rows, 'requests'), estimatedCost: sum(rows, 'estimatedCost'), wallSeconds: sum(rows, 'wallSeconds') }];
+  return [mode, { plannedCases: report.plan.filter((row) => row.mode === mode).length, dispatchedCases: rows.filter((row) => row.dispatched).length, blockedBeforeDispatch: rows.filter((row) => !row.dispatched).length, passed: rows.filter((row) => row.passed).length, filesPassed: rows.filter((row) => row.filesPassed).length, completed: rows.filter((row) => row.status === 'completed').length, shapeMatched: rows.filter((row) => row.dispatched && row.shapeMatched).length, requests: sum(rows, 'requests'), estimatedCost: sum(rows, 'estimatedCost'), wallSeconds: sum(rows, 'wallSeconds') }];
 }));
-const summary = { sourceRevision: report.sourceRevision, scriptHash: report.scriptHash, harnessManifest: report.harnessManifest, secondaryShutdownOracleHash: shutdownHash, model: report.model, pricing: report.pricing, plannedCases: report.plan.length, measuredCases: cases.length, baselines: report.baselines.map((row) => ({ fixtureId: row.fixtureId, originalPassed: row.originalPassed, regressedPassed: row.regressedPassed })), allowance: report.allowance, byMode, cases, limitations: [...report.limitations, 'Acceptance also requires post-run type checks, lint of changed paths and the intended solo/team shape.', 'A separate post-run native shutdown oracle adds a two-second completion deadline; the original frozen oracle could accept eventual request timeout. Its primary result is retained separately.', 'Initial setup interruption and its conservative retained allocation must be accounted separately when reporting total experiment spend.'] };
+const combinedAllowance = {
+  budgetUsd: setup?.allowance.budgetUsd ?? report.allowance.budgetUsd,
+  physicalRequests: report.allowance.physicalRequests + (setup?.allowance.physicalRequests ?? 0),
+  knownUsdAtUpperRates: report.allowance.knownUsdAtUpperRates + (setup?.allowance.knownUsdAtUpperRates ?? 0),
+  allocatedUsdAtUpperRates: report.allowance.allocatedUsdAtUpperRates + (setup?.allowance.allocatedUsdAtUpperRates ?? 0),
+  unknownUsageRequests: report.allowance.unknownUsageRequests + (setup?.allowance.unknownUsageRequests ?? 0),
+};
+const summary = { sourceRevision: report.sourceRevision, scriptHash: report.scriptHash, harnessManifest: report.harnessManifest, secondaryShutdownOracleHash: shutdownHash, model: report.model, pricing: report.pricing, plannedCases: report.plan.length, attemptedCases: cases.length, measuredCases: cases.filter((row) => row.dispatched).length, baselines: report.baselines.map((row) => ({ fixtureId: row.fixtureId, originalPassed: row.originalPassed, regressedPassed: row.regressedPassed })), allowance: report.allowance, combinedAllowance, byMode, cases, limitations: [...report.limitations, 'Acceptance also requires post-run type checks, lint of changed paths and the intended solo/team shape.', 'A separate post-run native shutdown oracle adds a two-second completion deadline; the original frozen oracle could accept eventual request timeout. Its primary result is retained separately.', 'Local QA ran concurrently on the same host; observed wall times are not isolated model-throughput measurements.', 'The frozen experiment guard used an untyped local refusal; the final blocked case therefore appears unknown in the application ledger despite zero physical dispatches. A later harness change reports an explicit not-dispatched outcome.'] };
 if (process.argv[3])
   await fs.writeFile(path.resolve(process.argv[3]), JSON.stringify(summary, null, 2) + '\n');
 
 console.log(JSON.stringify({
-  measuredCases: cases.length,
+  measuredCases: summary.measuredCases,
   byMode,
 }, null, 2));

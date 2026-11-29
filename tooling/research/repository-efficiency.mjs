@@ -63,6 +63,7 @@ const extract = async (directory) => {
 const runtime = path.join(output, 'runtime');
 await extract(runtime);
 const load = (filename) => import(pathToFileURL(path.join(runtime, filename)).href);
+const { ProviderFailure } = await load('agent/contracts/provider-errors.ts');
 const [{ createApplication }, { modelTransports }, { SandboxedCommands }, { NativeSandbox }, { SqliteStorage }, { fileTools }, { commandTools }, { verificationTools }] = await Promise.all([
   load('modules/application/create-application.ts'),
   load('modules/models/transports.ts'),
@@ -207,7 +208,9 @@ try {
 
         const bytes = Buffer.byteLength(options.body ?? '');
         if (bytes > 196608)
-          throw new Error('Request body allowance exceeded before dispatch.');
+          throw new ProviderFailure('EXPERIMENT_BODY_LIMIT', 'Request body allowance exceeded before dispatch.', {
+            outcome: 'not-dispatched',
+          });
 
         let row;
         try {
@@ -220,7 +223,9 @@ try {
           });
         } catch (error) {
           stopReason = error.message;
-          throw error;
+          throw new ProviderFailure('EXPERIMENT_BUDGET_EXHAUSTED', error.message, {
+            outcome: 'not-dispatched',
+          });
         }
         const before = performance.now();
         try {

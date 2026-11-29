@@ -120,3 +120,5 @@ Metadata-only model edits retain the existing backend object when the transport 
 Native shutdown rechecks ownership after waiting for idle-controller eviction, preventing a replacement process from appearing after shutdown captured its connection list. Closed and busy pre-dispatch requests are reported as not dispatched. The shutdown regression also requires pending work to settle before its own request timeout, rather than accepting eventual timeout as proof of termination.
 
 These later changes are separate from the repository comparison's frozen `cafb29c` runtime. No live improvement is attributed to them without another controlled comparison.
+
+The [repository comparison](REPOSITORY-EFFICIENCY-2026-11-29.md) reports the subsequent controlled repair tasks, including unsuccessful flows and conservative unknown-cost holds. A further accounting fix preserves reported terminal usage when proposal validation fails, without turning an unsealed stream into a final billing observation. This covers shared HTTP/OpenAI/DeepSeek and Ollama adapters; missing counters remain unknown.
