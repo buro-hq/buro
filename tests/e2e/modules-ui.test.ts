@@ -243,6 +243,14 @@ test(
       name: 'Save and start',
       exact: true,
     }).click();
+    await expect.poll(async () => (await app.runs.list())[0]?.id, {
+      timeout: 15000,
+    }).toBeTruthy();
+    const activeRun = (await app.runs.list())[0];
+    const finishedRun = await app.runs.wait({
+      id: activeRun.id,
+    });
+    assert.equal(finishedRun?.status, 'completed', finishedRun?.error);
     await expect(
       page.getByText('The requested file is ready.', {
         exact: true,
