@@ -63,6 +63,7 @@ export const modelTransports = (
   return [
     {
       id: 'openai-compatible',
+      reuseOnMetadataEdit: true,
       name: 'OpenAI compatible',
       create({ configuration: config, apiKey, purpose }) {
         const access = admission(config, purpose);
@@ -86,6 +87,7 @@ export const modelTransports = (
     },
     {
       id: 'ollama',
+      reuseOnMetadataEdit: true,
       name: 'Ollama',
       create({ configuration: config, purpose }) {
         const access = admission(config, purpose);
@@ -106,6 +108,7 @@ export const modelTransports = (
     },
     {
       id: 'codex',
+      reuseOnMetadataEdit: true,
       name: 'Codex',
       create({ configuration: config, apiKey, purpose }) {
         const access = admission(config, purpose);
@@ -124,6 +127,7 @@ export const modelTransports = (
     },
     {
       id: 'deepseek',
+      reuseOnMetadataEdit: true,
       name: 'DeepSeek',
       create({ configuration: config, apiKey, purpose }) {
         const access = admission(config, purpose);

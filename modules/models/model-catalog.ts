@@ -259,7 +259,16 @@ export class ModelCatalog implements ModelConfigurations {
     // Construct before persisting so invalid endpoints do not become active settings.
     let backend;
     try {
-      backend = transport.create({
+      const transportSettings = (value: ModelConfiguration): string => {
+        const { name: _name, pricing: _pricing, revision: _revision, contextHeadroom: _headroom, ...settings } = value;
+        return JSON.stringify(settings);
+      };
+      const unchangedTransport = transport.reuseOnMetadataEdit && previous && previous.apiKey === apiKey && transportSettings(previous.configuration) === transportSettings(configuration);
+      backend = (unchangedTransport
+        ? this.models.get({
+          id: configuration.id,
+        })?.backend
+        : undefined) ?? transport.create({
         configuration,
         apiKey,
       });

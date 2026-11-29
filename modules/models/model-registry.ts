@@ -73,11 +73,13 @@ export class ModelRegistry implements Models {
     const model: Model = { id, name, backend, model: modelId, contextTokens, outputTokens, pricing: structuredClone(pricing), contextHeadroom };
     const previous = this.models.get(model.id)?.backend;
     backend.activate?.();
-    if (previous !== backend)
+    if (previous !== backend && ![...this.models.values()].some((other) => other.id !== id && other.backend === previous))
       previous?.retire?.();
 
     this.models.set(model.id, model);
-    this.backends.add(backend);
+    if (backend.close)
+      this.backends.add(backend);
+
     if (!this.defaultId || selected)
       this.defaultId = model.id;
   }
@@ -116,8 +118,11 @@ export class ModelRegistry implements Models {
 
   /** Removes a transport and selects another default when needed. */
   remove(input: { id: string }): void {
-    this.models.get(input.id)?.backend.retire?.();
+    const backend = this.models.get(input.id)?.backend;
     this.models.delete(input.id);
+    if (backend && ![...this.models.values()].some((model) => model.backend === backend))
+      backend.retire?.();
+
     if (this.defaultId === input.id)
       this.defaultId = this.models.keys().next().value;
   }

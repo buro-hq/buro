@@ -1,4 +1,4 @@
-import type { WorkState, WorkStatePage, WorkStateResult, WorkStateUpdate, WorkStates } from '#shared/contracts';
+import type { Usage, WorkState, WorkStatePage, WorkStateResult, WorkStateUpdate, WorkStates } from '#shared/contracts';
 import type { Notifications } from '../events/notifications.ts';
 import type { Runs } from '../runs/run.ts';
 import type { Sessions } from '../sessions/session.ts';
@@ -10,14 +10,16 @@ export class WorkStateService implements WorkStates {
   private sessions: Pick<Sessions, 'get'>;
   private runs: Pick<Runs, 'get'>;
   private events: Notifications;
+  private usage?: Pick<Usage, 'summary'>;
   private mutations: Promise<unknown> = Promise.resolve();
 
   /** Uses existing session and run ownership; no role name grants access to another work. */
-  constructor(input: { store: RecordStore<WorkState>; sessions: Pick<Sessions, 'get'>; runs: Pick<Runs, 'get'>; events: Notifications }) {
+  constructor(input: { store: RecordStore<WorkState>; sessions: Pick<Sessions, 'get'>; runs: Pick<Runs, 'get'>; events: Notifications; usage?: Pick<Usage, 'summary'> }) {
     this.store = input.store;
     this.sessions = input.sessions;
     this.runs = input.runs;
     this.events = input.events;
+    this.usage = input.usage;
   }
 
   /** Reads twenty checkpoints at a time, including the caller's record independently of the page. */
@@ -34,8 +36,17 @@ export class WorkStateService implements WorkStates {
       offset: input.offset ?? 0,
       limit: 21,
     });
+    const session = await this.sessions.get({
+      id: input.sessionId,
+    });
+    const budget = session?.runId
+      ? (await this.usage?.summary({
+          runId: session.runId,
+        }))?.budget
+      : undefined;
     return {
       ok: true,
+      ...(budget ? { budget } : {}),
       own: await this.store.get(input.sessionId),
       states: states.slice(0, 20),
       ...(states.length > 20 ? { nextOffset: (input.offset ?? 0) + 20 } : {}),

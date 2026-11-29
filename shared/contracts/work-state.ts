@@ -1,3 +1,5 @@
+import type { WorkBudgetStatus } from './usage.ts';
+
 /** An agent's explicit checkpoint; evidence and remaining questions are claims, not host verification. */
 export interface WorkState {
   id: string;
@@ -24,6 +26,8 @@ export interface WorkStateUpdate {
 export interface WorkStatePage {
   ok: boolean;
   own?: WorkState;
+  /** Shared allocation at read time; concurrent participants may consume it immediately afterward. */
+  budget?: WorkBudgetStatus;
   states: WorkState[];
   nextOffset?: number;
   error?: string;

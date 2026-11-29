@@ -12,7 +12,7 @@ export const commandTools = (input: { commands: Commands; projects: Projects }):
         name: readOnly ? 'command_read' : 'command',
         description: readOnly
           ? 'Run a read-only SHELL command. Supply command, not path/line/count. For reading a file use read_file. Workspace writes are blocked by the OS sandbox. Use $TMPDIR for scratch files; do not assume /tmp is writable.'
-          : 'Run a shell command in the current workspace, including builds and tests. Use $TMPDIR for scratch files; do not assume /tmp or guessed absolute paths are writable. A nonzero exit returns output without ending the task.',
+          : 'Run a shell command in the current workspace. For verification prefer verification_run: this ordinary shell command does not stop on earlier failures or detect failures hidden by a successful pipeline tail. Use $TMPDIR for scratch files; do not assume /tmp or guessed absolute paths are writable. A nonzero exit returns output without ending the task.',
         parameters: {
           type: 'object',
           properties: {

@@ -1,4 +1,5 @@
 import type { ModelCompletion, ModelUsage, ModelMessage, AvailableModel } from '../../agent/contracts/model.ts';
+import { ProviderFailure } from '../../agent/contracts/provider-errors.ts';
 import os from 'node:os';
 import { observer, RequestGate, type RequestLimiter } from '../../agent/providers/http.ts';
 import { codexArguments } from './codex-arguments.ts';
@@ -83,11 +84,15 @@ export class CodexBackend implements SessionBackend {
   async complete(input: BackendRequest): Promise<ModelCompletion> {
     return this.gate.run(input.signal, async () => {
       if (this.closed)
-        throw new Error('The native backend is closed.');
+        throw new ProviderFailure('MODEL_UNAVAILABLE', 'The native backend is closed.', {
+          outcome: 'not-dispatched',
+        });
 
       const key = JSON.stringify([input.sessionId, input.workspace]);
       if (this.activeConversations.has(key))
-        throw new Error('The native conversation is already running.');
+        throw new ProviderFailure('MODEL_BUSY', 'The native conversation is already running.', {
+          outcome: 'not-dispatched',
+        });
 
       this.activeConversations.add(key);
       try {
@@ -162,7 +167,9 @@ export class CodexBackend implements SessionBackend {
     const controllerKey = JSON.stringify([input.sessionId, input.workspace]);
     const saved = this.controllers.get(controllerKey);
     if (saved?.input)
-      throw new Error('The native conversation is already running.');
+      throw new ProviderFailure('MODEL_BUSY', 'The native conversation is already running.', {
+        outcome: 'not-dispatched',
+      });
 
     if (saved && !saved.closed) {
       saved.input = input;
@@ -174,6 +181,11 @@ export class CodexBackend implements SessionBackend {
         this.controllers.delete(key);
         await entry.connection.close();
       }
+    if (this.closed)
+      throw new ProviderFailure('MODEL_UNAVAILABLE', 'The native backend is closed.', {
+        outcome: 'not-dispatched',
+      });
+
     const specification = codexArguments({
       prefix: this.prefix,
       deniedPaths: [...this.privatePaths, input.workspace],

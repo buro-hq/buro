@@ -160,6 +160,7 @@ const composeApplication = async (scope: {
       indexes: [['workId']],
     }),
     sessions,
+    usage,
     runs: { get: (input) => runs.get(input) },
     events,
   });

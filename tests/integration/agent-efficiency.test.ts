@@ -24,7 +24,7 @@ import type { Run } from '../../modules/runs/run.ts';
 const reply = () => ({ model: 'fixture', finish: 'stop' as const, message: { role: 'assistant' as const, content: 'Done' } });
 const fixture = async (t: { after(callback: () => Promise<void>): void }, complete: ModelProvider['complete']) => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'buro-efficiency-test-'));
-  const transports = [{ id: 'fixture', create: ({ configuration }: { configuration: { id: string; revision: string } }) => new ModelBackend({
+  const transports = [{ id: 'fixture', reuseOnMetadataEdit: true, create: ({ configuration }: { configuration: { id: string; revision: string } }) => new ModelBackend({
     provider: { id: configuration.id, revision: configuration.revision, local: true, complete },
     retries: 1,
     retryDelayMs: 0,
@@ -99,11 +99,13 @@ test('copied history retains receipt access and compatible private continuation 
 
 test('metadata and price edits preserve compatibility but changing the model invalidates it', async (t) => {
   const f = await fixture(t, async () => reply());
-  const initial = f.app.models.get()!.backend.revision;
+  const initialBackend = f.app.models.get()!.backend;
+  const initial = initialBackend.revision;
   await f.app.modelConfigurations.save({
     configuration: { id: 'one', name: 'Renamed', transport: 'fixture', model: 'fixture', pricing: { inputPerMillion: 2 } },
   });
   assert.equal(f.app.models.get()!.backend.revision, initial);
+  assert.equal(f.app.models.get()!.backend, initialBackend, 'Metadata edits retain owned native controllers and other backend resources.');
   await f.app.modelConfigurations.save({
     configuration: { id: 'one', name: 'Renamed', transport: 'fixture', model: 'another' },
   });

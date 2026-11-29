@@ -90,6 +90,11 @@ test('notifications affect their own feature and owner, with conservative deleti
     params: { sessionId: 'coordinator' },
     notification: { type: 'work-state.changed', data: { sessionId: 'helper', workId: 'shared' } },
   }), true, 'A collaborator checkpoint refreshes the coordinator view.');
+  assert.equal(queryAffected({
+    method: 'work-state.read',
+    params: { sessionId: 'coordinator' },
+    notification: { type: 'usage.updated', data: { sessionId: 'helper', runId: 'shared' } },
+  }), true, 'A collaborator allocation refreshes the shared budget snapshot.');
   const affects = (type: string, data: unknown) =>
     queryAffected({
       method: 'previews.list',

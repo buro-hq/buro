@@ -2,7 +2,7 @@ import type { ApiQueries } from '../../modules/api/contract.ts';
 import type { Notification } from '../../modules/events/notifications.ts';
 
 const topics: Record<keyof ApiQueries, readonly string[]> = {
-  'work-state.read': ['work-state', 'session'],
+  'work-state.read': ['work-state', 'session', 'usage', 'run'],
   'usage.summary': ['usage', 'run', 'session'],
   'usage.list': ['usage'],
   'presets.list': ['preset'],
@@ -58,7 +58,7 @@ export const queryAffected = (input: {
     return true;
 
   for (const [key, value] of Object.entries(params)) {
-    if (method === 'work-state.read' && key === 'sessionId' && topic === 'work-state')
+    if (method === 'work-state.read' && key === 'sessionId' && ['work-state', 'usage'].includes(topic))
       continue;
 
     if (!['id', 'runId', 'sessionId', 'taskId', 'projectId'].includes(key))

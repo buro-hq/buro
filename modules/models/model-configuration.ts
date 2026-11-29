@@ -41,6 +41,8 @@ export interface ModelConnection {
 export interface ModelTransport {
   id: string;
   name?: string;
+  /** Allows retaining the existing backend for name, price or context-view edits only. */
+  reuseOnMetadataEdit?: boolean;
   /** Constructs a transport with its own credential resolver. */
   create(input: { configuration: ModelConfiguration; apiKey?: string; purpose?: 'catalogue' }): SessionBackend;
 }

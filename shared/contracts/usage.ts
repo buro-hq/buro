@@ -32,6 +32,15 @@ export interface UsageAttempt {
   outcome?: 'not-dispatched' | 'rejected' | 'unknown';
 }
 
+/** Shared admitted attempts and cost allocation; held funds are not available for another request. */
+export interface WorkBudgetStatus {
+  limits: WorkBudget;
+  requests: number;
+  allocatedCost?: number;
+  heldCost: number;
+  unknownCost: boolean;
+}
+
 /** Known reported quantities across this run and optionally its predecessors. */
 export interface UsageSummary {
   runIds: string[];
@@ -41,7 +50,7 @@ export interface UsageSummary {
   untrackedSessions: number;
   estimatedCost?: number;
   partial: boolean;
-  budget?: { limits: WorkBudget; requests: number; allocatedCost?: number; heldCost: number; unknownCost: boolean };
+  budget?: WorkBudgetStatus;
 }
 
 /** Usage is persisted independently of diagnostic events and current model settings. */

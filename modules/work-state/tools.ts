@@ -23,7 +23,7 @@ export const workStateTools = (work: WorkStates): Tool[] => [
     effect: 'read',
     definition: {
       name: 'work_read',
-      description: 'Recover saved progress, open questions, evidence references and the reason for the next check across this work, including collaborators and earlier attempts. Notes are agent claims, not proof. Read before rediscovering completed work. Use nextOffset to read another page.',
+      description: 'Recover saved progress, open questions, evidence references, next-check reasons and the current shared budget allocation, including collaborators and earlier attempts. Budget requests are admitted host attempts, including retries; native internal generations are not separately counted. Subtract requests from limits.maxRequests to plan remaining work; allocatedCost includes held active/unknown cost, not just reported spend. This is a snapshot and concurrent work can consume it. Read again before more investigation if needed. Notes are claims, not proof. Use nextOffset for another page.',
       parameters: z.toJSONSchema(read),
     },
     async execute({ arguments: value, context }) {

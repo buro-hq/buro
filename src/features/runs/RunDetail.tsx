@@ -233,7 +233,7 @@ export const RunDetail = (input: {
           <Tabs.Tab value="publish">{t('Publish')}</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="work-state" pt="md">
-          {run.data && <WorkStatePanel key={run.data.sessionId} sessionId={run.data.sessionId} />}
+          {tab === 'work-state' && run.data && <WorkStatePanel key={run.data.sessionId} sessionId={run.data.sessionId} />}
         </Tabs.Panel>
         <Tabs.Panel value="conversation" pt="md">
           <Stack>

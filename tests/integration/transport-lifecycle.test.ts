@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 import { modelTransports } from '../../modules/models/transports.ts';
 import { CodexBackend } from '../../modules/engines/codex-backend.ts';
+import { ModelRegistry } from '../../modules/models/model-registry.ts';
 import type { BackendRequest } from '../../modules/engines/backend.ts';
 import type { ModelConfiguration } from '../../modules/models/model-configuration.ts';
 
@@ -35,6 +36,43 @@ const configuration = (id: string): ModelConfiguration => ({
   contextTokens: 8192,
   outputTokens: 100,
   capacity: 1,
+});
+
+test('removing one model alias does not retire a backend still owned by another alias', async () => {
+  const models = new ModelRegistry();
+  let retired = 0;
+  let closed = 0;
+  const backend = {
+    id: 'shared',
+    revision: 'one',
+    async complete() { throw new Error('No inference'); },
+    retire() { retired++; },
+    async close() { closed++; },
+  };
+  for (const id of ['one', 'two'])
+    models.register({
+      id,
+      name: id,
+      backend,
+      model: 'fixture',
+      contextTokens: 8192,
+      outputTokens: 100,
+    });
+  models.remove({
+    id: 'one',
+  });
+  assert.equal(retired, 0);
+  models.register({
+    id: 'two',
+    name: 'Two',
+    backend: { id: 'replacement', revision: 'two', async complete() { throw new Error('No inference'); } },
+    model: 'fixture',
+    contextTokens: 8192,
+    outputTokens: 100,
+  });
+  assert.equal(retired, 1);
+  await models.close();
+  assert.equal(closed, 1, 'The replaced owned backend still closes exactly once.');
 });
 const admissionFixture = () => {
   const blocked = Promise.withResolvers<void>();
@@ -121,7 +159,7 @@ test('draft catalogue reads and invalid drafts cannot change live resource capac
   assert.equal(f.peak(), 1);
 });
 
-const nativeFixture = async (t: { after(callback: () => Promise<void>): void }, hold = false) => {
+const nativeFixture = async (t: { after(callback: () => Promise<void>): void }, hold = false, capacity = hold ? 1 : 2) => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'buro-native-lifecycle-'));
   const trace = path.join(directory, 'rpc.jsonl');
   const backend = new CodexBackend({
@@ -130,7 +168,7 @@ const nativeFixture = async (t: { after(callback: () => Promise<void>): void }, 
 
     executable: process.execPath,
     args: [fileURLToPath(new URL('../fixtures/native-efficiency.cjs', import.meta.url)), trace, ...(hold ? ['--hold'] : [])],
-    capacity: hold ? 1 : 2,
+    capacity,
     reuseProcess: !hold,
   });
   t.after(async () => {
@@ -153,8 +191,21 @@ test('a reused native conversation rejects overlapping turns before sharing cont
   assert.equal(results.filter((result) => result.status === 'fulfilled').length, 1);
   const rejected = results.find((result) => result.status === 'rejected');
   assert.match(String(rejected?.reason), /already running/);
+  assert.equal(rejected?.reason.outcome, 'not-dispatched');
   const rows = (await fs.readFile(f.trace, 'utf8')).trim().split('\n').map((line) => JSON.parse(line));
   assert.equal(rows.filter((row) => row.method === 'turn/start').length, 2);
+});
+
+test('shutdown during idle-controller eviction cannot spawn a replacement after close', async (t) => {
+  const f = await nativeFixture(t, false, 1);
+  await f.backend.complete(request(f.directory));
+  const pending = f.backend.complete(request(f.directory, 'replacement'));
+  const rejected = assert.rejects(pending, /backend is closed/);
+  await Promise.resolve();
+  await f.backend.close();
+  await rejected;
+  const rows = (await fs.readFile(f.trace, 'utf8')).trim().split('\n').map((line) => JSON.parse(line));
+  assert.equal(new Set(rows.map((row) => row.pid)).size, 1);
 });
 
 test('close terminates an active unpooled native process and rejects queued work without spawning', async (t) => {
@@ -172,10 +223,13 @@ test('close terminates an active unpooled native process and rejects queued work
     await delay(10);
   }
   assert.ok(rows.some((row) => row.method === 'turn/start'));
+  const closingAt = performance.now();
   await f.backend.close();
   const results = await settled;
+  assert.ok(performance.now() - closingAt < 2000, 'Shutdown must finish pending work before its five-second request timeout.');
   assert.ok(results.every((result) => result.status === 'rejected'));
   assert.match(String(results[1].status === 'rejected' && results[1].reason), /backend is closed/);
+  assert.equal(results[1].status === 'rejected' && results[1].reason.outcome, 'not-dispatched');
   assert.throws(() => process.kill(rows[0].pid, 0), {
     code: 'ESRCH',
   });

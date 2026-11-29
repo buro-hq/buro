@@ -184,6 +184,17 @@ test('coordinator and two collaborators cannot exceed a shared run request allow
   const recovered = JSON.parse(status.content);
   assert.equal(recovered.total, 3);
   assert.equal(recovered.sessions.filter((session: { parentId?: string }) => session.parentId === finished!.sessionId).length, 2);
+  const child = recovered.sessions.find((session: { parentId?: string }) => session.parentId === finished!.sessionId);
+  const observed = await f.app.tools.execute({
+    name: 'work_read',
+    arguments: {},
+    context: { sessionId: child.sessionId, workspace: finished!.workspace, signal: AbortSignal.timeout(5000) },
+  });
+  const budget = JSON.parse(observed.content).budget;
+  assert.equal(budget.requests, 2, 'A collaborator sees the shared allocation, not only its own calls.');
+  assert.deepEqual(budget.limits, {
+    maxRequests: 2,
+  });
 });
 
 test('HTTP retries must acquire a fresh allowance instead of bypassing the coordinator budget', async (t) => {
