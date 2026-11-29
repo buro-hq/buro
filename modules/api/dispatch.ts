@@ -25,6 +25,10 @@ const launchOptions = z.strictObject({
   modelId: z.string().optional(),
   instructions: z.string().optional(),
   review: review.optional(),
+  budget: z.strictObject({
+    maxRequests: z.number().int().positive().optional(),
+    maxCostUsd: z.number().finite().positive().optional(),
+  }).optional(),
 });
 const runOptions = launchOptions.extend({
   tools: z.array(z.string()).optional(),
@@ -47,6 +51,11 @@ const configuration = z.object({
   reasoningEffort: z.string().nullable().optional(),
   reasoningBudgetTokens: z.number().int().min(-1).nullable().optional(),
   capacity: z.number().int().positive().nullable().optional(),
+  resourceGroup: z.string().trim().min(1).nullable().optional(),
+  resourceCapacity: z.number().int().positive().nullable().optional(),
+  contextHeadroom: z.number().min(0).max(0.75).nullable().optional(),
+  nativeProcessReuse: z.boolean().optional(),
+  nativeThreadReuse: z.boolean().optional(),
   retries: z.number().int().nonnegative().nullable().optional(),
   sampling: z
     .object({
@@ -59,6 +68,7 @@ const configuration = z.object({
   pricing: z
     .object({
       cachedInputPerMillion: z.number().nonnegative().optional(),
+      cacheWriteInputPerMillion: z.number().nonnegative().optional(),
       inputPerMillion: z.number().nonnegative().optional(),
       outputPerMillion: z.number().nonnegative().optional(),
     })
@@ -73,6 +83,13 @@ const method = <P, R>(
 
 /** Validates untrusted command input once, at the application transport boundary. */
 export const apiMethods = (app: Application): ApiHandlers => ({
+  'usage.summary': method(z.object({
+    runId: z.string(),
+    includePrevious: z.boolean().optional(),
+  }), (input) => app.usage.summary(input)),
+  'usage.list': method(z.object({
+    runId: z.string(),
+  }), (input) => app.usage.list(input)),
   'presets.list': method(z.strictObject({}), (input) => app.presets.list(input)),
   'presets.get': method(presetId, (input) => app.presets.get(input)),
   'presets.save': method(z.strictObject({

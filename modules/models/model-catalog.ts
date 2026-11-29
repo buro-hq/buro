@@ -127,7 +127,7 @@ export class ModelCatalog implements ModelConfigurations {
     const previous = input.configuration.id
       ? await this.store.get(input.configuration.id)
       : undefined;
-    const configuration = {
+    const configuration: ModelConfiguration = {
       id: input.configuration.id ?? randomUUID(),
       name: '',
       model: '',
@@ -150,6 +150,7 @@ export class ModelCatalog implements ModelConfigurations {
       const backend = transport.create({
         configuration,
         apiKey,
+        purpose: 'catalogue',
       });
       if (!backend.listModels)
         return {
@@ -189,7 +190,7 @@ export class ModelCatalog implements ModelConfigurations {
     const previous = input.configuration.id
       ? await this.store.get(input.configuration.id)
       : undefined;
-    const configuration = {
+    const configuration: ModelConfiguration = {
       contextTokens: 32768,
       outputTokens: 8192,
       local: true,
@@ -223,6 +224,12 @@ export class ModelCatalog implements ModelConfigurations {
       };
 
     const { capacity, retries } = configuration;
+    if (configuration.resourceCapacity !== undefined && (!Number.isSafeInteger(configuration.resourceCapacity) || configuration.resourceCapacity < 1))
+      return { ok: false, error: 'Shared resource capacity must be a positive integer.' };
+
+    if (configuration.contextHeadroom !== undefined && (!Number.isFinite(configuration.contextHeadroom) || configuration.contextHeadroom < 0 || configuration.contextHeadroom > 0.75))
+      return { ok: false, error: 'Context headroom must be between 0 and 0.75.' };
+
     const hasCapacity = capacity !== undefined;
     const hasValidCapacity = !hasCapacity ||
       (Number.isSafeInteger(capacity) && capacity >= 1);
@@ -242,6 +249,13 @@ export class ModelCatalog implements ModelConfigurations {
       return { ok: false, error: 'HTTP retries must be a nonnegative integer.' };
 
     const apiKey = input.apiKey === undefined ? previous?.apiKey : input.apiKey || undefined;
+    const compatible = (value: ModelConfiguration): string => {
+      const { name: _name, pricing: _pricing, revision: _revision, capacity: _capacity, retries: _retries, resourceGroup: _group, resourceCapacity: _resourceCapacity, contextHeadroom: _headroom, nativeProcessReuse: _process, nativeThreadReuse: _thread, ...execution } = value;
+      return JSON.stringify(execution);
+    };
+    if (previous && previous.apiKey === apiKey && compatible(previous.configuration) === compatible(configuration))
+      configuration.revision = previous.configuration.revision;
+
     // Construct before persisting so invalid endpoints do not become active settings.
     let backend;
     try {

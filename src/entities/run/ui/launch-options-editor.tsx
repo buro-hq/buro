@@ -3,6 +3,7 @@ import { useState, type ReactElement } from 'react';
 import type { LaunchOptions, ReviewSettings } from '#shared/contracts';
 import type { AvailableModel } from '../../../../agent/contracts/model.ts';
 import { ReviewEditor } from './review-editor.tsx';
+import { BudgetEditor } from './budget-editor.tsx';
 import { t } from '@/i18n/index.ts';
 
 /** Controlled overrides shared by preset management and the goal launch form. */
@@ -59,6 +60,13 @@ export const LaunchOptionsEditor = (input: LaunchOptionsEditorProps): ReactEleme
       </Group>
       <Collapse in={expanded}>
         <Stack>
+          <BudgetEditor
+            value={value.budget}
+            onChange={(budget) => change({
+              key: 'budget',
+              setting: budget,
+            })}
+          />
           <Checkbox
             label={t('Override instructions')}
             checked={value.instructions !== undefined}
@@ -69,7 +77,7 @@ export const LaunchOptionsEditor = (input: LaunchOptionsEditorProps): ReactEleme
           />
           <Textarea
             label={t('Instructions override')}
-            description={t('Enable the override to use empty instructions instead of application defaults.')}
+            description={t('Instructions for the main conversation only. Shared work policy still applies, including when this field is empty.')}
             value={value.instructions ?? ''}
             onChange={(event) => change({
               key: 'instructions',

@@ -5,6 +5,10 @@ import { ToolFailure, type Tool, type ToolContext, type ToolResult, type Tools }
 export class ToolRegistry implements Tools {
   private tools = new Map<string, Tool>();
 
+  effect(input: { name: string }): Tool['effect'] | undefined {
+    return this.tools.get(input.name)?.effect;
+  }
+
   /** Registers or replaces one tool without changing unrelated tools. */
   register(tool: Tool): void {
     this.tools.set(tool.definition.name, {

@@ -1,3 +1,4 @@
+import type { Sessions } from './session.ts';
 import type { RecordStore } from '../storage/record-store.ts';
 import { objectArguments, textArgument } from '../tools/arguments.ts';
 import { ToolFailure, type Tool, type ToolResult } from '../tools/tool.ts';
@@ -56,7 +57,7 @@ export const compactToolResult = (input: {
 };
 
 /** Exposes saved full outputs as ordinary readable ranges, scoped to the caller's conversation. */
-export const receiptTools = (input: { store: ReceiptStore }): Tool[] => [
+export const receiptTools = (input: { store: ReceiptStore; sessions?: Pick<Sessions, 'get'> }): Tool[] => [
   {
     effect: 'read',
     definition: {
@@ -92,7 +93,12 @@ export const receiptTools = (input: { store: ReceiptStore }): Tool[] => [
         throw new ToolFailure(`limit must be an integer between 1 and ${maxRangeChars}.`);
 
       const receipt = await input.store.get(receiptId);
-      const readable = receipt && receipt.sessionId === context.sessionId;
+      const session = receipt && receipt.sessionId !== context.sessionId
+        ? await input.sessions?.get({
+            id: context.sessionId,
+          })
+        : undefined;
+      const readable = receipt && (receipt.sessionId === context.sessionId || session?.receiptSources?.includes(receipt.sessionId));
       if (!readable)
         return { content: 'No saved receipt with this id in this conversation.', isError: true };
 

@@ -15,6 +15,7 @@ export interface Run {
   createdAt: string;
   finishedAt?: string;
   previousRunId?: string;
+  budgetRootId?: string;
   result?: string;
   error?: string;
   options?: RunOptions;

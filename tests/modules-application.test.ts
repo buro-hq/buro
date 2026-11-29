@@ -117,7 +117,8 @@ test('application restarts with persisted feature records, default model and pri
     id: started.id,
   }))!.status, 'completed');
   assert.ok(requests[0][0].content.includes('Default task instructions'));
-  assert.ok(requests[0][0].content.includes('Intent'));
+  assert.ok(requests[0].some((message) => message.role === 'user' && message.content.includes('Intent')));
+  assert.equal(requests[0].filter((message) => message.content.includes('Intent')).length, 1, 'The task is sent once as the user assignment, with shared metadata retained for collaborators.');
   assert.ok(!JSON.stringify(observations).includes(credential));
   assert.ok(!JSON.stringify(observations).includes(continuation));
   await app.close();
@@ -158,10 +159,10 @@ test('application restarts with persisted feature records, default model and pri
   assert.equal(updated.hasApiKey, true);
   await app.sessions.run({
     sessionId: started.sessionId,
-    input: 'After transport configuration change',
+    input: 'After metadata-only change',
     workspace: started.workspace,
   });
-  assert.ok(!JSON.stringify(requests[2]).includes(continuation));
+  assert.ok(JSON.stringify(requests[2]).includes(continuation));
 });
 
 for (const backend of ['sqlite', 'json']) {

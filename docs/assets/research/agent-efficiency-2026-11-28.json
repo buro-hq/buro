@@ -1,0 +1,919 @@
+{
+  "measuredOn": "2026-11-28",
+  "mode": "offline fixtures and historical reports",
+  "realInferenceRequests": 0,
+  "sourceHashes": {
+    "modules/sessions/context.ts": "e1dc1c659c6a5823a0e5c57f4a121adec199278f2d8147ae205fed3791aeef0b",
+    "modules/engines/codex-backend.ts": "d34b33ef6c07c00a0f52750b80710c3f9245690ecede040e5a712189fbe2f93d",
+    "agent/providers/ollama.ts": "ce4527f2a4836cf3520e7152750be1e2238a1ebcc3c714f233744066a9c06d2b",
+    "agent/providers/openai-compatible.ts": "61ffd972fa9b298819afe2168c7b9ca7d7d241389c0fb970325f96ad463d4cc3",
+    "scripts/evaluate-model.ts": "6eb4424cdadf9c8c278310f64e87b7d53db3a680818a37b9e9f39e8762c33656"
+  },
+  "providers": {
+    "openai-compatible": {
+      "suppliedCachedInputTokens": 800,
+      "normalizedUsage": {
+        "inputTokens": 1000,
+        "outputTokens": 10,
+        "cachedInputTokens": 800
+      },
+      "cachedCounterPreserved": true,
+      "requestFields": [
+        "model",
+        "messages",
+        "max_tokens",
+        "stream",
+        "stream_options"
+      ],
+      "modelCachePolicy": "Not measured by a mock response"
+    },
+    "deepseek": {
+      "suppliedCachedInputTokens": 800,
+      "normalizedUsage": {
+        "inputTokens": 1000,
+        "outputTokens": 10,
+        "cachedInputTokens": 800
+      },
+      "cachedCounterPreserved": true,
+      "requestFields": [
+        "model",
+        "messages",
+        "max_tokens",
+        "thinking",
+        "stream",
+        "stream_options"
+      ],
+      "modelCachePolicy": "Not measured by a mock response"
+    },
+    "ollama": {
+      "suppliedCachedInputTokens": 800,
+      "normalizedUsage": {
+        "inputTokens": 1000,
+        "outputTokens": 10
+      },
+      "cachedCounterPreserved": false,
+      "suppliedTiming": {
+        "loadSeconds": 0.001,
+        "inputSeconds": 0.002,
+        "outputSeconds": 0.003
+      },
+      "requestFields": [
+        "model",
+        "messages",
+        "tools",
+        "stream",
+        "options"
+      ],
+      "modelCachePolicy": "Not measured by a mock response"
+    },
+    "codex": {
+      "suppliedCachedInputTokens": 800,
+      "suppliedCacheWriteInputTokens": 100,
+      "normalizedUsage": {
+        "inputTokens": 1000,
+        "outputTokens": 10
+      },
+      "cachedCounterPreserved": false,
+      "controllerProcessesForTwoCalls": 2,
+      "threadStarts": 2,
+      "threadResumes": 0,
+      "ephemeralStarts": 2,
+      "realNativeInference": false
+    }
+  },
+  "instrumentation": {
+    "underlyingInputUsageScope": "prompt",
+    "wrappedInputUsageScope": null
+  },
+  "concurrency": {
+    "connections": 2,
+    "capacityPerConnection": 1,
+    "sameEndpoint": true,
+    "sameModel": true,
+    "observedConcurrentMockDispatches": 2
+  },
+  "syntheticProjection": {
+    "openai-compatible": [
+      {
+        "headroom": 0,
+        "bytes": 1818520,
+        "prefixBreaks": 66,
+        "compactions": 0
+      },
+      {
+        "headroom": 0.25,
+        "bytes": 1568389,
+        "prefixBreaks": 17,
+        "compactions": 17
+      },
+      {
+        "headroom": 0.5,
+        "bytes": 1394445,
+        "prefixBreaks": 9,
+        "compactions": 9
+      }
+    ],
+    "deepseek": [
+      {
+        "headroom": 0,
+        "bytes": 1818520,
+        "prefixBreaks": 66,
+        "compactions": 0
+      },
+      {
+        "headroom": 0.25,
+        "bytes": 1568389,
+        "prefixBreaks": 17,
+        "compactions": 17
+      },
+      {
+        "headroom": 0.5,
+        "bytes": 1394445,
+        "prefixBreaks": 9,
+        "compactions": 9
+      }
+    ],
+    "ollama": [
+      {
+        "headroom": 0,
+        "bytes": 1782252,
+        "prefixBreaks": 66,
+        "compactions": 0
+      },
+      {
+        "headroom": 0.25,
+        "bytes": 1542543,
+        "prefixBreaks": 17,
+        "compactions": 17
+      },
+      {
+        "headroom": 0.5,
+        "bytes": 1366755,
+        "prefixBreaks": 9,
+        "compactions": 9
+      }
+    ]
+  },
+  "localHistoricalRuns": [
+    {
+      "model": "qwen3.5:9b-q4_K_M",
+      "scenario": "queue",
+      "wallSeconds": 65.099677708,
+      "requests": 7,
+      "timedRequests": 7,
+      "summedReportedTiming": {
+        "loadSeconds": 12.996894,
+        "inputSeconds": 3.16079,
+        "outputSeconds": 47.896094
+      },
+      "verification": {
+        "public": {
+          "passed": 3,
+          "total": 3,
+          "checks": [
+            {
+              "name": "explicit-zero",
+              "passed": true
+            },
+            {
+              "name": "independent-task",
+              "passed": true
+            },
+            {
+              "name": "all-dependencies-required",
+              "passed": true
+            }
+          ]
+        },
+        "holdout": {
+          "passed": 5,
+          "total": 5,
+          "checks": [
+            {
+              "name": "missing-priority",
+              "passed": true
+            },
+            {
+              "name": "null-priority",
+              "passed": true
+            },
+            {
+              "name": "zero-below-one",
+              "passed": true
+            },
+            {
+              "name": "completed-and-ready",
+              "passed": true
+            },
+            {
+              "name": "stable-equal-priorities",
+              "passed": true
+            }
+          ]
+        }
+      },
+      "cacheHitRate": null
+    },
+    {
+      "model": "qwen3.5:9b-q4_K_M",
+      "scenario": "review",
+      "wallSeconds": 1893.807344208,
+      "requests": 261,
+      "timedRequests": 260,
+      "summedReportedTiming": {
+        "loadSeconds": 7.943260200000001,
+        "inputSeconds": 403.37692499800005,
+        "outputSeconds": 1426.729620999
+      },
+      "verification": {
+        "public": {
+          "passed": 3,
+          "total": 3,
+          "checks": [
+            {
+              "name": "explicit-zero",
+              "passed": true
+            },
+            {
+              "name": "independent-task",
+              "passed": true
+            },
+            {
+              "name": "all-dependencies-required",
+              "passed": true
+            }
+          ]
+        },
+        "holdout": {
+          "passed": 4,
+          "total": 5,
+          "checks": [
+            {
+              "name": "missing-priority",
+              "passed": true
+            },
+            {
+              "name": "null-priority",
+              "passed": true
+            },
+            {
+              "name": "zero-below-one",
+              "passed": true
+            },
+            {
+              "name": "completed-and-ready",
+              "passed": true
+            },
+            {
+              "name": "stable-equal-priorities",
+              "passed": false
+            }
+          ]
+        }
+      },
+      "cacheHitRate": null
+    },
+    {
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "scenario": "queue",
+      "wallSeconds": 68.55789658299999,
+      "requests": 7,
+      "timedRequests": 7,
+      "summedReportedTiming": {
+        "loadSeconds": 28.349946300000003,
+        "inputSeconds": 9.764394000000001,
+        "outputSeconds": 29.547407999999997
+      },
+      "verification": {
+        "public": {
+          "passed": 3,
+          "total": 3,
+          "checks": [
+            {
+              "name": "explicit-zero",
+              "passed": true
+            },
+            {
+              "name": "independent-task",
+              "passed": true
+            },
+            {
+              "name": "all-dependencies-required",
+              "passed": true
+            }
+          ]
+        },
+        "holdout": {
+          "passed": 5,
+          "total": 5,
+          "checks": [
+            {
+              "name": "missing-priority",
+              "passed": true
+            },
+            {
+              "name": "null-priority",
+              "passed": true
+            },
+            {
+              "name": "zero-below-one",
+              "passed": true
+            },
+            {
+              "name": "completed-and-ready",
+              "passed": true
+            },
+            {
+              "name": "stable-equal-priorities",
+              "passed": true
+            }
+          ]
+        }
+      },
+      "cacheHitRate": null
+    },
+    {
+      "model": "qwen3.6:35b-a3b-q4_K_M",
+      "scenario": "review",
+      "wallSeconds": 647.768538083,
+      "requests": 70,
+      "timedRequests": 70,
+      "summedReportedTiming": {
+        "loadSeconds": 29.310380499999994,
+        "inputSeconds": 88.90533400000001,
+        "outputSeconds": 522.388200995
+      },
+      "verification": {
+        "public": {
+          "passed": 3,
+          "total": 3,
+          "checks": [
+            {
+              "name": "explicit-zero",
+              "passed": true
+            },
+            {
+              "name": "independent-task",
+              "passed": true
+            },
+            {
+              "name": "all-dependencies-required",
+              "passed": true
+            }
+          ]
+        },
+        "holdout": {
+          "passed": 5,
+          "total": 5,
+          "checks": [
+            {
+              "name": "missing-priority",
+              "passed": true
+            },
+            {
+              "name": "null-priority",
+              "passed": true
+            },
+            {
+              "name": "zero-below-one",
+              "passed": true
+            },
+            {
+              "name": "completed-and-ready",
+              "passed": true
+            },
+            {
+              "name": "stable-equal-priorities",
+              "passed": true
+            }
+          ]
+        }
+      },
+      "cacheHitRate": null
+    },
+    {
+      "model": "flint:40b-a2b-q4_1",
+      "scenario": "queue",
+      "wallSeconds": 777.2339655419999,
+      "requests": 40,
+      "timedRequests": 40,
+      "summedReportedTiming": {
+        "loadSeconds": 31.910352299999982,
+        "inputSeconds": 274.462488997,
+        "outputSeconds": 462.66440799800006
+      },
+      "verification": {
+        "public": {
+          "passed": 3,
+          "total": 3,
+          "checks": [
+            {
+              "name": "explicit-zero",
+              "passed": true
+            },
+            {
+              "name": "independent-task",
+              "passed": true
+            },
+            {
+              "name": "all-dependencies-required",
+              "passed": true
+            }
+          ]
+        },
+        "holdout": {
+          "passed": 5,
+          "total": 5,
+          "checks": [
+            {
+              "name": "missing-priority",
+              "passed": true
+            },
+            {
+              "name": "null-priority",
+              "passed": true
+            },
+            {
+              "name": "zero-below-one",
+              "passed": true
+            },
+            {
+              "name": "completed-and-ready",
+              "passed": true
+            },
+            {
+              "name": "stable-equal-priorities",
+              "passed": true
+            }
+          ]
+        }
+      },
+      "cacheHitRate": null
+    },
+    {
+      "model": "flint:40b-a2b-q4_1",
+      "scenario": "review",
+      "wallSeconds": 1151.95934375,
+      "requests": 156,
+      "timedRequests": 155,
+      "summedReportedTiming": {
+        "loadSeconds": 33.72546099999999,
+        "inputSeconds": 100.13907899900002,
+        "outputSeconds": 920.8478349989998
+      },
+      "verification": {
+        "public": {
+          "passed": 3,
+          "total": 3,
+          "checks": [
+            {
+              "name": "explicit-zero",
+              "passed": true
+            },
+            {
+              "name": "independent-task",
+              "passed": true
+            },
+            {
+              "name": "all-dependencies-required",
+              "passed": true
+            }
+          ]
+        },
+        "holdout": {
+          "passed": 5,
+          "total": 5,
+          "checks": [
+            {
+              "name": "missing-priority",
+              "passed": true
+            },
+            {
+              "name": "null-priority",
+              "passed": true
+            },
+            {
+              "name": "zero-below-one",
+              "passed": true
+            },
+            {
+              "name": "completed-and-ready",
+              "passed": true
+            },
+            {
+              "name": "stable-equal-priorities",
+              "passed": true
+            }
+          ]
+        }
+      },
+      "cacheHitRate": null
+    },
+    {
+      "model": "deepseek-r1:14b",
+      "scenario": "queue",
+      "wallSeconds": 105.56445266699998,
+      "requests": 1,
+      "timedRequests": 1,
+      "summedReportedTiming": {
+        "loadSeconds": 14.700044,
+        "inputSeconds": 1.125984,
+        "outputSeconds": 89.56975
+      },
+      "verification": {
+        "public": {
+          "passed": 0,
+          "total": 3,
+          "checks": [
+            {
+              "name": "explicit-zero",
+              "passed": false
+            },
+            {
+              "name": "independent-task",
+              "passed": false
+            },
+            {
+              "name": "all-dependencies-required",
+              "passed": false
+            }
+          ]
+        },
+        "holdout": {
+          "passed": 3,
+          "total": 5,
+          "checks": [
+            {
+              "name": "missing-priority",
+              "passed": true
+            },
+            {
+              "name": "null-priority",
+              "passed": true
+            },
+            {
+              "name": "zero-below-one",
+              "passed": false
+            },
+            {
+              "name": "completed-and-ready",
+              "passed": true
+            },
+            {
+              "name": "stable-equal-priorities",
+              "passed": false
+            }
+          ]
+        }
+      },
+      "cacheHitRate": null
+    },
+    {
+      "model": "deepseek-r1:14b",
+      "scenario": "review",
+      "wallSeconds": 67.746215333,
+      "requests": 1,
+      "timedRequests": 1,
+      "summedReportedTiming": {
+        "loadSeconds": 5.4393513,
+        "inputSeconds": 0.638772,
+        "outputSeconds": 61.506599
+      },
+      "verification": {
+        "public": {
+          "passed": 3,
+          "total": 3,
+          "checks": [
+            {
+              "name": "explicit-zero",
+              "passed": true
+            },
+            {
+              "name": "independent-task",
+              "passed": true
+            },
+            {
+              "name": "all-dependencies-required",
+              "passed": true
+            }
+          ]
+        },
+        "holdout": {
+          "passed": 4,
+          "total": 5,
+          "checks": [
+            {
+              "name": "missing-priority",
+              "passed": true
+            },
+            {
+              "name": "null-priority",
+              "passed": true
+            },
+            {
+              "name": "zero-below-one",
+              "passed": true
+            },
+            {
+              "name": "completed-and-ready",
+              "passed": true
+            },
+            {
+              "name": "stable-equal-priorities",
+              "passed": false
+            }
+          ]
+        }
+      },
+      "cacheHitRate": null
+    },
+    {
+      "model": "deepseek-r1:32b",
+      "scenario": "queue",
+      "wallSeconds": 748.4070921670001,
+      "requests": 1,
+      "timedRequests": 1,
+      "summedReportedTiming": {
+        "loadSeconds": 26.2908917,
+        "inputSeconds": 3.826539,
+        "outputSeconds": 718.101329
+      },
+      "verification": {
+        "public": {
+          "passed": 0,
+          "total": 3,
+          "checks": [
+            {
+              "name": "explicit-zero",
+              "passed": false
+            },
+            {
+              "name": "independent-task",
+              "passed": false
+            },
+            {
+              "name": "all-dependencies-required",
+              "passed": false
+            }
+          ]
+        },
+        "holdout": {
+          "passed": 3,
+          "total": 5,
+          "checks": [
+            {
+              "name": "missing-priority",
+              "passed": true
+            },
+            {
+              "name": "null-priority",
+              "passed": true
+            },
+            {
+              "name": "zero-below-one",
+              "passed": false
+            },
+            {
+              "name": "completed-and-ready",
+              "passed": true
+            },
+            {
+              "name": "stable-equal-priorities",
+              "passed": false
+            }
+          ]
+        }
+      },
+      "cacheHitRate": null
+    },
+    {
+      "model": "deepseek-r1:32b",
+      "scenario": "review",
+      "wallSeconds": 257.523313667,
+      "requests": 1,
+      "timedRequests": 1,
+      "summedReportedTiming": {
+        "loadSeconds": 26.7232374,
+        "inputSeconds": 1.991869,
+        "outputSeconds": 228.604049
+      },
+      "verification": {
+        "public": {
+          "passed": 3,
+          "total": 3,
+          "checks": [
+            {
+              "name": "explicit-zero",
+              "passed": true
+            },
+            {
+              "name": "independent-task",
+              "passed": true
+            },
+            {
+              "name": "all-dependencies-required",
+              "passed": true
+            }
+          ]
+        },
+        "holdout": {
+          "passed": 4,
+          "total": 5,
+          "checks": [
+            {
+              "name": "missing-priority",
+              "passed": true
+            },
+            {
+              "name": "null-priority",
+              "passed": true
+            },
+            {
+              "name": "zero-below-one",
+              "passed": true
+            },
+            {
+              "name": "completed-and-ready",
+              "passed": true
+            },
+            {
+              "name": "stable-equal-priorities",
+              "passed": false
+            }
+          ]
+        }
+      },
+      "cacheHitRate": null
+    }
+  ],
+  "historicalFlashReplay": {
+    "requestCountersMatched": 801,
+    "requests": 801,
+    "matchMeaning": "Recorded message count and serialized character count match; original full wire bodies were not retained.",
+    "groups": [
+      {
+        "attempt": "attempt-6-final",
+        "connection": "flash-main",
+        "requests": 71,
+        "counterMatches": 71,
+        "wireBytes": 22092568,
+        "earlyPrefixChangesBelow20000Characters": 28,
+        "medianSharedPrefixCharacters": 96219,
+        "inputTokens": 5807585,
+        "cachedInputTokens": 2888704,
+        "systemChanges": 0,
+        "toolDefinitionChanges": 0
+      },
+      {
+        "attempt": "attempt-6-final",
+        "connection": "flash-worker",
+        "requests": 205,
+        "counterMatches": 205,
+        "wireBytes": 61357765,
+        "earlyPrefixChangesBelow20000Characters": 2,
+        "medianSharedPrefixCharacters": 165053,
+        "inputTokens": 16124980,
+        "cachedInputTokens": 9871360,
+        "systemChanges": 0,
+        "toolDefinitionChanges": 0
+      },
+      {
+        "attempt": "attempt-7-completed",
+        "connection": "flash-main",
+        "requests": 77,
+        "counterMatches": 77,
+        "wireBytes": 32683164,
+        "earlyPrefixChangesBelow20000Characters": 71,
+        "medianSharedPrefixCharacters": 10517,
+        "inputTokens": 8599631,
+        "cachedInputTokens": 954112,
+        "systemChanges": 0,
+        "toolDefinitionChanges": 0
+      },
+      {
+        "attempt": "attempt-7-completed",
+        "connection": "flash-review",
+        "requests": 448,
+        "counterMatches": 448,
+        "wireBytes": 94311373,
+        "earlyPrefixChangesBelow20000Characters": 28,
+        "medianSharedPrefixCharacters": 191357,
+        "inputTokens": 24882610,
+        "cachedInputTokens": 22771584,
+        "systemChanges": 0,
+        "toolDefinitionChanges": 6
+      }
+    ]
+  },
+  "historicalProjectionExperiments": [
+    {
+      "attempt": "attempt-6-final",
+      "connection": "flash-main",
+      "headroom": 0.25,
+      "wireBytes": 20177377,
+      "compactions": 2,
+      "earlyPrefixChangesBelow20000Characters": 4
+    },
+    {
+      "attempt": "attempt-6-final",
+      "connection": "flash-main",
+      "headroom": 0.5,
+      "wireBytes": 18499343,
+      "compactions": 1,
+      "earlyPrefixChangesBelow20000Characters": 3
+    },
+    {
+      "attempt": "attempt-6-final",
+      "connection": "flash-worker",
+      "headroom": 0.25,
+      "wireBytes": 57454555,
+      "compactions": 3,
+      "earlyPrefixChangesBelow20000Characters": 2
+    },
+    {
+      "attempt": "attempt-6-final",
+      "connection": "flash-worker",
+      "headroom": 0.5,
+      "wireBytes": 53195059,
+      "compactions": 2,
+      "earlyPrefixChangesBelow20000Characters": 2
+    },
+    {
+      "attempt": "attempt-7-completed",
+      "connection": "flash-main",
+      "headroom": 0.25,
+      "wireBytes": 28462880,
+      "compactions": 3,
+      "earlyPrefixChangesBelow20000Characters": 2
+    },
+    {
+      "attempt": "attempt-7-completed",
+      "connection": "flash-main",
+      "headroom": 0.5,
+      "wireBytes": 24054855,
+      "compactions": 2,
+      "earlyPrefixChangesBelow20000Characters": 1
+    },
+    {
+      "attempt": "attempt-7-completed",
+      "connection": "flash-review",
+      "headroom": 0.25,
+      "wireBytes": 92766769,
+      "compactions": 2,
+      "earlyPrefixChangesBelow20000Characters": 17
+    },
+    {
+      "attempt": "attempt-7-completed",
+      "connection": "flash-review",
+      "headroom": 0.5,
+      "wireBytes": 91086063,
+      "compactions": 2,
+      "earlyPrefixChangesBelow20000Characters": 17
+    }
+  ],
+  "localSchema": {
+    "codexVersion": "0.172.0",
+    "notification": "ThreadTokenUsageUpdatedNotification",
+    "usageFields": [
+      "cacheWriteInputTokens",
+      "cachedInputTokens",
+      "inputTokens",
+      "outputTokens",
+      "reasoningOutputTokens",
+      "totalTokens"
+    ]
+  },
+  "sourcesCheckedOn": "2026-11-28",
+  "sources": [
+    "https://api-docs.deepseek.com/guides/kv_cache/",
+    "https://api-docs.deepseek.com/guides/thinking_mode/",
+    "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "https://developers.openai.com/codex/app-server",
+    "https://docs.ollama.com/api/chat",
+    "https://docs.ollama.com/faq",
+    "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/",
+    "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md"
+  ],
+  "historicalFlashTools": {
+    "attemptsAvailable": 2,
+    "completedTools": 1043,
+    "readFileCalls": 382,
+    "identicalRangeAndOutputRepeats": 218,
+    "repeatedOutputBytes": 765023,
+    "invalidCommandReadArguments": 21,
+    "flashChain": [
+      {
+        "attempt": "attempt-6-final",
+        "wallSeconds": 1128.944374917,
+        "logicalRequests": 276,
+        "reportedCostAtArchivedRates": 3.0195942839999974
+      },
+      {
+        "attempt": "attempt-7-completed",
+        "wallSeconds": 2535.139377792,
+        "logicalRequests": 525,
+        "reportedCostAtArchivedRates": 3.451864476
+      }
+    ]
+  }
+}

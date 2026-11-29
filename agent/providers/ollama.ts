@@ -182,6 +182,7 @@ export class OllamaProvider implements ModelProvider {
       let reportedModel = input.model;
       let inputTokens: number | undefined;
       let outputTokens: number | undefined;
+      let cachedInputTokens: number | undefined;
       let timing: ModelTiming | undefined;
       const calls = new Map<number, { name: string; fragments: string; args?: unknown }>();
       for await (const line of lines(response, input.onProgress)) {
@@ -245,6 +246,7 @@ export class OllamaProvider implements ModelProvider {
           done = true;
           reason = typeof chunk.done_reason === 'string' ? chunk.done_reason : 'stop';
           inputTokens = tokenCount(chunk.prompt_eval_count);
+          cachedInputTokens = tokenCount(chunk.prompt_eval_cached_count);
           outputTokens = tokenCount(chunk.eval_count);
           timing = reportedTiming(chunk);
           break;
@@ -292,7 +294,7 @@ export class OllamaProvider implements ModelProvider {
           ...(thinking ? { continuation: { thinking } } : {}),
         },
         ...(inputTokens !== undefined || outputTokens !== undefined
-          ? { usage: { inputTokens, outputTokens } }
+          ? { usage: { inputTokens, outputTokens, ...(cachedInputTokens === undefined ? {} : { cachedInputTokens }) } }
           : {}),
       };
       if (completion.usage)

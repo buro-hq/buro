@@ -2,6 +2,8 @@ import type { ApiQueries } from '../../modules/api/contract.ts';
 import type { Notification } from '../../modules/events/notifications.ts';
 
 const topics: Record<keyof ApiQueries, readonly string[]> = {
+  'usage.summary': ['usage', 'run', 'session'],
+  'usage.list': ['usage'],
   'presets.list': ['preset'],
   'presets.get': ['preset'],
   'projects.list': ['project'],

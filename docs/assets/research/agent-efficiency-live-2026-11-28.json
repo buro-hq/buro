@@ -1,0 +1,107 @@
+{
+  "measuredOn": "2026-11-28",
+  "baselineRevision": "05c29b7d171304112fd3d998676b44e4d619b3b5",
+  "currentRuntimeHasUncommittedChanges": true,
+  "fixtureHash": "56f563c01525a489e49beed133c2621b0bdfeaa976dd91bb863bc31d5eac5a0b",
+  "model": "deepseek-flash",
+  "budgetUsd": 0.5,
+  "maxPhysicalRequests": 24,
+  "allocatedUsdAtPeak": 0.41971590000000003,
+  "realPhysicalRequests": 24,
+  "pricingSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "cases": [
+    {
+      "label": "baseline-solo",
+      "status": "completed",
+      "wallSeconds": 15.003683792,
+      "requests": 7,
+      "sessions": 1,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "passed": true,
+      "inputTokens": 24754,
+      "cachedInputTokens": 20736,
+      "outputTokens": 1978,
+      "estimatedUsdAtPeak": 0.003703416,
+      "estimatedUsdOffPeak": 0.001851708,
+      "unknownUsageRequests": 0,
+      "filesPassed": true
+    },
+    {
+      "label": "current-solo",
+      "status": "completed",
+      "wallSeconds": 10.624627958,
+      "requests": 5,
+      "sessions": 1,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "passed": true,
+      "inputTokens": 19108,
+      "cachedInputTokens": 15872,
+      "outputTokens": 1365,
+      "estimatedUsdAtPeak": 0.0027040319999999994,
+      "estimatedUsdOffPeak": 0.0013520159999999997,
+      "unknownUsageRequests": 0,
+      "ledger": {
+        "usage": {
+          "inputTokens": 19108,
+          "outputTokens": 1365,
+          "cachedInputTokens": 15872
+        },
+        "attempts": 5,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.0013520160000000002,
+        "partial": false
+      },
+      "filesPassed": true
+    },
+    {
+      "label": "current-collaborator",
+      "status": "failed",
+      "error": "The configured model endpoint could not be reached.",
+      "wallSeconds": 35.316555917,
+      "requests": 12,
+      "sessions": 2,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "passed": false,
+      "inputTokens": 58825,
+      "cachedInputTokens": 48256,
+      "outputTokens": 5970,
+      "estimatedUsdAtPeak": 0.010624236,
+      "estimatedUsdOffPeak": 0.005312118,
+      "unknownUsageRequests": 0,
+      "ledger": {
+        "usage": {
+          "inputTokens": 58825,
+          "outputTokens": 5970,
+          "cachedInputTokens": 48256
+        },
+        "attempts": 13,
+        "unknownAttempts": 1,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.005312118,
+        "partial": true
+      },
+      "filesPassed": true,
+      "stopReason": "physical request allowance reached before another HTTP dispatch"
+    }
+  ],
+  "comparisonLimitations": [
+    "One sequential trial per case; cache warmth and model randomness are not isolated.",
+    "The short task did not exercise long-context compaction.",
+    "The collaborator case exhausted the dispatch allowance after producing correct files; its flow did not complete.",
+    "Known usage estimates are not an invoice; Saturday off-peak prices apply to all dispatched calls."
+  ],
+  "runtimeManifestHash": "bc8c56a56ca60b6efa90048f28d8aae09a486f8434741209623c30299aedfdce"
+}

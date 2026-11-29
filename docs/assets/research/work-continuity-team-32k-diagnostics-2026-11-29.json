@@ -1,0 +1,115 @@
+{
+  "runtimeManifestHash": "87a8693a5c02509b28f8ca6f7d8f2ea6baf2913d1a775aefe8c18994b6cbbaf6",
+  "limitations": [
+    "File ownership evidence includes registered file-write tools; shell edits are not assigned to paths by this post-processor.",
+    "Observed recurrence events can occur earlier in a tool batch; feedback-in-request counts only reported model requests whose last source tool result triggered feedback.",
+    "Additional two-helper probes are not pooled into the one-helper comparison."
+  ],
+  "total": {
+    "cases": 2,
+    "assignmentShapeMatched": 1,
+    "recurrenceObservations": 0,
+    "feedbackInReportedRequests": 0,
+    "budgetDenials": 3
+  },
+  "cases": [
+    {
+      "label": "synthetic-ready-queue-v1-long-team-1",
+      "expectedHelpers": 1,
+      "directHelpers": 1,
+      "totalHelpers": 1,
+      "assignmentShapeMatched": true,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "completed"
+        }
+      ],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "helper-1",
+          "path": "src/priority.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/queue.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.04,
+          "maxRequests": 24
+        },
+        "requests": 18,
+        "allocatedCost": 0.017949125999999996,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-1",
+      "expectedHelpers": 1,
+      "directHelpers": 1,
+      "totalHelpers": 2,
+      "assignmentShapeMatched": false,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "failed",
+          "errorCode": "WORK_BUDGET_EXHAUSTED"
+        },
+        {
+          "role": "helper-2",
+          "status": "failed",
+          "errorCode": "WORK_BUDGET_EXHAUSTED"
+        }
+      ],
+      "flowPassed": false,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "helper-1",
+          "path": "src/normalize.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/lines.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/quote.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "$TMPDIR/sanity.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.04,
+          "maxRequests": 24
+        },
+        "requests": 24,
+        "allocatedCost": 0.0076510020000000005,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 3
+    }
+  ]
+}

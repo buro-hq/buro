@@ -60,7 +60,7 @@ const InstructionsEditor = (input: { instructions: string }): ReactElement => {
   return (
     <Stack>
       <Textarea
-        label={t('Default instructions for new runs')}
+        label={t('Shared work policy')}
         value={instructions}
         onChange={(event) => setInstructions(event.currentTarget.value)}
         autosize

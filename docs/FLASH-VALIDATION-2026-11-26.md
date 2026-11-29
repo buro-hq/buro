@@ -9,15 +9,15 @@ $0.006/M cached input, $0.30/M uncached input, $1.20/M output.
 
 ## Attempts
 
-| Attempt | Condition                                     | Outcome                                                                                                                                                                                                                                                                                                                       | Cost   |
-| ------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| 1       | Under the outer DSH file sandbox              | Every file/command tool failed `sandbox-exec: sandbox_apply: Operation not permitted` (exit 71). Run cancelled.                                                                                                                                                                                                               | ~$0.06 |
-| 2       | Unsandboxed host                              | 12.4 min, 7 sessions (main + 6 chained workers, depth 6), 20 file edits. Runner crashed on a `git diff` snapshot exceeding the 12 MB `maxBuffer` after the model copied the repository into `.pristine-check/`.                                                                                                               | ~$0.49 |
-| 3       | Unsandboxed host, fixed runner                | 3.6 min, main session worked solo (0 collaborators), 45 requests, 58 `read_file`, 13 `command`, 2 `receipt_read`. Failed on `MODEL_RESPONSE_LIMIT` — one model response exceeded 4 MB (`agent/providers/http.ts:265`) with `retries: 0`.                                                                                      | ~$0.13 |
-| 4       | Unsandboxed host, fixed runner                | 85 s, failed on `MODEL_INVALID_RESPONSE` (malformed tool arguments) with `retries: 0`.                                                                                                                                                                                                                                        | ~$0.03 |
-| 5       | Unsandboxed host, `retries: 2`                | 12.2 min, **2 sessions (main + 1 worker), max depth 1**, 9 files changed, no cascade. Interrupted by the $1.0 budget stop before the review cycle.                                                                                                                                                                            | ~$1.00 |
-| 6       | Clean baseline `490b765`, budget $3           | 18.8 min, 3 sessions, max depth 2, 24 files changed. Interrupted by the $3.0 budget stop before review. The saved workspace typechecks, lints and passes 146/147 tests.                                                                                                                                                       | ~$3.02 |
-| 7       | Continuation of 6 via `runs.retry`, budget $4 | **42.3 min, status completed, review completed.** 8 sessions, max depth 2, 24 files changed. Round 1: Code style found 2 real findings; main corrected them through the worker; round 2: all three profiles returned 0 findings. Final workspace: 0 typecheck errors, ESLint and Prettier clean, build passes, 146/147 tests. | ~$3.45 |
+| Attempt | Condition                                     | Outcome                                                                                                                                                                                                                                                                                                    | Cost   |
+| ------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 1       | Under the outer DSH file sandbox              | Every file/command tool failed `sandbox-exec: sandbox_apply: Operation not permitted` (exit 71). Run cancelled.                                                                                                                                                                                            | ~$0.06 |
+| 2       | Unsandboxed host                              | 12.4 min, 7 sessions (main + 6 chained workers, depth 6), 20 file edits. Runner crashed on a `git diff` snapshot exceeding the 12 MB `maxBuffer` after the model copied the repository into `.pristine-check/`.                                                                                            | ~$0.49 |
+| 3       | Unsandboxed host, fixed runner                | 3.6 min, main session worked solo (0 collaborators), 45 requests, 58 `read_file`, 13 `command`, 2 `receipt_read`. Failed on `MODEL_RESPONSE_LIMIT` — one model response exceeded 4 MB (`agent/providers/http.ts:265`) with `retries: 0`.                                                                   | ~$0.13 |
+| 4       | Unsandboxed host, fixed runner                | 85 s, failed on `MODEL_INVALID_RESPONSE` (malformed tool arguments) with `retries: 0`.                                                                                                                                                                                                                     | ~$0.03 |
+| 5       | Unsandboxed host, `retries: 2`                | 12.2 min, **2 sessions (main + 1 worker), max depth 1**, 9 files changed, no cascade. Interrupted by the $1.0 budget stop before the review cycle.                                                                                                                                                         | ~$1.00 |
+| 6       | Clean baseline `490b765`, budget $3           | 18.8 min, 3 sessions, max depth 2, 24 files changed. Interrupted by the $3.0 budget stop before review. The saved workspace typechecks, lints and passes 146/147 tests.                                                                                                                                    | ~$3.02 |
+| 7       | Continuation of 6 via `runs.retry`, budget $4 | **42.3 min, status completed, review completed.** 8 sessions, max depth 2, 24 files changed. Round 1: Code style found 2 real findings; main corrected them; round 2: all three profiles returned 0 findings. Final workspace: 0 typecheck errors, ESLint and Prettier clean, build passes, 146/147 tests. | ~$3.45 |
 
 Total spend across the seven attempts: about $8.19.
 
@@ -83,23 +83,11 @@ measurement, which is a property of the runtime.
    versus 84M total (81% hits) for the original two-hour run. The stable shared-policy
    prefix measurably raises cache reuse.
 
-## Unresolved
+## Remaining work after the completed cycle
 
-- A completed implementation/review cycle was never produced, so no final session
-  count, cost or quality score is available for the fixed runtime. The "worker sessions
-  drop to ≤10" goal was not conclusively measured because attempt 2 crashed and attempt 3
-  ran solo before failing on the response limit.
+Attempt 7 completed implementation, correction and two review rounds. Attempts 6+7 together cost about $6.47 and took about 61 minutes; attempt 7 alone is not the complete task cost. No independent general quality or speed ranking follows from this single workflow.
 
-## Recommended next fixes (separate from presets integration)
-
-1. Strengthen the `<work_policy>` defusing wording, or add an explicit
-   main-session assignment channel, so a coordination mandate is not broadcast as
-   policy to every collaborator. See `modules/sessions/instructions.ts`.
-2. Make a single oversized model response non-fatal: raise or make configurable the
-   4 MB guard in `agent/providers/http.ts`, and retry a `MODEL_RESPONSE_LIMIT`
-   transient failure instead of ending the run.
-3. Keep the runner snapshot resilient (already fixed: larger buffer, per-snapshot
-   try/catch) for future experiments.
+The policy scope, response-size limit and malformed-response retries described above are implemented. The earlier recommendations to implement them are historical, not outstanding work. The [agent efficiency research](AGENT-EFFICIENCY-RESEARCH-2026-11-28.md) and [implementation checkpoint](AGENT-EFFICIENCY-IMPLEMENTATION-2026-11-28.md) track the subsequent transport-independent fixes and remaining validation limits.
 
 Raw evidence and the runner live under `artifacts/flash-validation-2026-11-26/`
 (attempt-1-nested-sandbox, attempt-2-runner-crash, attempt-3 source) and are not

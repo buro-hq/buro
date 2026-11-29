@@ -16,6 +16,8 @@ interface RequestMeasurement {
   reportedModel?: string;
   inputTokens?: number;
   outputTokens?: number;
+  cachedInputTokens?: number;
+  cacheWriteInputTokens?: number;
   timing?: ModelTiming;
   privateContinuationObserved?: boolean;
   finish?: string;
@@ -28,12 +30,16 @@ interface RequestMeasurement {
 class MeasuredBackend implements SessionBackend {
   readonly id: string;
   readonly revision: string;
+  readonly inputUsageScope?: 'prompt';
+  readonly usageScope?: SessionBackend['usageScope'];
   private backend: SessionBackend;
   readonly requests: RequestMeasurement[] = [];
   constructor(input: { backend: SessionBackend }) {
     this.backend = input.backend;
     this.id = input.backend.id;
     this.revision = input.backend.revision;
+    this.inputUsageScope = input.backend.inputUsageScope;
+    this.usageScope = input.backend.usageScope;
   }
 
   async complete(input: BackendRequest): Promise<ModelCompletion> {
@@ -56,6 +62,8 @@ class MeasuredBackend implements SessionBackend {
         reportedModel: response.model,
         inputTokens: response.usage?.inputTokens,
         outputTokens: response.usage?.outputTokens,
+        cachedInputTokens: response.usage?.cachedInputTokens,
+        cacheWriteInputTokens: response.usage?.cacheWriteInputTokens,
         timing: response.timing,
         privateContinuationObserved: response.message.continuation !== undefined,
         finish: response.finish,
@@ -412,6 +420,10 @@ try {
     scope,
     changedFiles: changes.files,
     requests: backend.requests,
+    usage: await app.usage.summary({
+      runId,
+      includePrevious: true,
+    }),
     physicalGenerationAttempts: backend.requests.reduce(
       (total, request) => total + 1 + (request.retries?.length ?? 0),
       0,

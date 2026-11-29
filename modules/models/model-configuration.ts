@@ -1,3 +1,5 @@
+import type { ModelPricing } from '#shared/contracts';
+export type { ModelPricing } from '#shared/contracts';
 import type { ModelSamplingSettings } from '../../agent/providers/sampling.ts';
 import type { SessionBackend } from '../engines/backend.ts';
 import type { AvailableModel } from '../../agent/contracts/model.ts';
@@ -18,16 +20,14 @@ export interface ModelConfiguration {
   reasoningBudgetTokens?: number;
   sampling?: ModelSamplingSettings;
   capacity?: number;
+  resourceGroup?: string;
+  resourceCapacity?: number;
+  contextHeadroom?: number;
+  nativeProcessReuse?: boolean;
+  nativeThreadReuse?: boolean;
   retries?: number;
   pricing?: ModelPricing;
   revision: string;
-}
-
-/** Optional user-supplied USD prices per one million tokens; unknown prices stay unset, never zero. */
-export interface ModelPricing {
-  cachedInputPerMillion?: number;
-  inputPerMillion?: number;
-  outputPerMillion?: number;
 }
 
 /** One atomic private record, never serialized into selectors or notifications. */
@@ -42,7 +42,7 @@ export interface ModelTransport {
   id: string;
   name?: string;
   /** Constructs a transport with its own credential resolver. */
-  create(input: { configuration: ModelConfiguration; apiKey?: string }): SessionBackend;
+  create(input: { configuration: ModelConfiguration; apiKey?: string; purpose?: 'catalogue' }): SessionBackend;
 }
 
 /** Safe connection metadata, including availability without credentials. */
@@ -55,7 +55,7 @@ export interface ModelConfigurationView extends ModelConfiguration {
 export type ModelConfigurationDraft = Partial<
   Omit<
     ModelConfiguration,
-    'revision' | 'capacity' | 'retries' | 'reasoningEffort' | 'reasoningBudgetTokens' | 'sampling' | 'pricing'
+    'revision' | 'capacity' | 'retries' | 'reasoningEffort' | 'reasoningBudgetTokens' | 'sampling' | 'pricing' | 'resourceGroup' | 'resourceCapacity' | 'contextHeadroom'
   >
 > & {
   capacity?: number | null;
@@ -64,6 +64,9 @@ export type ModelConfigurationDraft = Partial<
   reasoningBudgetTokens?: number | null;
   sampling?: ModelSamplingSettings | null;
   pricing?: ModelPricing | null;
+  resourceGroup?: string | null;
+  resourceCapacity?: number | null;
+  contextHeadroom?: number | null;
 };
 
 /** Editable connection settings with working defaults. */

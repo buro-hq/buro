@@ -12,6 +12,7 @@ import {
   TextInput,
 } from '@mantine/core';
 import { useState, type ReactElement } from 'react';
+import type { ModelPricing } from '#shared/contracts';
 import type { AvailableModel } from '../../../agent/contracts/model.ts';
 import type {
   ModelConfigurationInput,
@@ -47,6 +48,12 @@ export const ModelEditor = (input: {
   const [effort, setEffort] = useState(connection?.reasoningEffort ?? '');
   const [capacity, setCapacity] = useState<string | number>(connection?.capacity ?? '');
   const [retries, setRetries] = useState<string | number>(connection?.retries ?? '');
+  const [resourceGroup, setResourceGroup] = useState(connection?.resourceGroup ?? '');
+  const [resourceCapacity, setResourceCapacity] = useState<string | number>(connection?.resourceCapacity ?? '');
+  const [headroom, setHeadroom] = useState<string | number>((connection?.contextHeadroom ?? 0.25) * 100);
+  const [nativeProcessReuse, setNativeProcessReuse] = useState(connection?.nativeProcessReuse ?? true);
+  const [nativeThreadReuse, setNativeThreadReuse] = useState(connection?.nativeThreadReuse ?? false);
+  const [pricing, setPricing] = useState<ModelPricing>(connection?.pricing ?? {});
   const [advanced, setAdvanced] = useState(false);
   const [asDefault, setAsDefault] = useState(false);
   const [catalogue, setCatalogue] = useState<AvailableModel[]>([]);
@@ -63,6 +70,12 @@ export const ModelEditor = (input: {
     reasoningEffort: effort.trim() || null,
     capacity: capacity === '' ? null : Number(capacity),
     retries: retries === '' ? null : Number(retries),
+    resourceGroup: resourceGroup.trim() || null,
+    resourceCapacity: resourceCapacity === '' ? null : Number(resourceCapacity),
+    contextHeadroom: headroom === '' ? null : Number(headroom) / 100,
+    nativeProcessReuse,
+    nativeThreadReuse,
+    pricing: Object.keys(pricing).length ? pricing : null,
   });
   const credential = () => (removeKey ? null : key || undefined);
   const discover = async (): Promise<void> => {
@@ -224,6 +237,37 @@ export const ModelEditor = (input: {
               min={1}
               allowDecimal={false}
             />
+            <TextInput label={t('Shared resource group')} description={t('Connections in this group share one request limit.')} value={resourceGroup} onChange={(event) => setResourceGroup(event.currentTarget.value)} />
+            <NumberInput label={t('Shared resource capacity')} value={resourceCapacity} onChange={setResourceCapacity} min={1} allowDecimal={false} />
+            <NumberInput label={t('Context reserve (%)')} description={t('Space left after shortening a full conversation.')} value={headroom} onChange={setHeadroom} min={0} max={75} />
+            {transport === 'codex' && (
+              <>
+                <Checkbox label={t('Reuse native process')} checked={nativeProcessReuse} onChange={(event) => setNativeProcessReuse(event.currentTarget.checked)} />
+                <Checkbox label={t('Reuse native conversation')} description={t('Continue compatible in-memory threads; changed history starts a fresh thread.')} checked={nativeThreadReuse} onChange={(event) => setNativeThreadReuse(event.currentTarget.checked)} />
+              </>
+            )}
+            {([
+              ['inputPerMillion', 'Input price (USD per million tokens)'],
+              ['cachedInputPerMillion', 'Cached input price (USD per million tokens)'],
+              ['cacheWriteInputPerMillion', 'Cache write price (USD per million tokens)'],
+              ['outputPerMillion', 'Output price (USD per million tokens)'],
+            ] as const).map(([field, label]) => (
+              <NumberInput
+                key={field}
+                label={t(label)}
+                value={pricing[field] ?? ''}
+                min={0}
+                onChange={(value) => setPricing((current) => {
+                  const next = { ...current };
+                  if (typeof value === 'number')
+                    next[field] = value;
+                  else
+                    delete next[field];
+
+                  return next;
+                })}
+              />
+            ))}
             <NumberInput
               label={t('HTTP retries')}
               description={t('Two retries when empty')}

@@ -128,6 +128,7 @@ export const reviewRun = async (input: ReviewInput): Promise<ReviewOutcome> => {
         const tools = scope
           ? scope.filter((name) => !participant.tools || participant.tools.includes(name))
           : participant.tools;
+        let budgetFailure: SessionResult | undefined;
         try {
           const inspected = await sessions.run({
             sessionId: record.sessionId,
@@ -138,8 +139,12 @@ export const reviewRun = async (input: ReviewInput): Promise<ReviewOutcome> => {
             readOnly: run.options?.readOnly,
             signal,
           });
-          if (!inspected.ok)
+          if (!inspected.ok) {
+            if (inspected.errorCode === 'WORK_BUDGET_EXHAUSTED')
+              budgetFailure = inspected;
+
             throw new Error(inspected.error ?? 'The review did not complete.');
+          }
 
           const reported = await sessions.run({
             sessionId: record.sessionId,
@@ -151,8 +156,12 @@ export const reviewRun = async (input: ReviewInput): Promise<ReviewOutcome> => {
             readOnly: true,
             signal,
           });
-          if (!reported.ok)
+          if (!reported.ok) {
+            if (reported.errorCode === 'WORK_BUDGET_EXHAUSTED')
+              budgetFailure = reported;
+
             throw new Error(reported.error ?? 'The review report did not complete.');
+          }
 
           const report = reportSchema.parse(JSON.parse(reported.text ?? ''));
           Object.assign(record, report, {
@@ -179,6 +188,10 @@ export const reviewRun = async (input: ReviewInput): Promise<ReviewOutcome> => {
             runId: run.id,
           });
           await progress('running');
+        }
+        if (budgetFailure) {
+          result = { ...budgetFailure, sessionId: run.sessionId };
+          return progress('failed', budgetFailure.error);
         }
       }
       if (!findings.length)

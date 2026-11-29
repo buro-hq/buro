@@ -13,6 +13,17 @@ const parameters = (properties: Record<string, unknown>, required: string[] = []
   additionalProperties: false,
 });
 
+const handoffFields = {
+  facts: { type: 'array', items: { type: 'string' } },
+  paths: { type: 'array', items: { type: 'string' } },
+};
+const handoff = (args: Record<string, unknown>, assignment: string): string => {
+  for (const field of ['facts', 'paths'])
+    if (args[field] !== undefined && (!Array.isArray(args[field]) || (args[field] as unknown[]).some((value) => typeof value !== 'string')))
+      throw new ToolFailure(`${field} must be an array of strings.`);
+  return [assignment, args.facts ? 'Observed facts (verify against current code):\n' + JSON.stringify(args.facts) : '', args.paths ? 'Relevant paths:\n' + JSON.stringify(args.paths) : ''].filter(Boolean).join('\n\n');
+};
+
 /** Registers optional collaboration as ordinary tools; no agent name selects a workflow. */
 export const sessionTools = (input: {
   sessions: Sessions;
@@ -50,6 +61,7 @@ export const sessionTools = (input: {
           status: session.status,
           result: session.result,
           error: session.error,
+          errorCode: session.errorCode,
         }
       : { error: 'Session not found.' },
   );
@@ -105,10 +117,11 @@ export const sessionTools = (input: {
       definition: {
         name: 'session_start',
         description:
-          'Start a collaborator with the shared work policy and context and return its session ID immediately. Put the assignment in input together with the relevant file paths, observed facts and current state, so the collaborator does not have to rediscover them. Omit agentId for an inline collaborator; use it only for an existing agents_list entry. The optional instructions are this collaborator’s own operating rules, not inherited by its own collaborators; the shared policy is. Choose a model when needed. Use session_wait to receive the result; writing collaborators share files, so coordinate edits.',
+          'Start a collaborator with the shared work policy and context and return its session ID immediately. Give a concise assignment, relevant paths and observed facts; shared background is already available and full code remains in the workspace. Ask for changed paths, check receipts and unresolved issues rather than copied file contents. Omit agentId for an inline collaborator; use it only for an existing agents_list entry. The optional instructions are this collaborator’s own operating rules, not inherited by its own collaborators; the shared policy is. Choose a model when needed. Use session_wait to receive the result; writing collaborators share files, so coordinate edits.',
         parameters: parameters(
           {
             input: string,
+            ...handoffFields,
             agentId: string,
             instructions: string,
             modelId: string,
@@ -124,6 +137,7 @@ export const sessionTools = (input: {
           arguments: args,
           name: 'input',
         })!;
+        const assignment = handoff(args, prompt);
         const agentId = textArgument({
           arguments: args,
           name: 'agentId',
@@ -183,7 +197,7 @@ export const sessionTools = (input: {
 
         const job = input.sessions.run({
           sessionId: created.sessionId,
-          input: prompt,
+          input: assignment,
           workspace: context.workspace,
           projectId: context.projectId,
           readOnly: context.readOnly || args.readOnly === true,
@@ -208,12 +222,21 @@ export const sessionTools = (input: {
       effect: 'read',
       definition: {
         name: 'session_status',
-        description: 'Read a collaborator’s state and final result.',
+        description: 'Read a collaborator’s state and final result. Omit sessionId to recover IDs, states and concise results of existing conversations in this work after context reduction, before starting duplicate work.',
         parameters: parameters({
           sessionId: string,
-        }, ['sessionId']),
+        }),
       },
       async execute({ arguments: value, context }) {
+        const args = objectArguments(value);
+        if (args.sessionId === undefined) {
+          const sessions = (await input.sessions.list(context.runId ? { runId: context.runId } : {})).filter((session) => context.runId || session.id === context.sessionId || session.parentId === context.sessionId);
+          return { content: JSON.stringify({
+            total: sessions.length,
+            sessions: sessions.slice(-20).map((session) => ({ sessionId: session.id, parentId: session.parentId, status: session.status, resultPreview: session.result?.slice(0, 160), error: session.error?.slice(0, 160) })),
+          }) };
+        }
+
         return { content: summary(await related(value, context)) };
       },
     },
@@ -247,6 +270,7 @@ export const sessionTools = (input: {
         parameters: parameters({
           sessionId: string,
           input: string,
+          ...handoffFields,
           modelId: string,
         }, [
           'sessionId',
@@ -258,10 +282,10 @@ export const sessionTools = (input: {
         const args = objectArguments(value);
         const result = await input.sessions.run({
           sessionId: session.id,
-          input: textArgument({
+          input: handoff(args, textArgument({
             arguments: args,
             name: 'input',
-          })!,
+          })!),
           modelId: textArgument({
             arguments: args,
             name: 'modelId',

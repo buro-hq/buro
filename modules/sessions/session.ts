@@ -9,6 +9,8 @@ export interface Session {
   modelId: string;
   instructions: string;
   policy?: string;
+  /** Receipt owners explicitly carried with copied history. */
+  receiptSources?: string[];
   context?: string;
   messageCount: number;
   preview?: string;
@@ -17,6 +19,7 @@ export interface Session {
   updatedAt: string;
   result?: string;
   error?: string;
+  errorCode?: string;
   usage?: ModelUsage;
   access?: SessionAccess;
 }
@@ -31,6 +34,15 @@ export interface SessionAccess {
 export interface SessionMessage extends Omit<ModelMessage, 'continuation'> {
   id?: string;
   modelId?: string;
+  observation?: {
+    effect?: 'read' | 'write' | 'command';
+    inputHash: string;
+    resultHash: string;
+    tree?: string;
+    isError: boolean;
+    exitCode?: number;
+    repeats?: number;
+  };
 }
 
 /** A selected conversation loaded for execution, rather than a list projection. */
@@ -81,6 +93,7 @@ export interface SessionResult {
   sessionId: string;
   text?: string;
   error?: string;
+  errorCode?: string;
   interrupted?: boolean;
 }
 
@@ -90,6 +103,8 @@ export interface SessionInput {
   instructions?: string;
   policy?: string;
   context?: string;
+  /** Keep shared context for collaborators when the caller supplies it as the user assignment. */
+  contextInSystem?: boolean;
   runId?: string;
   parentId?: string;
   agentId?: string;

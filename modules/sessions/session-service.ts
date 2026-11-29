@@ -1,11 +1,16 @@
-import { randomUUID } from 'node:crypto';
+import type { Usage, UsageAttempt } from '#shared/contracts';
+import type { BackendAttempt } from '../engines/backend.ts';
+import { isProviderFailure } from '../../agent/contracts/provider-errors.ts';
+import { randomUUID, createHash } from 'node:crypto';
 import { sessionInstructions } from './instructions.ts';
+import { WorkspaceEvidence, observationHash, repeatedObservation } from './observations.ts';
 import type { ModelCompletion, ModelToolCall, ModelMessage } from '../../agent/contracts/model.ts';
 import type { Notifications } from '../events/notifications.ts';
 import type { Models } from '../models/model.ts';
 import type { ToolContext, Tools, ToolResult } from '../tools/tool.ts';
 import type { ActivityHistory } from './activity.ts';
-import { conversationContext } from './context.ts';
+import { projectContext, type ProjectionState } from './context.ts';
+import type { RecordStore } from '../storage/record-store.ts';
 import { settledHistory } from './history.ts';
 import { compactToolResult, type ReceiptStore } from './receipts.ts';
 import type {
@@ -55,7 +60,11 @@ export class SessionService implements Sessions {
   private activity: ActivityHistory;
   private events: Notifications;
   private receipts?: ReceiptStore;
+  private usage?: Usage;
+  private projections?: RecordStore<ProjectionState>;
+  private projectionCache = new Map<string, ProjectionState>();
   private active = new Map<string, ActiveSession>();
+  private evidence?: WorkspaceEvidence;
 
   /** Connects the module's own store to public model, tool and notification interfaces. */
   constructor(input: {
@@ -65,6 +74,9 @@ export class SessionService implements Sessions {
     activity: ActivityHistory;
     events: Notifications;
     receipts?: ReceiptStore;
+    usage?: Usage;
+    projections?: RecordStore<ProjectionState>;
+    workspaceState?: (workspace: string) => Promise<string | undefined>;
   }) {
     this.store = input.store;
     this.models = input.models;
@@ -72,6 +84,10 @@ export class SessionService implements Sessions {
     this.activity = input.activity;
     this.events = input.events;
     this.receipts = input.receipts;
+    this.usage = input.usage;
+    this.projections = input.projections;
+    if (input.workspaceState)
+      this.evidence = new WorkspaceEvidence(input.workspaceState);
   }
 
   /** Creates a portable session without dispatching inference. */
@@ -84,6 +100,14 @@ export class SessionService implements Sessions {
 
     const now = new Date().toISOString();
     const source = input.sourceSessionId ? await this.store.load(input.sourceSessionId) : undefined;
+    const copied = source && input.messages === undefined
+      ? await this.models.context({
+          sessionId: source.id,
+          modelId: model.id,
+          providerRevision: model.backend.revision,
+          messages: source.messages,
+        })
+      : input.messages ?? [];
     const session: SessionConversation = {
       id: randomUUID(),
       runId: input.runId,
@@ -92,14 +116,18 @@ export class SessionService implements Sessions {
       modelId: model.id,
       instructions: input.instructions ?? '',
       policy: input.policy,
+      ...(source && input.messages === undefined ? { receiptSources: [...new Set([source.id, ...(source.receiptSources ?? [])])] } : {}),
       context: input.context,
       access: structuredClone(input.access),
       messages: [
         {
           role: 'system' as const,
-          content: sessionInstructions(input),
+          content: sessionInstructions({
+            ...input,
+            context: input.contextInSystem === false ? undefined : input.context,
+          }),
         },
-        ...(input.messages ?? source?.messages ?? [])
+        ...copied
           .filter((message) => message.role !== 'system')
           .map((message) => {
             const { continuation: _private, ...portable } = message as ModelMessage;
@@ -112,6 +140,28 @@ export class SessionService implements Sessions {
       createdAt: now,
       updatedAt: now,
     };
+    const originals = copied.filter((message) => message.role !== 'system');
+    if (source && input.messages === undefined)
+      for (let index = 0; index < originals.length; index++)
+        await this.models.remember({
+          sessionId: session.id,
+          messageId: session.messages[index + 1].id!,
+          modelId: model.id,
+          providerRevision: model.backend.revision,
+          continuation: originals[index].continuation,
+        });
+
+    if (source && input.messages === undefined) {
+      const key = JSON.stringify([model.id, model.backend.revision]);
+      const priorId = `${source.id}:${key}`;
+      const prior = await this.projections?.get(priorId) ?? this.projectionCache.get(priorId);
+      if (prior) {
+        const copiedProjection: ProjectionState = { id: `${session.id}:${key}`, revision: model.backend.revision, tokensPerByte: prior.tokensPerByte, entries: [] };
+        this.projectionCache.set(copiedProjection.id, copiedProjection);
+        await this.projections?.save(copiedProjection);
+      }
+    }
+
     await this.save(session);
     return { ok: true, sessionId: session.id };
   }
@@ -307,11 +357,11 @@ export class SessionService implements Sessions {
         modelId: input.modelId ?? session.modelId,
         status: 'running',
         error: undefined,
+        errorCode: undefined,
         messages: [...repaired, { role: 'user', content: input.input }],
       };
       await this.save(session);
       let requests = 0;
-      const densities = new Map<string, number>();
 
       while (true) {
         controller.signal.throwIfAborted();
@@ -346,7 +396,9 @@ export class SessionService implements Sessions {
           readOnly: input.readOnly,
         });
         const modelKey = JSON.stringify([model.id, model.backend.revision]);
-        const tokensPerByte = densities.get(modelKey) ?? 0.25;
+        const projectionId = `${session.id}:${modelKey}`;
+        const previousProjection = await this.projections?.get(projectionId) ?? this.projectionCache.get(projectionId);
+        const tokensPerByte = previousProjection?.tokensPerByte ?? 0.25;
         const overheadBytes = Buffer.byteLength(JSON.stringify({
           tools: definitions,
           schema: input.schema,
@@ -357,13 +409,20 @@ export class SessionService implements Sessions {
           providerRevision: model.backend.revision,
           messages: session.messages,
         });
-        const messages = conversationContext({
+        const projection = projectContext({
+          id: projectionId,
+          revision: model.backend.revision,
+          previous: previousProjection,
+          headroom: model.contextHeadroom,
           messages: privateMessages,
           contextTokens: model.contextTokens,
           outputTokens: model.outputTokens,
           overheadTokens: Math.ceil(overheadBytes * tokensPerByte),
           tokensPerByte,
         });
+        const { messages } = projection;
+        this.projectionCache.set(projectionId, projection.state);
+        await this.projections?.save(projection.state);
         const requestBytes = Buffer.byteLength(JSON.stringify(messages), 'utf8') + overheadBytes;
         const toolContext: ToolContext = {
           sessionId: session.id,
@@ -376,6 +435,47 @@ export class SessionService implements Sessions {
         };
         let callbacks: Promise<void> = Promise.resolve();
         let response: ModelCompletion;
+        let observedAttempts = false;
+        const createdAt = new Date().toISOString();
+        const pricing = structuredClone(model.pricing);
+        const starts = new Map<number, string>();
+        const recordAttempt = async (attempt: BackendAttempt): Promise<void> => {
+          const startedAt = starts.get(attempt.attempt) ?? createdAt;
+          starts.set(attempt.attempt, startedAt);
+          const row: UsageAttempt = {
+            ...attempt,
+            id: `${requestId}:${attempt.attempt}`,
+            requestId,
+            sessionId: session!.id,
+            runId: session!.runId,
+            modelId: model.id,
+            model: model.model,
+            revision: model.backend.revision,
+            scope: model.backend.usageScope ?? (model.backend.inputUsageScope === 'prompt' ? 'prompt' : 'unknown'),
+            pricing,
+            context: {
+              bytes: requestBytes,
+              historyMessages: session!.messages.length,
+              messages: messages.length,
+              density: tokensPerByte,
+              compacted: projection.compacted,
+              toolsHash: createHash('sha256').update(JSON.stringify(definitions)).digest('hex'),
+              schemaHash: createHash('sha256').update(JSON.stringify(input.schema) ?? '').digest('hex'),
+              prefixHash: createHash('sha256').update(JSON.stringify(messages).slice(0, 16384)).digest('hex'),
+            },
+            createdAt: startedAt,
+            ...(attempt.status !== 'running' ? { finishedAt: new Date().toISOString() } : {}),
+          };
+          await this.usage?.record(row, {
+            inputTokens: Math.max(model.contextTokens, requestBytes + 8192),
+            outputTokens: model.outputTokens,
+            bounded: model.backend.inputUsageScope === 'prompt',
+          });
+        };
+        await recordAttempt({
+          attempt: 0,
+          status: 'running',
+        });
         try {
           response = await model.backend.complete({
             sessionId: session.id,
@@ -403,7 +503,7 @@ export class SessionService implements Sessions {
                   context: toolContext,
                 });
                 session = executed.session;
-                return executed.result;
+                return { ...executed.result, content: executed.session.messages.at(-1)!.content };
               });
               callbacks = operation.then(() => {});
               void callbacks.catch(() => {});
@@ -418,6 +518,13 @@ export class SessionService implements Sessions {
             contextTokens: model.contextTokens,
             signal: controller.signal,
             onProgress() {},
+            onAttempt: async (attempt) => {
+              observedAttempts = true;
+              if (attempt.status === 'running')
+                starts.set(attempt.attempt, new Date().toISOString());
+
+              await recordAttempt(attempt);
+            },
             onRetry: (retry) =>
               this.events.publish({
                 type: 'session.retry',
@@ -436,6 +543,23 @@ export class SessionService implements Sessions {
                 });
             },
           });
+          if (!observedAttempts)
+            await recordAttempt({
+              attempt: 0,
+              status: 'completed',
+              usage: response.usage,
+              timing: response.timing,
+            });
+        } catch (error) {
+          if (!observedAttempts)
+            await recordAttempt({
+              attempt: 0,
+              status: 'failed',
+              errorCode: isProviderFailure(error) ? error.code : undefined,
+              outcome: isProviderFailure(error) ? error.outcome : 'unknown',
+            });
+
+          throw error;
         } finally {
           await callbacks;
         }
@@ -445,8 +569,11 @@ export class SessionService implements Sessions {
         const hasPromptUsage = model.backend.inputUsageScope === 'prompt';
         const canCalibrate = hasInputUsage && hasPromptUsage;
 
-        if (canCalibrate)
-          densities.set(modelKey, Math.max(tokensPerByte, inputTokens / requestBytes));
+        if (canCalibrate) {
+          projection.state.tokensPerByte = Math.max(tokensPerByte, inputTokens / requestBytes);
+          this.projectionCache.set(projectionId, projection.state);
+          await this.projections?.save(projection.state);
+        }
 
         // Correlation IDs are a transport boundary, not an agent policy. Invalid batches
         // cannot be executed or appended as an ambiguous tool exchange.
@@ -579,6 +706,7 @@ export class SessionService implements Sessions {
         ok: false,
         sessionId: session.id,
         error: error instanceof Error ? error.message : String(error),
+        errorCode: isProviderFailure(error) ? error.code : undefined,
       });
     } finally {
       input.signal?.removeEventListener('abort', abort);
@@ -600,12 +728,48 @@ export class SessionService implements Sessions {
       type: 'tool.started',
       data: { call },
     });
-    const result = await this.tools.execute({
+    const effect = this.tools.effect({
       name: call.name,
-      arguments: call.arguments,
-      context,
-      names: context.tools,
     });
+    const before = effect === 'read' ? await this.evidence?.snapshot(context.workspace) : undefined;
+    const end = effect !== 'read' ? this.evidence?.begin(context.workspace) : undefined;
+    let result: ToolResult;
+    try {
+      result = await this.tools.execute({
+        name: call.name,
+        arguments: call.arguments,
+        context,
+        names: context.tools,
+      });
+    } finally { end?.(); }
+    let tree = await this.evidence?.snapshot(context.workspace);
+    if (effect === 'read' && tree !== before)
+      tree = undefined;
+
+    const observation: NonNullable<SessionMessage['observation']> = {
+      effect,
+      inputHash: observationHash([call.name, call.arguments]),
+      resultHash: observationHash(result),
+      tree,
+      isError: !!result.isError,
+      exitCode: result.exitCode,
+    };
+    let repeats = repeatedObservation(session.messages, observation);
+    if (repeats >= 3) {
+      const fresh = await this.evidence?.snapshot(context.workspace, true);
+      if (fresh !== tree) {
+        observation.tree = fresh;
+        repeats = repeatedObservation(session.messages, observation);
+      }
+    }
+
+    observation.repeats = repeats;
+    if (repeats >= 3)
+      this.events.publish({
+        type: 'session.repetition',
+        data: { sessionId: session.id, runId: session.runId, tool: call.name, repeats },
+      });
+
     await this.activity.append({
       sessionId: session.id,
       runId: session.runId,
@@ -636,6 +800,7 @@ export class SessionService implements Sessions {
           content,
           toolCallId: call.id,
           toolName: call.name,
+          observation,
         },
       ],
     };
@@ -665,6 +830,12 @@ export class SessionService implements Sessions {
               previous: session.usage?.cachedInputTokens,
               current: response.usage?.cachedInputTokens,
             }),
+            ...(session.usage?.cacheWriteInputTokens !== undefined || response.usage?.cacheWriteInputTokens !== undefined
+              ? { cacheWriteInputTokens: reportedTokens({
+                  previous: session.usage?.cacheWriteInputTokens,
+                  current: response.usage?.cacheWriteInputTokens,
+                }) }
+              : {}),
           }
         : undefined;
     const { continuation: _continuation, ...message } = response.message;
@@ -679,6 +850,7 @@ export class SessionService implements Sessions {
   }
 
   private async save(session: SessionConversation): Promise<void> {
+    session.messages = session.messages.map((message) => message.id ? message : { ...message, id: randomUUID() });
     const active = this.active.get(session.id);
     const next = {
       ...session,
@@ -725,6 +897,7 @@ export class SessionService implements Sessions {
       status: result.ok ? 'completed' : result.interrupted ? 'interrupted' : 'failed',
       result: result.text,
       error: result.error,
+      errorCode: result.errorCode,
     });
     return result;
   }

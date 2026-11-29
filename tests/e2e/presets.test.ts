@@ -100,6 +100,9 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
   await page.getByLabel('Override instructions', {
     exact: true,
   }).check();
+  await page.getByLabel('Maximum model attempts', {
+    exact: true,
+  }).fill('10');
   await choose({
     page,
     label: 'Automatic team review',
@@ -132,6 +135,9 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
   assert.equal(original.options.instructions, '');
   assert.equal(original.options.review?.enabled, false);
   assert.equal(original.options.modelId, f.modelId);
+  assert.deepEqual(original.options.budget, {
+    maxRequests: 10,
+  });
   assert.equal(original.options.review?.participants?.[0].modelId, f.modelId);
 
   await page.getByRole('button', {
@@ -179,6 +185,9 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
   await expect(page.getByLabel('Instructions override', {
     exact: true,
   })).toHaveValue('');
+  await expect(page.getByLabel('Maximum model attempts', {
+    exact: true,
+  })).toHaveValue('10');
   await expect(page.getByRole('textbox', {
     name: 'Automatic team review',
     exact: true,
@@ -228,6 +237,7 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
   assert.notEqual(first.workspace, f.root);
   assert.deepEqual(first.options, {
     modelId: f.modelId,
+    budget: { maxRequests: 10 },
     instructions: '',
     review: { enabled: false, participants: [{ name: 'Launch-only reviewer', instructions: 'Launch-only focus', modelId: f.modelId }] },
   });
@@ -241,6 +251,26 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
   assert.equal((await f.app.presets.get({
     id: saved.id,
   }))!.options.instructions, 'New saved instructions');
+
+  await page.getByLabel('Maximum model attempts', {
+    exact: true,
+  }).fill('20');
+  await page.getByRole('button', {
+    name: 'New attempt with saved work',
+    exact: true,
+  }).click();
+  await expect.poll(async () => (await f.app.runs.list()).length).toBe(2);
+  const continuation = (await f.app.runs.list())[1];
+  await f.app.runs.wait({
+    id: continuation.id,
+  });
+  assert.equal(continuation.previousRunId, first.id);
+  assert.deepEqual(continuation.options?.budget, {
+    maxRequests: 20,
+  });
+  assert.equal((await f.app.usage.summary({
+    runId: continuation.id,
+  })).budget!.requests, 2);
 
   await navigate({
     page,
@@ -280,8 +310,8 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
     name: 'Start run',
     exact: true,
   }).click();
-  await expect.poll(async () => (await f.app.runs.list()).length).toBe(2);
-  const second = (await f.app.runs.list())[1];
+  await expect.poll(async () => (await f.app.runs.list()).length).toBe(3);
+  const second = (await f.app.runs.list())[2];
   await f.app.runs.wait({
     id: second.id,
   });

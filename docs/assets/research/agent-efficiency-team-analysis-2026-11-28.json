@@ -1,0 +1,427 @@
+{
+  "sessions": [
+    {
+      "role": "main",
+      "status": "failed",
+      "attempts": 7,
+      "reportedAttempts": 6,
+      "usage": {
+        "inputTokens": 24351,
+        "outputTokens": 2220,
+        "cachedInputTokens": 19584
+      },
+      "toolCounts": {
+        "list_files": 3,
+        "read_file": 6,
+        "session_start": 1,
+        "command": 2,
+        "session_wait": 1
+      },
+      "failedTools": 0,
+      "finalReportBytes": 0,
+      "sharedContextBytes": 927,
+      "repeatedTaskInUserMessage": true,
+      "compactions": 0
+    },
+    {
+      "role": "collaborator-1",
+      "status": "completed",
+      "attempts": 6,
+      "reportedAttempts": 6,
+      "usage": {
+        "inputTokens": 34474,
+        "outputTokens": 3750,
+        "cachedInputTokens": 28672
+      },
+      "toolCounts": {
+        "list_files": 1,
+        "read_file": 6,
+        "write_file": 2,
+        "verification_run": 3,
+        "command_read": 1
+      },
+      "failedTools": 1,
+      "finalReportBytes": 2294,
+      "sharedContextBytes": 927,
+      "repeatedTaskInUserMessage": false,
+      "compactions": 0
+    }
+  ],
+  "handoffs": [
+    {
+      "argumentBytes": 3465,
+      "inputBytes": 2854,
+      "facts": 3,
+      "paths": 4
+    }
+  ],
+  "identicalReadRepeats": 7,
+  "crossSessionReadRepeats": 7,
+  "duplicateReadBytes": 2469,
+  "timeline": [
+    {
+      "role": "main",
+      "event": "model.completed",
+      "finish": "tools",
+      "usage": {
+        "inputTokens": 2745,
+        "outputTokens": 80,
+        "cachedInputTokens": 0
+      },
+      "elapsedSeconds": 0.949
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "list_files",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 144,
+      "elapsedSeconds": 1.025
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 146,
+      "elapsedSeconds": 1.067
+    },
+    {
+      "role": "main",
+      "event": "model.completed",
+      "finish": "tools",
+      "usage": {
+        "inputTokens": 2935,
+        "outputTokens": 98,
+        "cachedInputTokens": 2688
+      },
+      "elapsedSeconds": 2.198
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "list_files",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 75,
+      "elapsedSeconds": 2.271
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 397,
+      "elapsedSeconds": 2.316
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "list_files",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 38,
+      "elapsedSeconds": 2.361
+    },
+    {
+      "role": "main",
+      "event": "model.completed",
+      "finish": "tools",
+      "usage": {
+        "inputTokens": 3233,
+        "outputTokens": 70,
+        "cachedInputTokens": 2944
+      },
+      "elapsedSeconds": 3.25
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 683,
+      "elapsedSeconds": 3.313
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 404,
+      "elapsedSeconds": 3.355
+    },
+    {
+      "role": "main",
+      "event": "model.completed",
+      "finish": "tools",
+      "usage": {
+        "inputTokens": 3652,
+        "outputTokens": 1753,
+        "cachedInputTokens": 3200
+      },
+      "elapsedSeconds": 12.9
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "session_start",
+      "isError": false,
+      "outputBytes": 71,
+      "elapsedSeconds": 12.902
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "command",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 123,
+      "elapsedSeconds": 12.976
+    },
+    {
+      "role": "collaborator-1",
+      "event": "model.completed",
+      "finish": "tools",
+      "usage": {
+        "inputTokens": 3397,
+        "outputTokens": 173,
+        "cachedInputTokens": 0
+      },
+      "elapsedSeconds": 14.179
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "list_files",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 144,
+      "elapsedSeconds": 14.254
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 146,
+      "elapsedSeconds": 14.298
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 397,
+      "elapsedSeconds": 14.346
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 683,
+      "elapsedSeconds": 14.391
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 404,
+      "elapsedSeconds": 14.438
+    },
+    {
+      "role": "main",
+      "event": "model.completed",
+      "finish": "tools",
+      "usage": {
+        "inputTokens": 5493,
+        "outputTokens": 77,
+        "cachedInputTokens": 5248
+      },
+      "elapsedSeconds": 15.151
+    },
+    {
+      "role": "collaborator-1",
+      "event": "model.completed",
+      "finish": "tools",
+      "usage": {
+        "inputTokens": 4170,
+        "outputTokens": 307,
+        "cachedInputTokens": 3456
+      },
+      "elapsedSeconds": 16.803
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "write_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 39,
+      "elapsedSeconds": 16.866
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "write_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 37,
+      "elapsedSeconds": 16.912
+    },
+    {
+      "role": "collaborator-1",
+      "event": "model.completed",
+      "finish": "tools",
+      "usage": {
+        "inputTokens": 4523,
+        "outputTokens": 1039,
+        "cachedInputTokens": 4352
+      },
+      "elapsedSeconds": 21.489
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "verification_run",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 248,
+      "elapsedSeconds": 21.648
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "verification_run",
+      "isError": true,
+      "exitCode": 1,
+      "outputBytes": 1268,
+      "elapsedSeconds": 21.8
+    },
+    {
+      "role": "collaborator-1",
+      "event": "model.completed",
+      "finish": "tools",
+      "usage": {
+        "inputTokens": 6139,
+        "outputTokens": 1452,
+        "cachedInputTokens": 5504
+      },
+      "elapsedSeconds": 28.316
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "verification_run",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 243,
+      "elapsedSeconds": 28.454
+    },
+    {
+      "role": "collaborator-1",
+      "event": "model.completed",
+      "finish": "tools",
+      "usage": {
+        "inputTokens": 7697,
+        "outputTokens": 184,
+        "cachedInputTokens": 7552
+      },
+      "elapsedSeconds": 29.774
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 146,
+      "elapsedSeconds": 29.836
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 549,
+      "elapsedSeconds": 29.877
+    },
+    {
+      "role": "collaborator-1",
+      "event": "tool.completed",
+      "tool": "command_read",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 1127,
+      "elapsedSeconds": 29.913
+    },
+    {
+      "role": "collaborator-1",
+      "event": "model.completed",
+      "finish": "stop",
+      "usage": {
+        "inputTokens": 8548,
+        "outputTokens": 595,
+        "cachedInputTokens": 7808
+      },
+      "elapsedSeconds": 33.773
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "session_wait",
+      "isError": false,
+      "outputBytes": 2494,
+      "elapsedSeconds": 33.775
+    },
+    {
+      "role": "main",
+      "event": "model.completed",
+      "finish": "tools",
+      "usage": {
+        "inputTokens": 6293,
+        "outputTokens": 142,
+        "cachedInputTokens": 5504
+      },
+      "elapsedSeconds": 35.031
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 146,
+      "elapsedSeconds": 35.095
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "read_file",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 549,
+      "elapsedSeconds": 35.139
+    },
+    {
+      "role": "main",
+      "event": "tool.completed",
+      "tool": "command",
+      "isError": false,
+      "exitCode": 0,
+      "outputBytes": 259,
+      "elapsedSeconds": 35.205
+    }
+  ]
+}

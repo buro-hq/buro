@@ -1,0 +1,327 @@
+{
+  "measuredAt": "2026-11-29T16:13:23.981Z",
+  "runtimeManifestHash": "87a8693a5c02509b28f8ca6f7d8f2ea6baf2913d1a775aefe8c18994b6cbbaf6",
+  "model": {
+    "transport": "deepseek",
+    "model": "deepseek-flash",
+    "contextTokens": 32768,
+    "outputTokens": 2048
+  },
+  "pricing": {
+    "asOf": "2026-11-29",
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "model": "deepseek-flash",
+    "note": "Pricing revalidated on 29 November. Upper rates are peak rates; estimates use Sunday off-peak rates for this experiment only.",
+    "upperRates": {
+      "inputPerMillion": 0.3,
+      "cachedInputPerMillion": 0.006,
+      "outputPerMillion": 1.2
+    },
+    "estimateRates": {
+      "inputPerMillion": 0.15,
+      "cachedInputPerMillion": 0.003,
+      "outputPerMillion": 0.6
+    }
+  },
+  "applicationBudget": {
+    "maxCostUsd": 0.04,
+    "maxRequests": 24
+  },
+  "allowance": {
+    "budgetUsd": 0.1,
+    "maxPhysicalRequests": 48,
+    "physicalRequests": 42,
+    "allocatedUsdAtUpperRates": 0.05120025600000001,
+    "knownUsdAtUpperRates": 0.05120025600000001,
+    "unknownUsageRequests": 0
+  },
+  "overall": {
+    "planned": 2,
+    "attempted": 2,
+    "completedAndPassed": 1,
+    "filesPassed": 2,
+    "knownEstimatedUsd": 0.025600127999999996,
+    "freshChecks": 1,
+    "reusedChecks": 1
+  },
+  "limitations": [
+    "Two synthetic coding contracts; completed long history is seeded explicitly and is not a naturally accumulated production workload.",
+    "Counterbalanced order does not isolate cache warmth or model randomness.",
+    "No baseline speedup is inferred from this current-runtime matrix.",
+    "Dollar estimates and conservative reservations are not a provider invoice or application-wide spending limit.",
+    "All-attempt medians include capped/failed flows. Successful-cost medians are conditional on success and complete usage; compare completion counts first.",
+    "Identical reads can be justified by safe editing or independent review and are not all avoidable waste."
+  ],
+  "groups": [
+    {
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 1,
+      "planned": 1,
+      "attempted": 1,
+      "completedAndPassed": 1,
+      "filesPassed": 1,
+      "medianRequestsAllAttempts": 18,
+      "medianWallSecondsAllAttempts": 56.217580084,
+      "medianKnownCostAllAttempts": 0.017949125999999996,
+      "medianCostSuccessfulCompleteUsage": 0.017949125999999996,
+      "compactions": 2,
+      "identicalReadRepeats": 4,
+      "reusedChecks": 1
+    },
+    {
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 1,
+      "planned": 1,
+      "attempted": 1,
+      "completedAndPassed": 0,
+      "filesPassed": 1,
+      "medianRequestsAllAttempts": 24,
+      "medianWallSecondsAllAttempts": 65.49117775,
+      "medianKnownCostAllAttempts": 0.0076510020000000005,
+      "compactions": 1,
+      "identicalReadRepeats": 9,
+      "reusedChecks": 0
+    }
+  ],
+  "cases": [
+    {
+      "label": "synthetic-ready-queue-v1-long-team-1",
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 1,
+      "repeat": 1,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 18,
+      "wallSeconds": 56.217580084,
+      "ledger": {
+        "usage": {
+          "inputTokens": 306349,
+          "outputTokens": 7863,
+          "cachedInputTokens": 222592
+        },
+        "attempts": 18,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.017949125999999996,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.04,
+            "maxRequests": 24
+          },
+          "requests": 18,
+          "allocatedCost": 0.017949125999999996,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 11,
+          "reportedAttempts": 11,
+          "usage": {
+            "inputTokens": 264834,
+            "outputTokens": 4640,
+            "cachedInputTokens": 185728
+          },
+          "toolCounts": {
+            "list_files": 2,
+            "read_file": 6,
+            "session_start": 1,
+            "session_wait": 1,
+            "verification_list": 1,
+            "command": 1,
+            "command_read": 1,
+            "verification_run": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1974,
+          "sharedContextBytes": 927,
+          "compactions": 2,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 7,
+          "reportedAttempts": 7,
+          "usage": {
+            "inputTokens": 41515,
+            "outputTokens": 3223,
+            "cachedInputTokens": 36864
+          },
+          "toolCounts": {
+            "read_file": 4,
+            "write_file": 2,
+            "command": 3,
+            "command_read": 1,
+            "verification_run": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 2032,
+          "sharedContextBytes": 927,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 2717,
+          "inputBytes": 1859,
+          "facts": 5,
+          "paths": 4
+        }
+      ],
+      "identicalReadRepeats": 4,
+      "crossSessionReadRepeats": 4,
+      "duplicateReadBytes": 1630,
+      "freshChecks": 1,
+      "reusedChecks": 1
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-1",
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 1,
+      "repeat": 1,
+      "status": "failed",
+      "runError": "The shared model-attempt budget was reached. Saved files, collaborator results and history are preserved.",
+      "passed": false,
+      "verification": {
+        "passed": 10,
+        "total": 10
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 24,
+      "wallSeconds": 65.49117775,
+      "ledger": {
+        "usage": {
+          "inputTokens": 271463,
+          "outputTokens": 8484,
+          "cachedInputTokens": 259584
+        },
+        "attempts": 27,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.0076510020000000005,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.04,
+            "maxRequests": 24
+          },
+          "requests": 24,
+          "allocatedCost": 0.0076510020000000005,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "attempts": 7,
+          "reportedAttempts": 6,
+          "usage": {
+            "inputTokens": 157142,
+            "outputTokens": 1187,
+            "cachedInputTokens": 155008
+          },
+          "toolCounts": {
+            "list_files": 3,
+            "verification_list": 1,
+            "read_file": 5,
+            "session_start": 1,
+            "session_wait": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 1068,
+          "compactions": 1,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "failed",
+          "attempts": 13,
+          "reportedAttempts": 12,
+          "usage": {
+            "inputTokens": 90310,
+            "outputTokens": 4928,
+            "cachedInputTokens": 84736
+          },
+          "toolCounts": {
+            "read_file": 5,
+            "list_files": 1,
+            "write_file": 4,
+            "command": 7,
+            "session_start": 1,
+            "session_wait": 1
+          },
+          "failedTools": 1,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 1068,
+          "compactions": 0,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-2",
+          "status": "failed",
+          "attempts": 7,
+          "reportedAttempts": 6,
+          "usage": {
+            "inputTokens": 24011,
+            "outputTokens": 2369,
+            "cachedInputTokens": 19840
+          },
+          "toolCounts": {
+            "list_files": 2,
+            "verification_list": 1,
+            "read_file": 5,
+            "command_read": 4
+          },
+          "failedTools": 2,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 1068,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 1486,
+          "inputBytes": 1372,
+          "facts": 0,
+          "paths": 5
+        },
+        {
+          "argumentBytes": 1303,
+          "inputBytes": 1273,
+          "facts": 0,
+          "paths": 0
+        }
+      ],
+      "identicalReadRepeats": 9,
+      "crossSessionReadRepeats": 9,
+      "duplicateReadBytes": 3146,
+      "freshChecks": 0,
+      "reusedChecks": 0
+    }
+  ]
+}

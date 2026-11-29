@@ -2,6 +2,7 @@ import path from 'node:path';
 import { AgentService } from '../agents/agent-service.ts';
 import { PresetService } from '../presets/index.ts';
 import { sessionTools } from '../agents/session-tools.ts';
+import { verificationTools, type Verification } from '../commands/verification-tools.ts';
 import { commandTools } from '../commands/command-tools.ts';
 import { SandboxedCommands } from '../commands/sandboxed-commands.ts';
 import { EventBus } from '../events/event-bus.ts';
@@ -16,6 +17,8 @@ import { PreviewService } from '../previews/preview-service.ts';
 import { DeliveryService } from '../deliveries/delivery-service.ts';
 import { GitHubPublisher } from '../deliveries/github-publisher.ts';
 import { previewTools } from '../previews/preview-tools.ts';
+import { UsageService } from '../usage/index.ts';
+import { captureGitTree } from '../repositories/snapshot.ts';
 import { RunService } from '../runs/run-service.ts';
 import { ResultService } from '../results/result-service.ts';
 import { GitChanges } from '../results/git-changes.ts';
@@ -123,13 +126,27 @@ const composeApplication = async (scope: {
   const receipts = storage.records<ToolReceipt>('receipts', {
     indexes: [['sessionId']],
   });
-  const sessions = new SessionService({
+  const usage: UsageService = new UsageService({
+    store: storage.records('usage', {
+      indexes: [['runId'], ['sessionId']],
+    }),
+    runs: { get: (input) => runs.get(input), list: (input) => runs.list(input) },
+    sessions: { list: (input) => sessions.list(input) },
+    events,
+  });
+  const sessions: SessionService = new SessionService({
     store: conversations,
     models,
     tools,
     activity,
     events,
     receipts,
+    usage,
+    projections: storage.records('context-projections'),
+    workspaceState: (workspace) => captureGitTree({
+      workspace,
+      base: 'HEAD',
+    }),
   });
   const workspaces = new GitWorkspaces({
     directory: path.join(input.directory, 'workspaces'),
@@ -139,6 +156,13 @@ const composeApplication = async (scope: {
   });
   for (const tool of [
     ...fileTools({
+      commands,
+      projects,
+    }),
+    ...verificationTools({
+      store: storage.records<Verification>('verifications', {
+        indexes: [['workspace']],
+      }),
       commands,
       projects,
     }),
@@ -154,10 +178,11 @@ const composeApplication = async (scope: {
     }),
     ...receiptTools({
       store: receipts,
+      sessions,
     }),
   ])
     tools.register(tool);
-  const runs = new RunService({
+  const runs: RunService = new RunService({
     store: storage.records('runs'),
     tasks,
     projects,
@@ -222,6 +247,7 @@ const composeApplication = async (scope: {
         () => runs.close(),
         () => sessions.close(),
         () => modelConfigurations.close(),
+        () => models.close(),
         () => deliveries.close(),
         () => previews.close(),
       ],
@@ -241,6 +267,7 @@ const composeApplication = async (scope: {
     results,
     sessions,
     activity,
+    usage,
     settings,
     tools,
     stopWork,

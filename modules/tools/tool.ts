@@ -28,6 +28,8 @@ export interface Tool {
 
 /** Public tool discovery and dispatch, independent of its registry implementation. */
 export interface Tools {
+  /** Host metadata for evidence tracking; discovery does not grant access. */
+  effect(input: { name: string }): Tool['effect'] | undefined;
   /** Registers or replaces a tool. */
   register(tool: Tool): void;
   /** Describes tools available to this invocation. */

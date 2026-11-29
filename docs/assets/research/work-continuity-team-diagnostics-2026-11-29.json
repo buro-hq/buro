@@ -1,0 +1,785 @@
+{
+  "runtimeManifestHash": "00e5990b6f4fdbd401c4e3899454d4a84862d15fe937d51f74c6379a09e2a6ed",
+  "limitations": [
+    "File ownership evidence includes registered file-write tools; shell edits are not assigned to paths by this post-processor.",
+    "Observed recurrence events can occur earlier in a tool batch; feedback-in-request counts only reported model requests whose last source tool result triggered feedback.",
+    "Additional two-helper probes are not pooled into the one-helper comparison."
+  ],
+  "total": {
+    "cases": 18,
+    "assignmentShapeMatched": 18,
+    "recurrenceObservations": 0,
+    "feedbackInReportedRequests": 0,
+    "budgetDenials": 9
+  },
+  "cases": [
+    {
+      "label": "synthetic-ready-queue-v1-short-solo-1",
+      "expectedHelpers": 0,
+      "directHelpers": 0,
+      "totalHelpers": 0,
+      "assignmentShapeMatched": true,
+      "helpers": [],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "coordinator",
+          "path": "src/priority.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/queue.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 6,
+        "allocatedCost": 0.0015503339999999998,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-short-team-1",
+      "expectedHelpers": 1,
+      "directHelpers": 1,
+      "totalHelpers": 1,
+      "assignmentShapeMatched": true,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "completed"
+        }
+      ],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "coordinator",
+          "path": ".tmp_indep_check.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": ".tmp_indep_check.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": ".tmp_indep_check.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/priority.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/queue.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 20,
+        "allocatedCost": 0.007171596,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-team-1",
+      "expectedHelpers": 1,
+      "directHelpers": 1,
+      "totalHelpers": 1,
+      "assignmentShapeMatched": true,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "completed"
+        }
+      ],
+      "flowPassed": false,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "helper-1",
+          "path": "src/priority.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/queue.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 24,
+        "allocatedCost": 0.009530957999999999,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 1
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-solo-1",
+      "expectedHelpers": 0,
+      "directHelpers": 0,
+      "totalHelpers": 0,
+      "assignmentShapeMatched": true,
+      "helpers": [],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "coordinator",
+          "path": "src/priority.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/queue.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 20,
+        "allocatedCost": 0.005884728,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-short-solo-1",
+      "expectedHelpers": 0,
+      "directHelpers": 0,
+      "totalHelpers": 0,
+      "assignmentShapeMatched": true,
+      "helpers": [],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "coordinator",
+          "path": "src/normalize.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/lines.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/quote.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 7,
+        "allocatedCost": 0.00169503,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-short-team-1",
+      "expectedHelpers": 1,
+      "directHelpers": 1,
+      "totalHelpers": 1,
+      "assignmentShapeMatched": true,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "completed"
+        }
+      ],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "helper-1",
+          "path": "src/normalize.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/lines.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/quote.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 18,
+        "allocatedCost": 0.005178924,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-1",
+      "expectedHelpers": 1,
+      "directHelpers": 1,
+      "totalHelpers": 1,
+      "assignmentShapeMatched": true,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "completed"
+        }
+      ],
+      "flowPassed": false,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "helper-1",
+          "path": "src/normalize.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/lines.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/quote.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 24,
+        "allocatedCost": 0.0066358020000000005,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 1
+    },
+    {
+      "label": "synthetic-inventory-v1-long-solo-1",
+      "expectedHelpers": 0,
+      "directHelpers": 0,
+      "totalHelpers": 0,
+      "assignmentShapeMatched": true,
+      "helpers": [],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "coordinator",
+          "path": "src/normalize.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/lines.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/quote.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 18,
+        "allocatedCost": 0.005394461999999999,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-long-solo-2",
+      "expectedHelpers": 0,
+      "directHelpers": 0,
+      "totalHelpers": 0,
+      "assignmentShapeMatched": true,
+      "helpers": [],
+      "flowPassed": false,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "coordinator",
+          "path": "src/normalize.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/lines.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/quote.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 24,
+        "allocatedCost": 0.007115802,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 1
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-2",
+      "expectedHelpers": 1,
+      "directHelpers": 1,
+      "totalHelpers": 1,
+      "assignmentShapeMatched": true,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "completed"
+        }
+      ],
+      "flowPassed": false,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "helper-1",
+          "path": "src/normalize.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/lines.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/quote.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 24,
+        "allocatedCost": 0.006262023,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 1
+    },
+    {
+      "label": "synthetic-inventory-v1-short-team-2",
+      "expectedHelpers": 1,
+      "directHelpers": 1,
+      "totalHelpers": 1,
+      "assignmentShapeMatched": true,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "completed"
+        }
+      ],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "helper-1",
+          "path": "src/normalize.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/lines.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/quote.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 20,
+        "allocatedCost": 0.008036465999999999,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-short-solo-2",
+      "expectedHelpers": 0,
+      "directHelpers": 0,
+      "totalHelpers": 0,
+      "assignmentShapeMatched": true,
+      "helpers": [],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "coordinator",
+          "path": "src/normalize.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/lines.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/quote.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 9,
+        "allocatedCost": 0.002787522,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-solo-2",
+      "expectedHelpers": 0,
+      "directHelpers": 0,
+      "totalHelpers": 0,
+      "assignmentShapeMatched": true,
+      "helpers": [],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "coordinator",
+          "path": "src/priority.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/queue.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 10,
+        "allocatedCost": 0.002382276,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-team-2",
+      "expectedHelpers": 1,
+      "directHelpers": 1,
+      "totalHelpers": 1,
+      "assignmentShapeMatched": true,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "completed"
+        }
+      ],
+      "flowPassed": false,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "helper-1",
+          "path": "src/priority.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/queue.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 24,
+        "allocatedCost": 0.007295742,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 1
+    },
+    {
+      "label": "synthetic-ready-queue-v1-short-team-2",
+      "expectedHelpers": 1,
+      "directHelpers": 1,
+      "totalHelpers": 1,
+      "assignmentShapeMatched": true,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "completed"
+        }
+      ],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "helper-1",
+          "path": "src/priority.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/queue.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 17,
+        "allocatedCost": 0.007267185,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-short-solo-2",
+      "expectedHelpers": 0,
+      "directHelpers": 0,
+      "totalHelpers": 0,
+      "assignmentShapeMatched": true,
+      "helpers": [],
+      "flowPassed": true,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "coordinator",
+          "path": "src/priority.mjs",
+          "isError": false
+        },
+        {
+          "role": "coordinator",
+          "path": "src/queue.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 6,
+        "allocatedCost": 0.0015044339999999998,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-team-two-1",
+      "expectedHelpers": 2,
+      "directHelpers": 2,
+      "totalHelpers": 2,
+      "assignmentShapeMatched": true,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "completed"
+        },
+        {
+          "role": "helper-2",
+          "status": "failed",
+          "errorCode": "WORK_BUDGET_EXHAUSTED"
+        }
+      ],
+      "flowPassed": false,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "helper-1",
+          "path": "src/priority.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-2",
+          "path": "src/queue.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 24,
+        "allocatedCost": 0.007270398,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 2
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-two-1",
+      "expectedHelpers": 2,
+      "directHelpers": 2,
+      "totalHelpers": 2,
+      "assignmentShapeMatched": true,
+      "helpers": [
+        {
+          "role": "helper-1",
+          "status": "completed"
+        },
+        {
+          "role": "helper-2",
+          "status": "failed",
+          "errorCode": "WORK_BUDGET_EXHAUSTED"
+        }
+      ],
+      "flowPassed": false,
+      "filesPassed": true,
+      "recurrenceObservations": 0,
+      "feedbackInReportedRequests": 0,
+      "fileToolWrites": [
+        {
+          "role": "helper-1",
+          "path": "src/normalize.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-1",
+          "path": "src/lines.mjs",
+          "isError": false
+        },
+        {
+          "role": "helper-2",
+          "path": "src/quote.mjs",
+          "isError": false
+        }
+      ],
+      "sharedHelperFileToolPaths": [],
+      "budget": {
+        "limits": {
+          "maxCostUsd": 0.02,
+          "maxRequests": 24
+        },
+        "requests": 24,
+        "allocatedCost": 0.007132644,
+        "heldCost": 0,
+        "unknownCost": false
+      },
+      "budgetDenials": 2
+    }
+  ]
+}

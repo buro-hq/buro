@@ -1,0 +1,452 @@
+{
+  "matrixRuntimeManifestHash": "3ed38f97614dab7bd4a459bb5986109d82baed62dc22c270723dc37fe89ef0aa",
+  "method": "Both selectors use the same saved message prefixes, private continuation and recorded density. Counts include the locally blocked final attempts. This checks retention, not model quality or new cache hits.",
+  "before": {
+    "requests": 256,
+    "requestsAfterTools": 232,
+    "lostLatestExchange": 6,
+    "summarizedLatestExchange": 0,
+    "errors": 0
+  },
+  "after": {
+    "requests": 256,
+    "requestsAfterTools": 232,
+    "lostLatestExchange": 0,
+    "summarizedLatestExchange": 1,
+    "errors": 0
+  },
+  "cases": [
+    {
+      "label": "synthetic-ready-queue-v1-short-solo-1",
+      "role": "main",
+      "before": {
+        "requests": 8,
+        "requestsAfterTools": 7,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 8,
+        "requestsAfterTools": 7,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-ready-queue-v1-short-team-1",
+      "role": "main",
+      "before": {
+        "requests": 11,
+        "requestsAfterTools": 10,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 11,
+        "requestsAfterTools": 10,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-ready-queue-v1-short-team-1",
+      "role": "collaborator",
+      "before": {
+        "requests": 6,
+        "requestsAfterTools": 5,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 6,
+        "requestsAfterTools": 5,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-team-1",
+      "role": "main",
+      "before": {
+        "requests": 19,
+        "requestsAfterTools": 18,
+        "lostLatestExchange": 2,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 19,
+        "requestsAfterTools": 18,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-team-1",
+      "role": "collaborator",
+      "before": {
+        "requests": 6,
+        "requestsAfterTools": 5,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 6,
+        "requestsAfterTools": 5,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-solo-1",
+      "role": "main",
+      "before": {
+        "requests": 25,
+        "requestsAfterTools": 24,
+        "lostLatestExchange": 1,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 25,
+        "requestsAfterTools": 24,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-short-solo-1",
+      "role": "main",
+      "before": {
+        "requests": 13,
+        "requestsAfterTools": 12,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 13,
+        "requestsAfterTools": 12,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-short-team-1",
+      "role": "main",
+      "before": {
+        "requests": 15,
+        "requestsAfterTools": 14,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 15,
+        "requestsAfterTools": 14,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-short-team-1",
+      "role": "collaborator",
+      "before": {
+        "requests": 7,
+        "requestsAfterTools": 6,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 7,
+        "requestsAfterTools": 6,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-1",
+      "role": "main",
+      "before": {
+        "requests": 10,
+        "requestsAfterTools": 9,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 10,
+        "requestsAfterTools": 9,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-1",
+      "role": "collaborator",
+      "before": {
+        "requests": 9,
+        "requestsAfterTools": 8,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 9,
+        "requestsAfterTools": 8,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-1",
+      "role": "collaborator",
+      "before": {
+        "requests": 7,
+        "requestsAfterTools": 6,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 7,
+        "requestsAfterTools": 6,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-long-solo-1",
+      "role": "main",
+      "before": {
+        "requests": 16,
+        "requestsAfterTools": 15,
+        "lostLatestExchange": 1,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 16,
+        "requestsAfterTools": 15,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-long-solo-2",
+      "role": "main",
+      "before": {
+        "requests": 8,
+        "requestsAfterTools": 7,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 8,
+        "requestsAfterTools": 7,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-2",
+      "role": "main",
+      "before": {
+        "requests": 21,
+        "requestsAfterTools": 20,
+        "lostLatestExchange": 1,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 21,
+        "requestsAfterTools": 20,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-2",
+      "role": "collaborator",
+      "before": {
+        "requests": 4,
+        "requestsAfterTools": 3,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 4,
+        "requestsAfterTools": 3,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-short-team-2",
+      "role": "main",
+      "before": {
+        "requests": 9,
+        "requestsAfterTools": 8,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 9,
+        "requestsAfterTools": 8,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-short-team-2",
+      "role": "collaborator",
+      "before": {
+        "requests": 6,
+        "requestsAfterTools": 5,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 6,
+        "requestsAfterTools": 5,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-inventory-v1-short-solo-2",
+      "role": "main",
+      "before": {
+        "requests": 7,
+        "requestsAfterTools": 6,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 7,
+        "requestsAfterTools": 6,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-solo-2",
+      "role": "main",
+      "before": {
+        "requests": 7,
+        "requestsAfterTools": 6,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 7,
+        "requestsAfterTools": 6,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-team-2",
+      "role": "main",
+      "before": {
+        "requests": 17,
+        "requestsAfterTools": 16,
+        "lostLatestExchange": 1,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 17,
+        "requestsAfterTools": 16,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 1,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-team-2",
+      "role": "collaborator",
+      "before": {
+        "requests": 8,
+        "requestsAfterTools": 7,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 8,
+        "requestsAfterTools": 7,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-ready-queue-v1-short-team-2",
+      "role": "main",
+      "before": {
+        "requests": 10,
+        "requestsAfterTools": 9,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 10,
+        "requestsAfterTools": 9,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "synthetic-ready-queue-v1-short-solo-2",
+      "role": "main",
+      "before": {
+        "requests": 7,
+        "requestsAfterTools": 6,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      },
+      "after": {
+        "requests": 7,
+        "requestsAfterTools": 6,
+        "lostLatestExchange": 0,
+        "summarizedLatestExchange": 0,
+        "errors": 0
+      }
+    }
+  ]
+}

@@ -34,7 +34,9 @@ const isValidCapacity = (capacity: number): boolean => {
 export class RequestGate {
   private active = 0;
   private waiting: { grant: () => void; signal: AbortSignal }[] = [];
-  constructor(capacity: number) {
+  private parent?: RequestGate;
+  constructor(capacity: number, parent?: RequestGate) {
+    this.parent = parent;
     if (!isValidCapacity(capacity))
       throw failure(
         'INVALID_PROVIDER_CONFIGURATION',
@@ -96,7 +98,7 @@ export class RequestGate {
       if (signal.aborted)
         throw aborted('not-dispatched');
 
-      return await action();
+      return await (this.parent ? this.parent.run(signal, action) : action());
     } finally {
       this.active--;
       while (this.active < this.capacity && this.waiting.length) {

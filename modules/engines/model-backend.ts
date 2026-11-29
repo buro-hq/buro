@@ -13,6 +13,7 @@ export class ModelBackend implements SessionBackend {
   readonly id: string;
   readonly revision: string;
   readonly inputUsageScope = 'prompt' as const;
+  readonly usageScope = 'prompt' as const;
   private provider: ModelProvider;
   private retries: number;
   private retryDelayMs: number;
@@ -46,17 +47,29 @@ export class ModelBackend implements SessionBackend {
       readOnly: _readOnly,
       executeTool: _executeTool,
       onRetry,
+      onAttempt,
       ...request
     } = input;
     for (let attempt = 0; ; attempt++) {
+      await onAttempt?.({
+        attempt,
+        status: 'running',
+      });
+      let response: ModelCompletion;
       try {
-        return await this.provider.complete({
+        response = await this.provider.complete({
           ...request,
           messages: structuredClone(request.messages),
           tools: structuredClone(request.tools),
           schema: structuredClone(request.schema),
         });
       } catch (error) {
+        await onAttempt?.({
+          attempt,
+          status: 'failed',
+          errorCode: isProviderFailure(error) ? error.code : undefined,
+          outcome: isProviderFailure(error) ? error.outcome : 'unknown',
+        });
         const wasAborted = request.signal.aborted;
         const retriesExhausted = attempt >= this.retries;
         const isTemporaryFailure = isProviderFailure(error) &&
@@ -73,7 +86,15 @@ export class ModelBackend implements SessionBackend {
         await delay(delayMs, undefined, {
           signal: request.signal,
         });
+        continue;
       }
+      await onAttempt?.({
+        attempt,
+        status: 'completed',
+        usage: response.usage,
+        timing: response.timing,
+      });
+      return response;
     }
   }
 }

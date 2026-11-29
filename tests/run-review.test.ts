@@ -62,6 +62,7 @@ const fixture = async (t: { after(callback: () => Promise<void>): void }, option
               onProgress: undefined,
               onEvent: undefined,
               onRetry: undefined,
+              onAttempt: undefined,
             }) as unknown as BackendRequest);
             executorId ??= request.sessionId;
             const value = await fs.readFile(path.join(request.workspace, 'value.txt'), 'utf8');

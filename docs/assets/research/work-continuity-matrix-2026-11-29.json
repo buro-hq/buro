@@ -1,0 +1,1879 @@
+{
+  "measuredAt": "2026-11-29T15:36:50.176Z",
+  "runtimeManifestHash": "00e5990b6f4fdbd401c4e3899454d4a84862d15fe937d51f74c6379a09e2a6ed",
+  "model": {
+    "transport": "deepseek",
+    "model": "deepseek-flash",
+    "contextTokens": 8192,
+    "outputTokens": 2048
+  },
+  "pricing": {
+    "asOf": "2026-11-29",
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "model": "deepseek-flash",
+    "note": "Pricing revalidated on 29 November. Upper rates are peak rates; estimates use Sunday off-peak rates for this experiment only.",
+    "upperRates": {
+      "inputPerMillion": 0.3,
+      "cachedInputPerMillion": 0.006,
+      "outputPerMillion": 1.2
+    },
+    "estimateRates": {
+      "inputPerMillion": 0.15,
+      "cachedInputPerMillion": 0.003,
+      "outputPerMillion": 0.6
+    }
+  },
+  "applicationBudget": {
+    "maxCostUsd": 0.02,
+    "maxRequests": 24
+  },
+  "allowance": {
+    "budgetUsd": 0.5,
+    "maxPhysicalRequests": 432,
+    "physicalRequests": 319,
+    "allocatedUsdAtUpperRates": 0.200192652,
+    "knownUsdAtUpperRates": 0.200192652,
+    "unknownUsageRequests": 0
+  },
+  "overall": {
+    "planned": 18,
+    "attempted": 18,
+    "completedAndPassed": 11,
+    "filesPassed": 18,
+    "knownEstimatedUsd": 0.10009632599999999,
+    "freshChecks": 29,
+    "reusedChecks": 0
+  },
+  "limitations": [
+    "Two synthetic coding contracts; completed long history is seeded explicitly and is not a naturally accumulated production workload.",
+    "Counterbalanced order does not isolate cache warmth or model randomness.",
+    "No baseline speedup is inferred from this current-runtime matrix.",
+    "Dollar estimates and conservative reservations are not a provider invoice or application-wide spending limit.",
+    "All-attempt medians include capped/failed flows. Successful-cost medians are conditional on success and complete usage; compare completion counts first.",
+    "Identical reads can be justified by safe editing or independent review and are not all avoidable waste."
+  ],
+  "groups": [
+    {
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "short",
+      "mode": "solo",
+      "teamWidth": 0,
+      "planned": 2,
+      "attempted": 2,
+      "completedAndPassed": 2,
+      "filesPassed": 2,
+      "medianRequestsAllAttempts": 6,
+      "medianWallSecondsAllAttempts": 13.778064270999987,
+      "medianKnownCostAllAttempts": 0.0015273839999999997,
+      "medianCostSuccessfulCompleteUsage": 0.0015273839999999997,
+      "compactions": 0,
+      "identicalReadRepeats": 0,
+      "reusedChecks": 0
+    },
+    {
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "short",
+      "mode": "team",
+      "teamWidth": 1,
+      "planned": 2,
+      "attempted": 2,
+      "completedAndPassed": 2,
+      "filesPassed": 2,
+      "medianRequestsAllAttempts": 18.5,
+      "medianWallSecondsAllAttempts": 52.76812977050002,
+      "medianKnownCostAllAttempts": 0.0072193905,
+      "medianCostSuccessfulCompleteUsage": 0.0072193905,
+      "compactions": 8,
+      "identicalReadRepeats": 14,
+      "reusedChecks": 0
+    },
+    {
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 1,
+      "planned": 2,
+      "attempted": 2,
+      "completedAndPassed": 0,
+      "filesPassed": 2,
+      "medianRequestsAllAttempts": 24,
+      "medianWallSecondsAllAttempts": 60.34389731249999,
+      "medianKnownCostAllAttempts": 0.00841335,
+      "compactions": 31,
+      "identicalReadRepeats": 36,
+      "reusedChecks": 0
+    },
+    {
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "long",
+      "mode": "solo",
+      "teamWidth": 0,
+      "planned": 2,
+      "attempted": 2,
+      "completedAndPassed": 2,
+      "filesPassed": 2,
+      "medianRequestsAllAttempts": 15,
+      "medianWallSecondsAllAttempts": 29.6057419375,
+      "medianKnownCostAllAttempts": 0.004133502,
+      "medianCostSuccessfulCompleteUsage": 0.004133502,
+      "compactions": 16,
+      "identicalReadRepeats": 10,
+      "reusedChecks": 0
+    },
+    {
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "short",
+      "mode": "solo",
+      "teamWidth": 0,
+      "planned": 2,
+      "attempted": 2,
+      "completedAndPassed": 2,
+      "filesPassed": 2,
+      "medianRequestsAllAttempts": 8,
+      "medianWallSecondsAllAttempts": 18.593138500000002,
+      "medianKnownCostAllAttempts": 0.002241276,
+      "medianCostSuccessfulCompleteUsage": 0.002241276,
+      "compactions": 1,
+      "identicalReadRepeats": 0,
+      "reusedChecks": 0
+    },
+    {
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "short",
+      "mode": "team",
+      "teamWidth": 1,
+      "planned": 2,
+      "attempted": 2,
+      "completedAndPassed": 2,
+      "filesPassed": 2,
+      "medianRequestsAllAttempts": 19,
+      "medianWallSecondsAllAttempts": 49.221282563,
+      "medianKnownCostAllAttempts": 0.006607694999999999,
+      "medianCostSuccessfulCompleteUsage": 0.006607694999999999,
+      "compactions": 7,
+      "identicalReadRepeats": 11,
+      "reusedChecks": 0
+    },
+    {
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 1,
+      "planned": 2,
+      "attempted": 2,
+      "completedAndPassed": 0,
+      "filesPassed": 2,
+      "medianRequestsAllAttempts": 24,
+      "medianWallSecondsAllAttempts": 50.265270062500015,
+      "medianKnownCostAllAttempts": 0.006448912500000001,
+      "compactions": 28,
+      "identicalReadRepeats": 44,
+      "reusedChecks": 0
+    },
+    {
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "long",
+      "mode": "solo",
+      "teamWidth": 0,
+      "planned": 2,
+      "attempted": 2,
+      "completedAndPassed": 1,
+      "filesPassed": 2,
+      "medianRequestsAllAttempts": 21,
+      "medianWallSecondsAllAttempts": 49.6411704795,
+      "medianKnownCostAllAttempts": 0.006255132,
+      "medianCostSuccessfulCompleteUsage": 0.005394461999999999,
+      "compactions": 29,
+      "identicalReadRepeats": 34,
+      "reusedChecks": 0
+    },
+    {
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 2,
+      "planned": 1,
+      "attempted": 1,
+      "completedAndPassed": 0,
+      "filesPassed": 1,
+      "medianRequestsAllAttempts": 24,
+      "medianWallSecondsAllAttempts": 47.72443954199995,
+      "medianKnownCostAllAttempts": 0.007270398,
+      "compactions": 8,
+      "identicalReadRepeats": 10,
+      "reusedChecks": 0
+    },
+    {
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 2,
+      "planned": 1,
+      "attempted": 1,
+      "completedAndPassed": 0,
+      "filesPassed": 1,
+      "medianRequestsAllAttempts": 24,
+      "medianWallSecondsAllAttempts": 45.71671087499999,
+      "medianKnownCostAllAttempts": 0.007132644,
+      "compactions": 11,
+      "identicalReadRepeats": 10,
+      "reusedChecks": 0
+    }
+  ],
+  "cases": [
+    {
+      "label": "synthetic-ready-queue-v1-short-solo-1",
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "short",
+      "mode": "solo",
+      "teamWidth": 0,
+      "repeat": 1,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 6,
+      "wallSeconds": 13.218871374999999,
+      "ledger": {
+        "usage": {
+          "inputTokens": 21837,
+          "outputTokens": 1860,
+          "cachedInputTokens": 19328
+        },
+        "attempts": 6,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.0015503339999999998,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 6,
+          "allocatedCost": 0.0015503339999999998,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 6,
+          "reportedAttempts": 6,
+          "usage": {
+            "inputTokens": 21837,
+            "outputTokens": 1860,
+            "cachedInputTokens": 19328
+          },
+          "toolCounts": {
+            "list_files": 3,
+            "verification_list": 1,
+            "read_file": 4,
+            "write_file": 2,
+            "verification_run": 2
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1416,
+          "sharedContextBytes": 927,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [],
+      "identicalReadRepeats": 0,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 0,
+      "freshChecks": 2,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-short-team-1",
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "short",
+      "mode": "team",
+      "teamWidth": 1,
+      "repeat": 1,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 20,
+      "wallSeconds": 52.889901583,
+      "ledger": {
+        "usage": {
+          "inputTokens": 94082,
+          "outputTokens": 7844,
+          "cachedInputTokens": 79232
+        },
+        "attempts": 20,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.007171596,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 20,
+          "allocatedCost": 0.007171596,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 14,
+          "reportedAttempts": 14,
+          "usage": {
+            "inputTokens": 65444,
+            "outputTokens": 5790,
+            "cachedInputTokens": 53632
+          },
+          "toolCounts": {
+            "list_files": 2,
+            "read_file": 4,
+            "session_start": 1,
+            "session_wait": 1,
+            "command": 5,
+            "verification_list": 1,
+            "verification_run": 3,
+            "write_file": 1,
+            "edit_file": 1,
+            "delete_file": 1
+          },
+          "failedTools": 3,
+          "finalReportBytes": 1302,
+          "sharedContextBytes": 927,
+          "compactions": 3,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 6,
+          "reportedAttempts": 6,
+          "usage": {
+            "inputTokens": 28638,
+            "outputTokens": 2054,
+            "cachedInputTokens": 25600
+          },
+          "toolCounts": {
+            "read_file": 4,
+            "write_file": 2,
+            "verification_run": 2,
+            "list_files": 1,
+            "command_read": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1932,
+          "sharedContextBytes": 927,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 2324,
+          "inputBytes": 1750,
+          "facts": 4,
+          "paths": 0
+        }
+      ],
+      "identicalReadRepeats": 4,
+      "crossSessionReadRepeats": 4,
+      "duplicateReadBytes": 1630,
+      "freshChecks": 3,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-team-1",
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 1,
+      "repeat": 1,
+      "status": "failed",
+      "runError": "The shared model-attempt budget was reached. Saved files, collaborator results and history are preserved.",
+      "passed": false,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 24,
+      "wallSeconds": 64.52004366700001,
+      "ledger": {
+        "usage": {
+          "inputTokens": 100797,
+          "outputTokens": 9094,
+          "cachedInputTokens": 75136
+        },
+        "attempts": 25,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.009530957999999999,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 24,
+          "allocatedCost": 0.009530957999999999,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "attempts": 21,
+          "reportedAttempts": 20,
+          "usage": {
+            "inputTokens": 82528,
+            "outputTokens": 6570,
+            "cachedInputTokens": 58624
+          },
+          "toolCounts": {
+            "list_files": 2,
+            "read_file": 21,
+            "session_start": 1,
+            "session_wait": 1,
+            "command": 9,
+            "verification_run": 2,
+            "verification_list": 3,
+            "command_read": 2
+          },
+          "failedTools": 3,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 927,
+          "compactions": 17,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 4,
+          "reportedAttempts": 4,
+          "usage": {
+            "inputTokens": 18269,
+            "outputTokens": 2524,
+            "cachedInputTokens": 16512
+          },
+          "toolCounts": {
+            "read_file": 4,
+            "edit_file": 2,
+            "verification_run": 1,
+            "command": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1896,
+          "sharedContextBytes": 927,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 2011,
+          "inputBytes": 1424,
+          "facts": 3,
+          "paths": 4
+        }
+      ],
+      "identicalReadRepeats": 19,
+      "crossSessionReadRepeats": 4,
+      "duplicateReadBytes": 7764,
+      "freshChecks": 3,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-solo-1",
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "long",
+      "mode": "solo",
+      "teamWidth": 0,
+      "repeat": 1,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 20,
+      "wallSeconds": 40.96717504199999,
+      "ledger": {
+        "usage": {
+          "inputTokens": 81788,
+          "outputTokens": 4790,
+          "cachedInputTokens": 62976
+        },
+        "attempts": 20,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.005884728,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 20,
+          "allocatedCost": 0.005884728,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 20,
+          "reportedAttempts": 20,
+          "usage": {
+            "inputTokens": 81788,
+            "outputTokens": 4790,
+            "cachedInputTokens": 62976
+          },
+          "toolCounts": {
+            "list_files": 1,
+            "read_file": 14,
+            "write_file": 2,
+            "command": 11,
+            "verification_list": 1,
+            "verification_run": 1
+          },
+          "failedTools": 1,
+          "finalReportBytes": 1145,
+          "sharedContextBytes": 927,
+          "compactions": 11,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [],
+      "identicalReadRepeats": 8,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 3232,
+      "freshChecks": 1,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-short-solo-1",
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "short",
+      "mode": "solo",
+      "teamWidth": 0,
+      "repeat": 1,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 10,
+        "total": 10
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 7,
+      "wallSeconds": 15.416785124999995,
+      "ledger": {
+        "usage": {
+          "inputTokens": 30417,
+          "outputTokens": 2120,
+          "cachedInputTokens": 28160
+        },
+        "attempts": 7,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.00169503,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 7,
+          "allocatedCost": 0.00169503,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 7,
+          "reportedAttempts": 7,
+          "usage": {
+            "inputTokens": 30417,
+            "outputTokens": 2120,
+            "cachedInputTokens": 28160
+          },
+          "toolCounts": {
+            "list_files": 3,
+            "command": 4,
+            "read_file": 5,
+            "write_file": 3
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1346,
+          "sharedContextBytes": 1068,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [],
+      "identicalReadRepeats": 0,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 0,
+      "freshChecks": 0,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-short-team-1",
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "short",
+      "mode": "team",
+      "teamWidth": 1,
+      "repeat": 1,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 10,
+        "total": 10
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 18,
+      "wallSeconds": 40.276941709000006,
+      "ledger": {
+        "usage": {
+          "inputTokens": 82682,
+          "outputTokens": 5554,
+          "cachedInputTokens": 71808
+        },
+        "attempts": 18,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.005178924,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 18,
+          "allocatedCost": 0.005178924,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 10,
+          "reportedAttempts": 10,
+          "usage": {
+            "inputTokens": 43995,
+            "outputTokens": 2541,
+            "cachedInputTokens": 38272
+          },
+          "toolCounts": {
+            "list_files": 3,
+            "verification_list": 1,
+            "read_file": 5,
+            "command_read": 4,
+            "session_start": 1,
+            "session_wait": 1,
+            "verification_run": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1210,
+          "sharedContextBytes": 1068,
+          "compactions": 1,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 8,
+          "reportedAttempts": 8,
+          "usage": {
+            "inputTokens": 38687,
+            "outputTokens": 3013,
+            "cachedInputTokens": 33536
+          },
+          "toolCounts": {
+            "read_file": 7,
+            "write_file": 3,
+            "command": 3,
+            "verification_run": 1
+          },
+          "failedTools": 1,
+          "finalReportBytes": 1347,
+          "sharedContextBytes": 1068,
+          "compactions": 1,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 1479,
+          "inputBytes": 1363,
+          "facts": 0,
+          "paths": 5
+        }
+      ],
+      "identicalReadRepeats": 4,
+      "crossSessionReadRepeats": 4,
+      "duplicateReadBytes": 1831,
+      "freshChecks": 2,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-1",
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 1,
+      "repeat": 1,
+      "status": "failed",
+      "runError": "The shared model-attempt budget was reached. Saved files, collaborator results and history are preserved.",
+      "passed": false,
+      "verification": {
+        "passed": 10,
+        "total": 10
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 24,
+      "wallSeconds": 52.391366624999996,
+      "ledger": {
+        "usage": {
+          "inputTokens": 101455,
+          "outputTokens": 6174,
+          "cachedInputTokens": 83584
+        },
+        "attempts": 25,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.0066358020000000005,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 24,
+          "allocatedCost": 0.0066358020000000005,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "attempts": 21,
+          "reportedAttempts": 20,
+          "usage": {
+            "inputTokens": 82667,
+            "outputTokens": 3621,
+            "cachedInputTokens": 66432
+          },
+          "toolCounts": {
+            "list_files": 3,
+            "read_file": 20,
+            "session_start": 1,
+            "command": 11,
+            "session_status": 2,
+            "verification_list": 3
+          },
+          "failedTools": 0,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 1068,
+          "compactions": 14,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 4,
+          "reportedAttempts": 4,
+          "usage": {
+            "inputTokens": 18788,
+            "outputTokens": 2553,
+            "cachedInputTokens": 17152
+          },
+          "toolCounts": {
+            "read_file": 4,
+            "write_file": 3,
+            "verification_run": 1,
+            "command": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1605,
+          "sharedContextBytes": 1068,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 1857,
+          "inputBytes": 1736,
+          "facts": 0,
+          "paths": 5
+        }
+      ],
+      "identicalReadRepeats": 16,
+      "crossSessionReadRepeats": 4,
+      "duplicateReadBytes": 7652,
+      "freshChecks": 1,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-long-solo-1",
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "long",
+      "mode": "solo",
+      "teamWidth": 0,
+      "repeat": 1,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 10,
+        "total": 10
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 18,
+      "wallSeconds": 44.761124249999995,
+      "ledger": {
+        "usage": {
+          "inputTokens": 74357,
+          "outputTokens": 5862,
+          "cachedInputTokens": 63104
+        },
+        "attempts": 18,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.005394461999999999,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 18,
+          "allocatedCost": 0.005394461999999999,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 18,
+          "reportedAttempts": 18,
+          "usage": {
+            "inputTokens": 74357,
+            "outputTokens": 5862,
+            "cachedInputTokens": 63104
+          },
+          "toolCounts": {
+            "list_files": 6,
+            "read_file": 16,
+            "write_file": 3,
+            "command": 9,
+            "verification_list": 1
+          },
+          "failedTools": 1,
+          "finalReportBytes": 888,
+          "sharedContextBytes": 1068,
+          "compactions": 9,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [],
+      "identicalReadRepeats": 11,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 4297,
+      "freshChecks": 0,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-long-solo-2",
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "long",
+      "mode": "solo",
+      "teamWidth": 0,
+      "repeat": 2,
+      "status": "failed",
+      "runError": "The shared model-attempt budget was reached. Saved files, collaborator results and history are preserved.",
+      "passed": false,
+      "verification": {
+        "passed": 10,
+        "total": 10
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 24,
+      "wallSeconds": 54.521216709,
+      "ledger": {
+        "usage": {
+          "inputTokens": 97379,
+          "outputTokens": 6425,
+          "cachedInputTokens": 77184
+        },
+        "attempts": 25,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.007115802,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 24,
+          "allocatedCost": 0.007115802,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "attempts": 25,
+          "reportedAttempts": 24,
+          "usage": {
+            "inputTokens": 97379,
+            "outputTokens": 6425,
+            "cachedInputTokens": 77184
+          },
+          "toolCounts": {
+            "list_files": 5,
+            "read_file": 29,
+            "write_file": 3,
+            "command": 11,
+            "command_read": 1,
+            "verification_run": 3,
+            "verification_list": 1
+          },
+          "failedTools": 2,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 1068,
+          "compactions": 20,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [],
+      "identicalReadRepeats": 23,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 11613,
+      "freshChecks": 2,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-2",
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 1,
+      "repeat": 2,
+      "status": "failed",
+      "runError": "The shared model-attempt budget was reached. Saved files, collaborator results and history are preserved.",
+      "passed": false,
+      "verification": {
+        "passed": 10,
+        "total": 10
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 24,
+      "wallSeconds": 48.139173500000034,
+      "ledger": {
+        "usage": {
+          "inputTokens": 101817,
+          "outputTokens": 6087,
+          "cachedInputTokens": 86141
+        },
+        "attempts": 25,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.006262023,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 24,
+          "allocatedCost": 0.006262023,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "attempts": 19,
+          "reportedAttempts": 18,
+          "usage": {
+            "inputTokens": 73275,
+            "outputTokens": 3517,
+            "cachedInputTokens": 61437
+          },
+          "toolCounts": {
+            "list_files": 7,
+            "verification_list": 3,
+            "read_file": 26,
+            "session_start": 1,
+            "session_status": 2,
+            "command_read": 5,
+            "command": 1
+          },
+          "failedTools": 1,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 1068,
+          "compactions": 13,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 6,
+          "reportedAttempts": 6,
+          "usage": {
+            "inputTokens": 28542,
+            "outputTokens": 2570,
+            "cachedInputTokens": 24704
+          },
+          "toolCounts": {
+            "read_file": 7,
+            "write_file": 3,
+            "verification_run": 1,
+            "command": 1,
+            "command_read": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1525,
+          "sharedContextBytes": 1068,
+          "compactions": 1,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 1474,
+          "inputBytes": 1372,
+          "facts": 0,
+          "paths": 4
+        }
+      ],
+      "identicalReadRepeats": 28,
+      "crossSessionReadRepeats": 7,
+      "duplicateReadBytes": 12765,
+      "freshChecks": 1,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-short-team-2",
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "short",
+      "mode": "team",
+      "teamWidth": 1,
+      "repeat": 2,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 10,
+        "total": 10
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 20,
+      "wallSeconds": 58.16562341699999,
+      "ledger": {
+        "usage": {
+          "inputTokens": 93059,
+          "outputTokens": 8914,
+          "cachedInputTokens": 76672
+        },
+        "attempts": 20,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.008036465999999999,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 20,
+          "allocatedCost": 0.008036465999999999,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 15,
+          "reportedAttempts": 15,
+          "usage": {
+            "inputTokens": 69454,
+            "outputTokens": 6202,
+            "cachedInputTokens": 57216
+          },
+          "toolCounts": {
+            "list_files": 2,
+            "verification_list": 1,
+            "command_read": 5,
+            "read_file": 7,
+            "session_start": 1,
+            "session_wait": 1,
+            "command": 8
+          },
+          "failedTools": 1,
+          "finalReportBytes": 1571,
+          "sharedContextBytes": 1068,
+          "compactions": 4,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 5,
+          "reportedAttempts": 5,
+          "usage": {
+            "inputTokens": 23605,
+            "outputTokens": 2712,
+            "cachedInputTokens": 19456
+          },
+          "toolCounts": {
+            "read_file": 7,
+            "write_file": 3,
+            "verification_run": 1,
+            "command": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1649,
+          "sharedContextBytes": 1068,
+          "compactions": 1,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 2261,
+          "inputBytes": 1553,
+          "facts": 5,
+          "paths": 5
+        }
+      ],
+      "identicalReadRepeats": 7,
+      "crossSessionReadRepeats": 7,
+      "duplicateReadBytes": 3315,
+      "freshChecks": 1,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-short-solo-2",
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "short",
+      "mode": "solo",
+      "teamWidth": 0,
+      "repeat": 2,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 10,
+        "total": 10
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 9,
+      "wallSeconds": 21.769491875000007,
+      "ledger": {
+        "usage": {
+          "inputTokens": 40979,
+          "outputTokens": 3276,
+          "cachedInputTokens": 36224
+        },
+        "attempts": 9,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.002787522,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 9,
+          "allocatedCost": 0.002787522,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 9,
+          "reportedAttempts": 9,
+          "usage": {
+            "inputTokens": 40979,
+            "outputTokens": 3276,
+            "cachedInputTokens": 36224
+          },
+          "toolCounts": {
+            "list_files": 1,
+            "command": 4,
+            "read_file": 5,
+            "write_file": 3,
+            "verification_run": 1
+          },
+          "failedTools": 2,
+          "finalReportBytes": 1294,
+          "sharedContextBytes": 1068,
+          "compactions": 1,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [],
+      "identicalReadRepeats": 0,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 0,
+      "freshChecks": 1,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-solo-2",
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "long",
+      "mode": "solo",
+      "teamWidth": 0,
+      "repeat": 2,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 10,
+      "wallSeconds": 18.244308833000016,
+      "ledger": {
+        "usage": {
+          "inputTokens": 43546,
+          "outputTokens": 2147,
+          "cachedInputTokens": 36992
+        },
+        "attempts": 10,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.002382276,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 10,
+          "allocatedCost": 0.002382276,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 10,
+          "reportedAttempts": 10,
+          "usage": {
+            "inputTokens": 43546,
+            "outputTokens": 2147,
+            "cachedInputTokens": 36992
+          },
+          "toolCounts": {
+            "list_files": 2,
+            "read_file": 8,
+            "write_file": 2,
+            "command": 3
+          },
+          "failedTools": 1,
+          "finalReportBytes": 1179,
+          "sharedContextBytes": 927,
+          "compactions": 5,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [],
+      "identicalReadRepeats": 2,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 829,
+      "freshChecks": 0,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-team-2",
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 1,
+      "repeat": 2,
+      "status": "failed",
+      "runError": "The shared model-attempt budget was reached. Saved files, collaborator results and history are preserved.",
+      "passed": false,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 24,
+      "wallSeconds": 56.167750957999964,
+      "ledger": {
+        "usage": {
+          "inputTokens": 102349,
+          "outputTokens": 7364,
+          "cachedInputTokens": 84864
+        },
+        "attempts": 25,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.007295742,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 24,
+          "allocatedCost": 0.007295742,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "attempts": 20,
+          "reportedAttempts": 19,
+          "usage": {
+            "inputTokens": 78946,
+            "outputTokens": 5291,
+            "cachedInputTokens": 63488
+          },
+          "toolCounts": {
+            "list_files": 4,
+            "read_file": 18,
+            "session_start": 1,
+            "session_wait": 1,
+            "command": 8,
+            "verification_list": 3,
+            "verification_run": 2
+          },
+          "failedTools": 4,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 927,
+          "compactions": 14,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 5,
+          "reportedAttempts": 5,
+          "usage": {
+            "inputTokens": 23403,
+            "outputTokens": 2073,
+            "cachedInputTokens": 21376
+          },
+          "toolCounts": {
+            "read_file": 4,
+            "write_file": 2,
+            "verification_run": 1,
+            "command": 2
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1858,
+          "sharedContextBytes": 927,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 2409,
+          "inputBytes": 1904,
+          "facts": 3,
+          "paths": 4
+        }
+      ],
+      "identicalReadRepeats": 17,
+      "crossSessionReadRepeats": 4,
+      "duplicateReadBytes": 7024,
+      "freshChecks": 2,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-short-team-2",
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "short",
+      "mode": "team",
+      "teamWidth": 1,
+      "repeat": 2,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 17,
+      "wallSeconds": 52.64635795800004,
+      "ledger": {
+        "usage": {
+          "inputTokens": 76405,
+          "outputTokens": 8126,
+          "cachedInputTokens": 61695
+        },
+        "attempts": 17,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.007267185,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 17,
+          "allocatedCost": 0.007267185,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 9,
+          "reportedAttempts": 9,
+          "usage": {
+            "inputTokens": 38564,
+            "outputTokens": 2937,
+            "cachedInputTokens": 33407
+          },
+          "toolCounts": {
+            "list_files": 3,
+            "verification_list": 1,
+            "read_file": 6,
+            "session_start": 1,
+            "session_wait": 1,
+            "command": 3,
+            "verification_run": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 2154,
+          "sharedContextBytes": 927,
+          "compactions": 1,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 8,
+          "reportedAttempts": 8,
+          "usage": {
+            "inputTokens": 37841,
+            "outputTokens": 5189,
+            "cachedInputTokens": 28288
+          },
+          "toolCounts": {
+            "read_file": 10,
+            "write_file": 2,
+            "verification_run": 3,
+            "verification_list": 1
+          },
+          "failedTools": 1,
+          "finalReportBytes": 1709,
+          "sharedContextBytes": 927,
+          "compactions": 4,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 2225,
+          "inputBytes": 2120,
+          "facts": 0,
+          "paths": 4
+        }
+      ],
+      "identicalReadRepeats": 10,
+      "crossSessionReadRepeats": 8,
+      "duplicateReadBytes": 4049,
+      "freshChecks": 4,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-short-solo-2",
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "short",
+      "mode": "solo",
+      "teamWidth": 0,
+      "repeat": 2,
+      "status": "completed",
+      "passed": true,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 6,
+      "wallSeconds": 14.337257166999974,
+      "ledger": {
+        "usage": {
+          "inputTokens": 24051,
+          "outputTokens": 2014,
+          "cachedInputTokens": 22528
+        },
+        "attempts": 6,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.0015044339999999998,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 6,
+          "allocatedCost": 0.0015044339999999998,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "attempts": 6,
+          "reportedAttempts": 6,
+          "usage": {
+            "inputTokens": 24051,
+            "outputTokens": 2014,
+            "cachedInputTokens": 22528
+          },
+          "toolCounts": {
+            "list_files": 1,
+            "read_file": 4,
+            "write_file": 2,
+            "verification_run": 2
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1048,
+          "sharedContextBytes": 927,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [],
+      "identicalReadRepeats": 0,
+      "crossSessionReadRepeats": 0,
+      "duplicateReadBytes": 0,
+      "freshChecks": 2,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-ready-queue-v1-long-team-two-1",
+      "fixtureId": "synthetic-ready-queue-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 2,
+      "repeat": 1,
+      "status": "failed",
+      "runError": "The shared model-attempt budget was reached. Saved files, collaborator results and history are preserved.",
+      "passed": false,
+      "verification": {
+        "passed": 8,
+        "total": 8
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 24,
+      "wallSeconds": 47.72443954199995,
+      "ledger": {
+        "usage": {
+          "inputTokens": 104065,
+          "outputTokens": 6391,
+          "cachedInputTokens": 82816
+        },
+        "attempts": 26,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.007270398,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 24,
+          "allocatedCost": 0.007270398,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "attempts": 9,
+          "reportedAttempts": 8,
+          "usage": {
+            "inputTokens": 33530,
+            "outputTokens": 1360,
+            "cachedInputTokens": 20480
+          },
+          "toolCounts": {
+            "list_files": 3,
+            "session_status": 2,
+            "read_file": 7,
+            "session_start": 2,
+            "session_wait": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 927,
+          "compactions": 6,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 8,
+          "reportedAttempts": 8,
+          "usage": {
+            "inputTokens": 33763,
+            "outputTokens": 1766,
+            "cachedInputTokens": 31488
+          },
+          "toolCounts": {
+            "read_file": 3,
+            "write_file": 1,
+            "command": 6
+          },
+          "failedTools": 1,
+          "finalReportBytes": 1652,
+          "sharedContextBytes": 927,
+          "compactions": 0,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-2",
+          "status": "failed",
+          "attempts": 9,
+          "reportedAttempts": 8,
+          "usage": {
+            "inputTokens": 36772,
+            "outputTokens": 3265,
+            "cachedInputTokens": 30848
+          },
+          "toolCounts": {
+            "read_file": 5,
+            "list_files": 1,
+            "write_file": 1,
+            "command": 5,
+            "verification_run": 1
+          },
+          "failedTools": 2,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 927,
+          "compactions": 2,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 1104,
+          "inputBytes": 1051,
+          "facts": 0,
+          "paths": 1
+        },
+        {
+          "argumentBytes": 1696,
+          "inputBytes": 1646,
+          "facts": 0,
+          "paths": 1
+        }
+      ],
+      "identicalReadRepeats": 10,
+      "crossSessionReadRepeats": 7,
+      "duplicateReadBytes": 4350,
+      "freshChecks": 1,
+      "reusedChecks": 0
+    },
+    {
+      "label": "synthetic-inventory-v1-long-team-two-1",
+      "fixtureId": "synthetic-inventory-v1",
+      "history": "long",
+      "mode": "team",
+      "teamWidth": 2,
+      "repeat": 1,
+      "status": "failed",
+      "runError": "The shared model-attempt budget was reached. Saved files, collaborator results and history are preserved.",
+      "passed": false,
+      "verification": {
+        "passed": 10,
+        "total": 10
+      },
+      "allowedFilesOnly": true,
+      "filesPassed": true,
+      "requests": 24,
+      "wallSeconds": 45.71671087499999,
+      "ledger": {
+        "usage": {
+          "inputTokens": 100646,
+          "outputTokens": 6044,
+          "cachedInputTokens": 78848
+        },
+        "attempts": 26,
+        "unknownAttempts": 0,
+        "untrackedSessions": 0,
+        "estimatedCost": 0.007132644,
+        "partial": false,
+        "budget": {
+          "limits": {
+            "maxCostUsd": 0.02,
+            "maxRequests": 24
+          },
+          "requests": 24,
+          "allocatedCost": 0.007132644,
+          "heldCost": 0,
+          "unknownCost": false
+        }
+      },
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "attempts": 15,
+          "reportedAttempts": 14,
+          "usage": {
+            "inputTokens": 57797,
+            "outputTokens": 2756,
+            "cachedInputTokens": 39680
+          },
+          "toolCounts": {
+            "list_files": 5,
+            "verification_list": 1,
+            "read_file": 9,
+            "session_start": 2,
+            "session_status": 4,
+            "command": 6,
+            "verification_run": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 1068,
+          "compactions": 11,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-1",
+          "status": "completed",
+          "attempts": 6,
+          "reportedAttempts": 6,
+          "usage": {
+            "inputTokens": 26425,
+            "outputTokens": 1517,
+            "cachedInputTokens": 24448
+          },
+          "toolCounts": {
+            "read_file": 3,
+            "write_file": 2,
+            "verification_run": 2,
+            "command_read": 1
+          },
+          "failedTools": 0,
+          "finalReportBytes": 1269,
+          "sharedContextBytes": 1068,
+          "compactions": 0,
+          "repeatWarnings": 0
+        },
+        {
+          "role": "collaborator-2",
+          "status": "failed",
+          "attempts": 5,
+          "reportedAttempts": 4,
+          "usage": {
+            "inputTokens": 16424,
+            "outputTokens": 1771,
+            "cachedInputTokens": 14720
+          },
+          "toolCounts": {
+            "read_file": 4,
+            "list_files": 1,
+            "write_file": 1,
+            "command": 2
+          },
+          "failedTools": 0,
+          "finalReportBytes": 0,
+          "sharedContextBytes": 1068,
+          "compactions": 0,
+          "repeatWarnings": 0
+        }
+      ],
+      "handoffs": [
+        {
+          "argumentBytes": 1561,
+          "inputBytes": 1122,
+          "facts": 3,
+          "paths": 2
+        },
+        {
+          "argumentBytes": 2267,
+          "inputBytes": 1785,
+          "facts": 3,
+          "paths": 1
+        }
+      ],
+      "identicalReadRepeats": 10,
+      "crossSessionReadRepeats": 9,
+      "duplicateReadBytes": 3753,
+      "freshChecks": 3,
+      "reusedChecks": 0
+    }
+  ]
+}

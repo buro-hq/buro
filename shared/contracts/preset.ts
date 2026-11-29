@@ -1,10 +1,17 @@
 import type { ReviewSettings } from './review.ts';
 
+/** Absolute shared allowances, including collaborators, retries and linked successor runs. */
+export interface WorkBudget {
+  maxRequests?: number;
+  maxCostUsd?: number;
+}
+
 /** Optional launch overrides. Omission inherits application defaults; empty instructions override them. */
 export interface LaunchOptions {
   modelId?: string;
   instructions?: string;
   review?: ReviewSettings;
+  budget?: WorkBudget;
 }
 
 /** Reusable launch data, copied into a run rather than referenced by it. */

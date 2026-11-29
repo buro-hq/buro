@@ -1,0 +1,16 @@
+{
+  "asOf": "2026-11-29",
+  "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "model": "deepseek-flash",
+  "note": "Pricing revalidated on 29 November. Upper rates are peak rates; estimates use Sunday off-peak rates for this experiment only.",
+  "upperRates": {
+    "inputPerMillion": 0.3,
+    "cachedInputPerMillion": 0.006,
+    "outputPerMillion": 1.2
+  },
+  "estimateRates": {
+    "inputPerMillion": 0.15,
+    "cachedInputPerMillion": 0.003,
+    "outputPerMillion": 0.6
+  }
+}

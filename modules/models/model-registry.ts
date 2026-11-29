@@ -6,6 +6,7 @@ import type { AdapterState, Model, ModelInfo, Models } from './model.ts';
 export class ModelRegistry implements Models {
   private models = new Map<string, Model>();
   private defaultId?: string;
+  private backends = new Set<Model['backend']>();
   private adapterState?: RecordStore<AdapterState>;
 
   /** Optionally persists private provider continuation separately from public history. */
@@ -66,9 +67,17 @@ export class ModelRegistry implements Models {
       model: modelId,
       contextTokens,
       outputTokens,
+      pricing,
+      contextHeadroom,
     } = input;
-    const model: Model = { id, name, backend, model: modelId, contextTokens, outputTokens };
+    const model: Model = { id, name, backend, model: modelId, contextTokens, outputTokens, pricing: structuredClone(pricing), contextHeadroom };
+    const previous = this.models.get(model.id)?.backend;
+    backend.activate?.();
+    if (previous !== backend)
+      previous?.retire?.();
+
     this.models.set(model.id, model);
+    this.backends.add(backend);
     if (!this.defaultId || selected)
       this.defaultId = model.id;
   }
@@ -107,8 +116,15 @@ export class ModelRegistry implements Models {
 
   /** Removes a transport and selects another default when needed. */
   remove(input: { id: string }): void {
+    this.models.get(input.id)?.backend.retire?.();
     this.models.delete(input.id);
     if (this.defaultId === input.id)
       this.defaultId = this.models.keys().next().value;
+  }
+
+  /** Includes replaced adapters that may have owned an active or cached controller. */
+  async close(): Promise<void> {
+    await Promise.all([...this.backends].map((backend) => backend.close?.()));
+    this.backends.clear();
   }
 }

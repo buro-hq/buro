@@ -11,8 +11,8 @@ export const commandTools = (input: { commands: Commands; projects: Projects }):
       definition: {
         name: readOnly ? 'command_read' : 'command',
         description: readOnly
-          ? 'Run a read-only shell command in the workspace. Writes are blocked by the OS sandbox.'
-          : 'Run a shell command in the workspace, including builds and tests. A nonzero exit returns output without ending the task.',
+          ? 'Run a read-only SHELL command. Supply command, not path/line/count. For reading a file use read_file. Workspace writes are blocked by the OS sandbox. Use $TMPDIR for scratch files; do not assume /tmp is writable.'
+          : 'Run a shell command in the current workspace, including builds and tests. Use $TMPDIR for scratch files; do not assume /tmp or guessed absolute paths are writable. A nonzero exit returns output without ending the task.',
         parameters: {
           type: 'object',
           properties: {
@@ -26,6 +26,9 @@ export const commandTools = (input: { commands: Commands; projects: Projects }):
       },
       async execute({ arguments: value, context }) {
         const args = objectArguments(value);
+        if (args.command === undefined && args.path !== undefined)
+          throw new ToolFailure('This tool runs shell commands. Use read_file with path, line and count to read a file.');
+
         const command = textArgument({
           arguments: args,
           name: 'command',

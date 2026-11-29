@@ -1,3 +1,4 @@
+import type { ModelPricing } from '#shared/contracts';
 import type { ModelMessage } from '../../agent/contracts/model.ts';
 import type { SessionBackend } from '../engines/backend.ts';
 
@@ -19,6 +20,8 @@ export interface Model {
   model: string;
   contextTokens: number;
   outputTokens: number;
+  pricing?: ModelPricing;
+  contextHeadroom?: number;
 }
 
 /** Public metadata without transports or credential resolvers. */

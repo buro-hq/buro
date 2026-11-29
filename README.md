@@ -59,11 +59,15 @@ npm run check:ui
 
 EditorConfig sets two-space indentation and LF line endings. ESLint Stylistic formats TS/JS/TSX; Prettier formats the other supported text files. `npm run format` changes formatting only, `npm run fix` also applies available lint fixes, and `npm run check` checks lint, formatting and types. GitHub Actions runs these checks and the formatter regression tests.
 
-`npm test` keeps native failure details, diagnostics, skipped tests and totals while omitting successful test listings. `npm run test:verbose` lists every test. Both commands discover all root and nested test suites and retain Node's exit status.
+`npm test` keeps native failure details, diagnostics, skipped tests and totals while omitting successful test listings. `npm run test:verbose` lists every test. Both commands cover root and integration suites and retain Node's exit status. `npm run test:e2e` runs all browser and launcher scenarios separately.
 
 VS Code workspace settings apply ESLint fixes on save for source code and Prettier for the other formats. Install the recommended extensions when prompted. The 100-column ruler is a guide: source formatting preserves deliberate line breaks and logical groups. See [code style](docs/CODE-STYLE.md) for the selected conventions and automatic checks.
 
 The test suite covers portable model streams, thinking and tool calls, feature persistence, cancellation, real Git workspaces, OS process isolation, publication to a local test remote, and browser interactions. These checks do not make live model calls or publish real PRs.
+
+The [agent efficiency checkpoint](docs/AGENT-EFFICIENCY-IMPLEMENTATION-2026-11-28.md) documents stable context, usage accounting, shared verification and native process reuse.
+The [follow-up](docs/AGENT-EFFICIENCY-FOLLOWUP-2026-11-28.md) examines actual team overhead, compaction regressions and repeated solo/team measurements.
+The [shared-budget and continuity checkpoint](docs/WORK-CONTINUITY-2026-11-29.md) covers application admission limits, team recovery, saved progress and repeated observations.
 
 See [architecture, diagrams and comparisons](ARCHITECTURE.md), [model connections](docs/MODELS.md) and the [refactor checkpoint](docs/ARCHITECTURE-REFACTOR-2026-11-25.md). Earlier designs and workflow tests belong to the archived implementation; historical documents are under [docs/archive](docs/archive/README.md).
 

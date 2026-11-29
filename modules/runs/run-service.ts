@@ -9,6 +9,7 @@ import type { Materials } from '../materials/material.ts';
 import type { Run, RunStore, RunOptions, RunResult, Runs } from './run.ts';
 import { reviewRun } from './review.ts';
 import type { ActivityHistory } from '../sessions/activity.ts';
+import { validBudget } from '../usage/budget.ts';
 
 /** A run is one isolated attempt. Sessions own their tool loop and report their own result. */
 export class RunService implements Runs {
@@ -97,6 +98,9 @@ export class RunService implements Runs {
     controller: AbortController,
   ): Promise<RunResult> {
     input = structuredClone(input);
+    if (!validBudget(input.options?.budget))
+      return { ok: false, error: 'Budget limits must be positive finite USD and positive integer model attempts.' };
+
     const previous = input.previousRunId ? await this.store.get(input.previousRunId) : undefined;
     if (input.previousRunId && (!previous || previous.taskId !== input.taskId))
       return { ok: false, error: 'The earlier attempt does not belong to this task.' };
@@ -137,6 +141,14 @@ export class RunService implements Runs {
       taskId: task.id,
     });
     const id = randomUUID();
+    let budgetRootId: string = id;
+    const visited = new Set<string>();
+    for (let ancestor = previous; ancestor && !visited.has(ancestor.id); ancestor = ancestor.previousRunId ? await this.store.get(ancestor.previousRunId) : undefined) {
+      visited.add(ancestor.id);
+      budgetRootId = ancestor.budgetRootId ?? ancestor.id;
+      if (ancestor.budgetRootId)
+        break;
+    }
     controller.signal.throwIfAborted();
     const prompt = [
       task.title,
@@ -155,6 +167,7 @@ export class RunService implements Runs {
     const created = await this.sessions.create({
       runId: id,
       context: prompt,
+      contextInSystem: false,
       modelId: input.options?.modelId ?? history?.modelId ?? settings.defaultModelId,
       policy: settings.instructions,
       instructions: input.options?.instructions,
@@ -201,6 +214,7 @@ export class RunService implements Runs {
       status: 'running',
       createdAt: new Date().toISOString(),
       previousRunId: previous?.id,
+      budgetRootId,
       options: structuredClone(input.options ?? {}),
       ...(review.enabled
         ? { review: { configuration: structuredClone(review), status: 'pending', reports: [] } }

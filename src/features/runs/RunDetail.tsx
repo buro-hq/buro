@@ -1,7 +1,8 @@
 import { Badge, Button, Group, Paper, Select, Stack, Tabs, Text } from '@mantine/core';
 import { useState, type ReactElement } from 'react';
 import type { ChangedFile } from '../../../modules/results/result.ts';
-import type { ModelConfigurationView, ModelPricing } from '../../../modules/models/model-configuration.ts';
+import type { UsageSummary as ReportedUsage, WorkBudget } from '#shared/contracts';
+import { BudgetEditor } from '@/entities/run';
 import type { Run } from '../../../modules/runs/run.ts';
 import type { Session } from '../../../modules/sessions/session.ts';
 import { useApplication, useApiQuery } from '../../data/application.tsx';
@@ -39,46 +40,35 @@ const formatNumber = (value: number): string => value.toLocaleString(getFormatti
 
 const formatCost = (value: number): string => `$${value < 1 ? value.toFixed(4) : value.toFixed(2)}`;
 
-/** A session's cost from user-configured prices; unpriced usage stays unknown, never zero. */
-const sessionCost = (session: Session, models: ModelConfigurationView[]): number | undefined => {
-  const { usage } = session;
-  const pricing: ModelPricing | undefined = models.find((model) => model.id === session.modelId)?.pricing;
-  if (!usage || !pricing)
-    return undefined;
-
-  const { inputPerMillion, cachedInputPerMillion, outputPerMillion } = pricing;
-  if (inputPerMillion === undefined && outputPerMillion === undefined)
-    return undefined;
-
-  const cached = usage.cachedInputTokens ?? 0;
-  const uncached = Math.max(0, (usage.inputTokens ?? 0) - cached);
-
-  return uncached * (inputPerMillion ?? 0) / 1e6 +
-    cached * (cachedInputPerMillion ?? inputPerMillion ?? 0) / 1e6 +
-    (usage.outputTokens ?? 0) * (outputPerMillion ?? 0) / 1e6;
-};
-
 /** Aggregates reported token usage and elapsed time; unreported usage is stated, not zeroed. */
 const UsageSummary = (input: {
   run: Run;
   sessions: Session[];
-  models: ModelConfigurationView[];
+  usage?: ReportedUsage;
 }): ReactElement | null => {
-  const { run, sessions, models } = input;
+  const { run, sessions, usage } = input;
   const reported = sessions.filter((session) => session.usage);
-  const inputTokens = reported.reduce((total, session) => total + (session.usage?.inputTokens ?? 0), 0);
-  const outputTokens = reported.reduce((total, session) => total + (session.usage?.outputTokens ?? 0), 0);
+  const inputTokens = usage?.usage.inputTokens ?? reported.reduce((total, session) => total + (session.usage?.inputTokens ?? 0), 0);
+  const outputTokens = usage?.usage.outputTokens ?? reported.reduce((total, session) => total + (session.usage?.outputTokens ?? 0), 0);
   const unreported = sessions.length - reported.length;
-  const costs = sessions.map((session) => sessionCost(session, models)).filter((cost) => cost !== undefined);
-  const cost = costs.length ? costs.reduce((total, entry) => total + entry, 0) : undefined;
-  const partialCost = costs.length > 0 && costs.length < reported.length;
+  const cost = usage?.estimatedCost;
+  const partialCost = usage?.partial;
   const elapsed = run.finishedAt ? Date.parse(run.finishedAt) - Date.parse(run.createdAt) : undefined;
-  if (!reported.length && elapsed === undefined)
+  if (!reported.length && elapsed === undefined && !usage?.attempts && !usage?.untrackedSessions)
     return null;
 
   return (
     <Group gap="lg">
-      {reported.length > 0 && (
+      {usage?.budget && (
+        <Text size="xs" c="dimmed">
+          {t('Shared work budget')}: {t('Model attempts')} {usage.budget.requests}{usage.budget.limits.maxRequests !== undefined ? ` / ${usage.budget.limits.maxRequests}` : ''}
+          {usage.budget.limits.maxCostUsd !== undefined && ` · ${usage.budget.allocatedCost === undefined ? t('Unknown') : formatCost(usage.budget.allocatedCost)} / ${formatCost(usage.budget.limits.maxCostUsd)}`}
+          {usage.budget.heldCost > 0 && ` · ${t('Held for active or unknown usage')}: ${formatCost(usage.budget.heldCost)}`}
+        </Text>
+      )}
+      {usage && usage.runIds.length > 1 && <Text size="xs" c="dimmed">{t('All linked attempts')}: {usage.runIds.length}</Text>}
+      {usage && usage.unknownAttempts > 0 && <Text size="xs" c="dimmed">{t('Requests without reported usage')}: {usage.unknownAttempts}</Text>}
+      {(reported.length > 0 || usage?.usage.inputTokens !== undefined) && (
         <Text size="xs" c="dimmed">
           {t('Reported tokens')}: {t('Input')} {formatNumber(inputTokens)} · {t('Output')} {formatNumber(outputTokens)}
         </Text>
@@ -153,10 +143,15 @@ export const RunDetail = (input: {
   const sessions = useApiQuery('sessions.list', {
     runId: input.id,
   });
-  const models = useApiQuery('models.list', {});
+  const usage = useApiQuery('usage.summary', {
+    runId: input.id,
+    includePrevious: true,
+  });
   const action = useOperation();
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [tab, setTab] = useState<string | null>('conversation');
+  const [budgetOverride, setBudgetOverride] = useState<{ runId: string; value: WorkBudget } | null>(null);
+  const [budgetEditingId, setBudgetEditingId] = useState<string | null>(null);
   const selected =
     sessions.data?.find((session) => session.id === sessionId) ??
     sessions.data?.find((session) => session.id === run.data?.sessionId) ??
@@ -188,6 +183,7 @@ export const RunDetail = (input: {
               void action.perform(async () => {
                 const result = await client.call('runs.retry', {
                   id: input.id,
+                  ...(budgetOverride?.runId === input.id ? { options: { budget: budgetOverride.value } } : {}),
                 });
                 if (result.run)
                   input.onRun(result.run.id);
@@ -201,6 +197,19 @@ export const RunDetail = (input: {
       </Group>
       <QueryFeedback loading={run.loading} error={run.error} />
       <ErrorNotice error={action.error ?? run.data?.error} />
+      {run.data && !run.data.options?.budget && budgetEditingId !== input.id && <Button variant="subtle" onClick={() => setBudgetEditingId(input.id)}>{t('Budget for the next attempt')}</Button>}
+      {run.data && (run.data.options?.budget || budgetEditingId === input.id) && (
+        <Paper withBorder p="md">
+          <Text size="sm" fw={500}>{t('Budget for the next attempt')}</Text>
+          <BudgetEditor
+            value={budgetOverride?.runId === input.id ? budgetOverride.value : run.data.options?.budget}
+            onChange={(budget) => setBudgetOverride({
+              runId: input.id,
+              value: budget ?? {},
+            })}
+          />
+        </Paper>
+      )}
       {run.data && (
         <Paper withBorder p="md">
           <Text size="xs" c="dimmed">
@@ -209,7 +218,7 @@ export const RunDetail = (input: {
           <Text size="sm" style={{ overflowWrap: 'anywhere' }}>
             {run.data.workspace}
           </Text>
-          {sessions.data && <UsageSummary run={run.data} sessions={sessions.data} models={models.data ?? []} />}
+          {sessions.data && <UsageSummary run={run.data} sessions={sessions.data} usage={usage.data} />}
           {run.data.result && <pre className="feature-pre">{run.data.result}</pre>}
         </Paper>
       )}

@@ -238,7 +238,7 @@ test(
       }).first(),
     ).toBeVisible();
     await expect(page.getByText('Reported tokens', {
-      exact: false,
+      exact: true,
     })).toBeVisible();
     // Reopening starts with the recent page; an already open view retains its earlier messages.
     await page.getByRole('button', {
