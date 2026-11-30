@@ -8,6 +8,10 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  optimizeDeps: {
+    // Archived project copies can contain unrelated HTML and dependency trees.
+    entries: ['index.html'],
+  },
   server: {
     host: '127.0.0.1',
     port: 4317,
