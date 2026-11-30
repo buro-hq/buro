@@ -1,5 +1,5 @@
 import { useOperation, uploadedFile } from '@/shared/lib';
-import { ErrorNotice, Panel, QueryFeedback } from '@/shared/ui';
+import { ErrorNotice, Markdown, Panel, QueryFeedback } from '@/shared/ui';
 import { Badge, Button, FileInput, Group, Modal, Paper, Stack, Text } from '@mantine/core';
 import { useState, type ReactElement } from 'react';
 import { useApiQuery, useApplication } from '@/shared/api';
@@ -26,7 +26,9 @@ const MaterialReader = (input: { id: string; onClose(): void }): ReactElement =>
             {material.data.material.note}
           </Text>
         )}
-        <pre className="feature-pre">{material.data?.text}</pre>
+        {material.data?.text && (material.data.material?.mimeType === 'text/markdown' || /\.(?:md|markdown|mdown)$/i.test(material.data.material?.name ?? '')
+          ? <Markdown>{material.data.text}</Markdown>
+          : <pre className="feature-pre">{material.data.text}</pre>)}
         <Group justify="space-between">
           <Button
             variant="default"

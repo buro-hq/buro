@@ -131,7 +131,7 @@ test(
                 return {
                   model: 'fixture',
                   finish: 'stop',
-                  message: { role: 'assistant', content: 'The requested file is ready.' },
+                  message: { role: 'assistant', content: 'The requested file is ready.\n\n## Verification\n\n| Check | Result |\n| --- | --- |\n| Tests | Passed |\n\n```txt\n<literal>\n```' },
                   usage: { inputTokens: 20, outputTokens: 10 },
                 };
               },
@@ -262,6 +262,16 @@ test(
         exact: true,
       }).first(),
     ).toBeVisible();
+    const renderedResult = page.locator('.feature-markdown').first();
+    await expect(renderedResult.getByRole('heading', {
+      name: 'Verification',
+      exact: true,
+    })).toBeVisible();
+    await expect(renderedResult.getByRole('cell', {
+      name: 'Passed',
+      exact: true,
+    })).toBeVisible();
+    await expect(renderedResult.locator('pre code')).toHaveText('<literal>\n');
     await expect(page.getByText('Reported tokens', {
       exact: true,
     })).toBeVisible();

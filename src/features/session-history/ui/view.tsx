@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactElement } from 'react';
 
 import type { Session } from '#shared/contracts';
 import { useOperation } from '@/shared/lib';
-import { ErrorNotice, QueryFeedback } from '@/shared/ui';
+import { ErrorNotice, Markdown, QueryFeedback } from '@/shared/ui';
 import { useApiQuery, useApplication } from '@/shared/api';
 import { t } from '@/shared/i18n';
 import { useSessionHistory } from '../model/use-history.ts';
@@ -96,7 +96,9 @@ export const SessionView = (input: { session: Session }): ReactElement => {
                 <Text size="xs" fw={600}>{t(message.role)}</Text>
                 {message.toolName && <Badge variant="light">{message.toolName}</Badge>}
               </Group>
-              {message.content && <pre className="feature-pre">{message.content}</pre>}
+              {message.content && (message.role === 'assistant'
+                ? <Markdown>{message.content}</Markdown>
+                : <pre className="feature-pre">{message.content}</pre>)}
               {message.toolCalls?.map((call) => (
                 <details key={call.id}>
                   <summary>{call.name}</summary>
@@ -111,7 +113,7 @@ export const SessionView = (input: { session: Session }): ReactElement => {
           <Text size="xs" c="dimmed">
             {t('Generating…')}
           </Text>
-          <pre className="feature-pre">{stream}</pre>
+          <Markdown>{stream}</Markdown>
         </Paper>
       )}
     </Stack>

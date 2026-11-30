@@ -8,7 +8,7 @@ import { ReviewResults } from '@/features/run-review';
 import { RunProgress } from '@/features/run-progress';
 import { WorkStatePanel } from '@/features/work-state';
 import { useOperation } from '@/shared/lib';
-import { ErrorNotice, QueryFeedback } from '@/shared/ui';
+import { ErrorNotice, Markdown, QueryFeedback } from '@/shared/ui';
 import { useApiQuery, useApplication } from '@/shared/api';
 import { getFormattingLocale, t } from '@/shared/i18n';
 import { DeliveriesPanel } from '@/features/publish-run';
@@ -225,7 +225,7 @@ export const RunDetail = (input: {
             {run.data.workspace}
           </Text>
           {sessions.data && <UsageSummary run={run.data} sessions={sessions.data} usage={usage.data} />}
-          {run.data.result && <pre className="feature-pre">{run.data.result}</pre>}
+          {run.data.result && <Markdown>{run.data.result}</Markdown>}
           {run.data.checkpoint && <RunProgress checkpoint={run.data.checkpoint} />}
           <SaveProjectContext key={run.data.id} run={run.data} />
         </Paper>

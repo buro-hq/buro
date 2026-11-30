@@ -13,7 +13,7 @@ import type { Task, LaunchOptions, RunOptions } from '#shared/contracts';
 import { PresetSelector } from '@/entities/preset';
 import { LaunchOptionsEditor } from '@/entities/run';
 import { useOperation } from '@/shared/lib';
-import { ErrorNotice, Panel, QueryFeedback } from '@/shared/ui';
+import { ErrorNotice, Markdown, Panel, QueryFeedback } from '@/shared/ui';
 import { useApiQuery, useApplication } from '@/shared/api';
 import { t } from '@/shared/i18n';
 import { TaskEditor } from '@/features/edit-task';
@@ -84,9 +84,7 @@ export const TasksPage = (input: { projectId: string; onRun(id: string): void })
             <Paper key={task.id} withBorder p="md">
               <Stack gap="sm">
                 <Text fw={600}>{task.title}</Text>
-                <Text size="sm" style={{ whiteSpace: 'pre-wrap' }}>
-                  {task.description}
-                </Text>
+                <Markdown>{task.description}</Markdown>
                 <Group>
                   <Button loading={action.busy} onClick={() => void start(task.id)}>
                     {t('Start run')}
