@@ -1,0 +1,214 @@
+{
+  "date": "2026-11-30",
+  "finalReviewDefaults": {
+    "enabled": false,
+    "participants": 1,
+    "maxRounds": 2,
+    "maxInspectionTurns": 4,
+    "maxReportTurns": 2
+  },
+  "validation": {
+    "tests": {
+      "passed": 247,
+      "total": 247
+    },
+    "lintFormattingTypes": true,
+    "browser": true,
+    "productionBuild": true
+  },
+  "retry": {
+    "source": "same frozen database as previous continuation",
+    "maxAdditionalRequests": 8,
+    "physicalRequests": 8,
+    "seconds": 30.242181000000002,
+    "status": "failed",
+    "accepted": false,
+    "firstRequestBytesBefore": 65789,
+    "firstRequestBytesAfter": 17161,
+    "firstRequestMessagesAfter": 3,
+    "containsPreviousWorkspace": false,
+    "qa": {
+      "oracle": true,
+      "tests": true,
+      "lint": true,
+      "types": true
+    },
+    "observedCheckpointSaved": true,
+    "overlays": [
+      {
+        "file": "modules/runs/checkpoint.ts",
+        "sha256": "7ed49726ca4a44942b1d1caa657bcb2a2e75c2886431bbbc8883b05d59ea81cc"
+      },
+      {
+        "file": "modules/agents/session-tools.ts",
+        "sha256": "f6dc2ad9b2cc8a0ef7ea543da408c428d0a4825e2c568f83a40d9098d6ad052d"
+      },
+      {
+        "file": "modules/application/create-application.ts",
+        "sha256": "274ba600f860961b191ccb9cd115906c64a630c9a0754aca786cd7aa9f196538"
+      },
+      {
+        "file": "modules/commands/command-tools.ts",
+        "sha256": "1eb2ace5ef6aaa913e45500a0972a998fab6ab492a9ad4be8ed9935476a98402"
+      },
+      {
+        "file": "modules/commands/command.ts",
+        "sha256": "6ab61a16946dec7ed98c7cc517e13be07443ce75af1b4d89c5a70c61bb903c6a"
+      },
+      {
+        "file": "modules/commands/index.ts",
+        "sha256": "9822bfb6830fd7c63d332e3bd690e51814cdd5fe2422e1155f22716302e3dab1"
+      },
+      {
+        "file": "modules/commands/verification-tools.ts",
+        "sha256": "220746e18f63da525157c4d0edb92706d8080aa4015b5c90bc8e01da029a8abd"
+      },
+      {
+        "file": "modules/files/file-tools.ts",
+        "sha256": "701a3eadfbed179d8c789a5e263e69847bf7a0b9a6947a7187bc44902aeb9ea9"
+      },
+      {
+        "file": "modules/results/git-changes.ts",
+        "sha256": "25a26eda5b3fb2acbe996dcf3d95abb95c2b09f8ebdb3fa7eda1406ad64b1766"
+      },
+      {
+        "file": "modules/results/result.ts",
+        "sha256": "8596a8853c826f6a2d22eb5cdd6d1be31eb55453e56693b655ea60ffefba4fec"
+      },
+      {
+        "file": "modules/runs/review.ts",
+        "sha256": "4978c72a44b091e57ac49c2d44871a2bde7a6f3d9debe21c62203b5b5f336a4e"
+      },
+      {
+        "file": "modules/runs/service.ts",
+        "sha256": "6ef4e1de00fd6681154dc0e00894ca3c9e94afa855d72b4c6e84b02c84628970"
+      },
+      {
+        "file": "modules/sessions/service.ts",
+        "sha256": "f7779298b99c8392389b3190585a155532d02322694d8e98eca39480b8bde116"
+      },
+      {
+        "file": "modules/sessions/session.ts",
+        "sha256": "a5e480eb9831de14ad679849f088a45758b76f40118c53b7a2ddd557d9fb34d5"
+      },
+      {
+        "file": "modules/sessions/tool-execution.ts",
+        "sha256": "8d1a3b8686d43b7a1af86c4bd904b8f4a8311eb659ddba1f2f81701f68f4f9cf"
+      },
+      {
+        "file": "modules/sessions/views.ts",
+        "sha256": "505b29c7e62d7db44366d5a46c2763f05bf0eec4d6526f8ff10662e7457f701c"
+      },
+      {
+        "file": "modules/settings/defaults.ts",
+        "sha256": "836b7f4e6047493ebb11dc45929049c16e9013d2f9ae0b4cf107cdca5b7af0c9"
+      },
+      {
+        "file": "modules/tools/registry.ts",
+        "sha256": "652bf1f6f3066c6427f1b8aeed5353b47cb0926a97501cd6a85fb9530462e914"
+      },
+      {
+        "file": "shared/contracts/command.ts",
+        "sha256": "7591e44d953a70b878eafb47c2c530459b096ffc378d9620c0c0399c058777b1"
+      },
+      {
+        "file": "shared/contracts/index.ts",
+        "sha256": "02533270519f2aa0a813442176669bf2f3d5be4f622eb08d1d5deeeeaccd343f"
+      },
+      {
+        "file": "shared/contracts/runs.ts",
+        "sha256": "9f528a0250bf7e26b5e54a51704d4384bc82f7c38f25272ae0fbb810abe0d380"
+      },
+      {
+        "file": "shared/contracts/sessions.ts",
+        "sha256": "b26a5bd79c99a4f4cbb9ac1c224910c1fd4938a743c2dd390ea4a55478f8fd6b"
+      }
+    ]
+  },
+  "reviewBeforeInspectionLimit": {
+    "physicalRequests": 8,
+    "seconds": 42.36279075,
+    "status": "failed",
+    "accepted": false
+  },
+  "reviewWithInspectionLimit": {
+    "physicalRequests": 6,
+    "seconds": 86.721431,
+    "status": "findings",
+    "rawAccepted": true,
+    "effectiveAccepted": false,
+    "foundDefaultGuard": true,
+    "falseChangeClaims": true,
+    "sourceUnchanged": true
+  },
+  "reportWithOneTurn": {
+    "physicalRequests": 1,
+    "seconds": 49.895872208,
+    "ok": false,
+    "errorCode": "TURN_ALLOWANCE_REACHED"
+  },
+  "correctedReport": {
+    "maxNewRequests": 2,
+    "physicalRequests": 1,
+    "seconds": 30.159565542,
+    "ok": true,
+    "parsed": {
+      "summary": "Read-only contract review of the partial implementation in src/context/resolver.ts and src/context/types.ts. The public option is declared in PlatformBackendOptions, and the shared withBackend path already implements the opt-in conversion and the resolveWithDebug failure snapshot. One confirmed defect: fallbackOnError is declared but never read, so every collect failure is converted to an empty generic_text context regardless of the option value — resolve() and resolveWithDebug() never reject when the option is false or omitted, and the original thrown value is swallowed.",
+      "findings": [
+        {
+          "message": "fallbackOnError is declared in PlatformBackendOptions (src/context/types.ts) but never read in ContextResolver.withBackend. The catch branch unconditionally converts the collect failure to an empty generic_text context and returns it, so the default false/omitted behavior (both entry points must reject with the original value thrown by backend.collect) is not implemented. The original error is never rethrown. Fix: read this.options.fallbackOnError in the catch branch and rethrow the original error (after metrics are measured) on the default path, converting only when the option is true.",
+          "path": "src/context/resolver.ts"
+        }
+      ]
+    },
+    "wire": {
+      "readOnlyHeader": true,
+      "tools": 0,
+      "hasSchema": true
+    },
+    "budgetBefore": {
+      "limits": {
+        "maxRequests": 8
+      },
+      "requests": 6,
+      "heldCost": 0,
+      "unknownCost": true
+    },
+    "budgetAfter": {
+      "limits": {
+        "maxRequests": 8
+      },
+      "requests": 7,
+      "heldCost": 0,
+      "unknownCost": true
+    },
+    "verdict": {
+      "auditedAt": "2026-11-30T11:32:09.808Z",
+      "scope": "Corrected report from saved inspection, not a fresh implementation or complete review",
+      "effectiveReportAccepted": true,
+      "confirmedDefaultGuardFinding": true,
+      "falseCompletedChangeClaims": false,
+      "sourceUnchanged": true,
+      "regressionTestFilePresent": false,
+      "readmeUnchanged": true,
+      "modelRequests": 1,
+      "workBudgetUnchanged": true,
+      "workBudgetExceeded": false
+    }
+  },
+  "planner": {
+    "installedInApplicationData": true,
+    "editable": true,
+    "existingProfilesPreserved": true,
+    "coreRoleBranchesAdded": false,
+    "livePlanningMeasured": false
+  },
+  "totalNewPhysicalRequests": 24,
+  "loadedModelsAfter": 0,
+  "limitations": [
+    "One local model sampled; no universal ranking or cost savings established",
+    "Retry did not achieve autonomous completion",
+    "Corrected report reused saved inspection and was manually verified",
+    "A correct finding does not validate claims of applied edits"
+  ]
+}

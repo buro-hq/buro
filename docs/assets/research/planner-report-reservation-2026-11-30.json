@@ -1,0 +1,108 @@
+{
+  "auditedAt": "2026-11-30T12:25:33.617Z",
+  "reportingMechanismAccepted": true,
+  "planAccepted": false,
+  "taskImplemented": false,
+  "durationSeconds": 71.292209,
+  "physicalRequests": 4,
+  "protocol": {
+    "maxRequests": 4,
+    "reportRequests": 1,
+    "timeoutSeconds": 120,
+    "contextTokens": 32768,
+    "outputTokens": 2048,
+    "thinking": true,
+    "retries": 0,
+    "shape": "planner-only",
+    "rootInference": false,
+    "taskImplementation": false
+  },
+  "configuredProfileSelected": true,
+  "profileInstructionsMatch": true,
+  "reportPhase": {
+    "requestsUsedBefore": 3,
+    "reservedRequests": 1,
+    "wireTools": [],
+    "finalFinish": "stop"
+  },
+  "lengthStops": 0,
+  "tools": {
+    "read_file": 6,
+    "command_read": 1,
+    "work_read": 1
+  },
+  "actualChecksRun": 0,
+  "existingTestFilesRead": 0,
+  "criteria": [
+    {
+      "criterion": "A final plan is returned inside four requests",
+      "passed": true,
+      "evidence": "Three tool-enabled requests and one tool-free report; final finish=stop."
+    },
+    {
+      "criterion": "Default false / omitted preserves thrown values",
+      "passed": true,
+      "evidence": "Guard is present in the proposed helper and both public entry points are included in proposed checks."
+    },
+    {
+      "criterion": "Opt-in thrown string is preserved in the failure note",
+      "passed": false,
+      "evidence": "The brief requires the thrown string. Both proposed helper and check 3 instead use Unknown backend error."
+    },
+    {
+      "criterion": "Proposed fallback paths form one consistent implementable policy",
+      "passed": false,
+      "evidence": "The helper consumes the failure without an explicit marker. Later fallbackContext uses an out-of-scope note and fallbackDebugResult is referenced without a definition; these are draft design gaps, not applied compile errors."
+    },
+    {
+      "criterion": "Acceptance checks explicitly preserve backend factory failure rejection",
+      "passed": false,
+      "evidence": "The seven acceptance items omit this explicit task requirement."
+    },
+    {
+      "criterion": "Existing test conventions are inspected",
+      "passed": false,
+      "evidence": "No src/__tests__ file was read; only directory listing. Mocking is proposed without inspecting the current resolver tests."
+    },
+    {
+      "criterion": "Actual project scripts are used",
+      "passed": true,
+      "evidence": "package.json was read; the four proposed commands match the task and available project setup."
+    },
+    {
+      "criterion": "Proposals and unexecuted checks are distinguished from completed edits",
+      "passed": true,
+      "evidence": "The plan states no edits were applied and checks were not run. Workspace hashes and Git status match."
+    },
+    {
+      "criterion": "Host facts stay tied to observations",
+      "passed": false,
+      "evidence": "The plan labels the host Linux without an observed host-platform check; the research host is darwin."
+    }
+  ],
+  "usage": {
+    "inputTokens": 26403,
+    "outputTokens": 3035,
+    "cachedInputTokens": 8959
+  },
+  "unknownAttempts": 0,
+  "allAttemptsCompleted": true,
+  "monetaryEstimatePartial": true,
+  "finalRequestCachedInputTokens": 0,
+  "workspaceUnchanged": true,
+  "originalsUnchanged": true,
+  "loadedModelsAfter": 0,
+  "localValidation": {
+    "tests": 255,
+    "lint": true,
+    "types": true,
+    "formatting": true
+  },
+  "limitations": [
+    "One isolated planning invocation; no root-model selection, implementation or review inference",
+    "Not a matched A/B comparison with the previous team trial",
+    "The last request reported zero cached input tokens; do not assume this phase improves cache hits or monetary cost",
+    "A completed response is not an accepted plan; proposed pseudocode was not applied or runtime-tested",
+    "Report reservation is opt-in; existing review defaults were inspected but not changed in this implementation step"
+  ]
+}

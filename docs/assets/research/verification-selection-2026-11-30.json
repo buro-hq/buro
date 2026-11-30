@@ -1,0 +1,175 @@
+{
+  "auditedAt": "2026-11-30T13:03:07.387Z",
+  "localValidation": {
+    "tests": 257,
+    "checkPassed": true,
+    "browserPassed": true
+  },
+  "productionChange": {
+    "advisoryToolSelection": true,
+    "ordinaryShellStillAvailable": true,
+    "automaticRerouting": false,
+    "mandatoryPhase": false,
+    "savedUserInstructionsOverwritten": false
+  },
+  "totalPhysicalRequests": 27,
+  "preflight": {
+    "invalidUrlV1": {
+      "physicalRequests": 0,
+      "reason": "Independent checker fixture read scope missing; fixed in new v2 harness, model fixture access remains denied"
+    }
+  },
+  "cases": [
+    {
+      "id": "domain-boundary",
+      "physicalRequests": 14,
+      "seconds": 75.370380333,
+      "runStatus": "completed",
+      "rawAccepted": true,
+      "codeAccepted": true,
+      "checkEvidenceAccepted": true,
+      "requiredChecksSucceeded": true,
+      "sourceBehaviorAccepted": true,
+      "finalReportAccepted": false,
+      "accepted": false,
+      "protectedCases": 17,
+      "independentQA": {
+        "oracle": true,
+        "tests": true,
+        "lint": true,
+        "types": true,
+        "build": true
+      },
+      "newTestPresent": true,
+      "baselineRegressionFailed": true,
+      "usableRegression": true,
+      "allowedFilesOnly": true,
+      "unrelatedCodeUnchanged": true,
+      "changedPaths": [
+        "src/__tests__/chat-domain-boundary.test.ts",
+        "src/context/helpers.ts"
+      ],
+      "verificationInvocations": [
+        {
+          "command": "npm test",
+          "exitCode": 0,
+          "reused": false,
+          "unchanged": true
+        },
+        {
+          "command": "npm run lint",
+          "exitCode": 0,
+          "reused": false,
+          "unchanged": true
+        },
+        {
+          "command": "node_modules/.bin/tsc --noEmit",
+          "exitCode": 0,
+          "reused": false,
+          "unchanged": true
+        },
+        {
+          "command": "npm run build",
+          "exitCode": 0,
+          "reused": false,
+          "unchanged": true
+        }
+      ],
+      "ordinaryCommandCount": 2,
+      "failedToolCalls": 2,
+      "lengthStops": 0,
+      "usage": {
+        "inputTokens": 134755,
+        "outputTokens": 2672,
+        "cachedInputTokens": 120150
+      },
+      "unknownAttempts": 0,
+      "monetaryEstimatePartial": true,
+      "originalsUnchanged": true,
+      "loadedModelsAfter": 0,
+      "reportFindings": [
+        "The displayed code example adds .trim() that is absent from the actual saved patch. Check commands, statuses and the reported 46-test count are consistent with observations."
+      ]
+    },
+    {
+      "id": "invalid-url",
+      "physicalRequests": 13,
+      "seconds": 180.11102679099997,
+      "runStatus": "interrupted",
+      "rawAccepted": false,
+      "codeAccepted": false,
+      "checkEvidenceAccepted": true,
+      "requiredChecksSucceeded": false,
+      "sourceBehaviorAccepted": true,
+      "finalReportAccepted": false,
+      "accepted": false,
+      "protectedCases": 10,
+      "independentQA": {
+        "oracle": true,
+        "tests": false,
+        "syntax": true
+      },
+      "newTestPresent": true,
+      "baselineRegressionFailed": true,
+      "usableRegression": false,
+      "allowedFilesOnly": true,
+      "unrelatedCodeUnchanged": true,
+      "changedPaths": [
+        "scripts/check_links.py",
+        "tests/test_invalid_destinations.py"
+      ],
+      "verificationInvocations": [
+        {
+          "command": "python3 -B -c \"\nimport ast, pathlib\nfor p in ['scripts/check_links.py', 'tests/test_invalid_destinations.py']:\n    src = pathlib.Path(p).read_text()\n    ast.parse(src)\n    print('ast.parse ok:', p)\n\"",
+          "exitCode": 0,
+          "reused": false,
+          "unchanged": true
+        },
+        {
+          "command": "python3 -B -m unittest discover -s tests -p test_invalid_destinations.py -v",
+          "exitCode": 1,
+          "reused": false,
+          "unchanged": true
+        },
+        {
+          "command": "python3 -B -c \"\nimport ast, pathlib\nfor p in ['scripts/check_links.py', 'tests/test_invalid_destinations.py']:\n    src = pathlib.Path(p).read_text()\n    ast.parse(src)\n    print('ast.parse ok:', p)\n\"",
+          "exitCode": 0,
+          "reused": false,
+          "unchanged": true
+        },
+        {
+          "command": "python3 -B -m unittest discover -s tests -p test_invalid_destinations.py -v",
+          "exitCode": 1,
+          "reused": false,
+          "unchanged": true
+        }
+      ],
+      "ordinaryCommandCount": 1,
+      "failedToolCalls": 3,
+      "lengthStops": 1,
+      "usage": {
+        "inputTokens": 133651,
+        "outputTokens": 7867,
+        "cachedInputTokens": 115229
+      },
+      "unknownAttempts": 1,
+      "monetaryEstimatePartial": true,
+      "originalsUnchanged": true,
+      "loadedModelsAfter": 0,
+      "reportFindings": [
+        "No final result was returned before the fixed deadline. The source fix passes ten independent cases, but new tests remain broken: contradictory missing-target expectations and passing a Path to a text helper."
+      ],
+      "newTestCounts": {
+        "total": 9,
+        "failures": 2,
+        "errors": 2
+      }
+    }
+  ],
+  "limitations": [
+    "Two bounded samples; domain task was exercised earlier, Python task is new in this study",
+    "Guidance, descriptions, shell feedback and task wording changed together; no isolated causal or reliability estimate",
+    "No manual candidate edits or original-project application, no planner/reviewer, no report reservation",
+    "Reported token usage and missing monetary pricing are distinct; the Python last attempt was interrupted"
+  ]
+}

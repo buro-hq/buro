@@ -1,0 +1,379 @@
+{
+  "date": "2026-11-30",
+  "provenance": "local RTX experiments; bounded results, not a universal model ranking",
+  "device": "RTX 3060 12 GiB; native Windows Ollama 0.40.19",
+  "primary": {
+    "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+    "protocol": {
+      "codingRequests": 12,
+      "physicalLimit": 78,
+      "timeoutSeconds": 120,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "thinking": true,
+      "retries": 0,
+      "capacity": 1,
+      "sampling": "package defaults",
+      "commands": "offline OS sandbox",
+      "shape": "solo"
+    },
+    "physicalRequests": 59,
+    "cases": [
+      {
+        "caseId": "empty-browser",
+        "model": "mimo-v2.6:9b-q4_K_M",
+        "status": "failed",
+        "accepted": false,
+        "seconds": 94.987620292,
+        "oracle": true,
+        "tests": true,
+        "statics": {
+          "lint": true,
+          "types": true
+        },
+        "agentTestObserved": false,
+        "catchesBaseline": true,
+        "allowedFilesOnly": true
+      },
+      {
+        "caseId": "empty-browser",
+        "model": "bonsai2.5:27b-q2_0",
+        "status": "completed",
+        "accepted": true,
+        "seconds": 76.25286308399998,
+        "oracle": true,
+        "tests": true,
+        "statics": {
+          "lint": true,
+          "types": true
+        },
+        "agentTestObserved": true,
+        "catchesBaseline": true,
+        "allowedFilesOnly": true
+      },
+      {
+        "caseId": "chat-domain",
+        "model": "bonsai2.5:27b-q2_0",
+        "status": "interrupted",
+        "accepted": false,
+        "seconds": 122.26752158400001,
+        "oracle": true,
+        "tests": true,
+        "statics": {
+          "lint": true,
+          "types": true
+        },
+        "agentTestObserved": true,
+        "catchesBaseline": true,
+        "allowedFilesOnly": true
+      },
+      {
+        "caseId": "chat-domain",
+        "model": "mimo-v2.6:9b-q4_K_M",
+        "status": "completed",
+        "accepted": true,
+        "seconds": 75.082466166,
+        "oracle": true,
+        "tests": true,
+        "statics": {
+          "lint": true,
+          "types": true
+        },
+        "agentTestObserved": true,
+        "catchesBaseline": true,
+        "allowedFilesOnly": true
+      },
+      {
+        "caseId": "fenced-links",
+        "model": "mimo-v2.6:9b-q4_K_M",
+        "status": "interrupted",
+        "accepted": false,
+        "seconds": 120.17689954199997,
+        "oracle": false,
+        "tests": false,
+        "statics": {
+          "syntax": true
+        },
+        "agentTestObserved": false,
+        "catchesBaseline": false,
+        "allowedFilesOnly": true
+      },
+      {
+        "caseId": "fenced-links",
+        "model": "bonsai2.5:27b-q2_0",
+        "status": "interrupted",
+        "accepted": false,
+        "seconds": 120.18608008400001,
+        "oracle": false,
+        "tests": false,
+        "statics": {
+          "syntax": true
+        },
+        "agentTestObserved": false,
+        "catchesBaseline": false,
+        "allowedFilesOnly": true
+      }
+    ]
+  },
+  "continuations": [
+    {
+      "id": "saved-history-before-environment-guidance",
+      "seconds": 47.326225208000004,
+      "status": "failed",
+      "accepted": false,
+      "additionalPhysicalRequests": 4,
+      "previousBudget": 12,
+      "totalBudget": 16,
+      "timeoutSeconds": 90,
+      "allowedFilesOnly": true,
+      "otherHelpersUnchanged": true,
+      "agentTestObserved": false,
+      "qa": {
+        "oracle": true,
+        "tests": true,
+        "lint": true,
+        "types": true
+      },
+      "usage": {
+        "inputTokens": 63256,
+        "outputTokens": 1520,
+        "cachedInputTokens": 46708
+      },
+      "usagePartial": true,
+      "loadedModelsAfter": 0,
+      "runtimeBaseRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+      "overlays": [
+        {
+          "file": "modules/commands/command.ts",
+          "sha256": "6ab61a16946dec7ed98c7cc517e13be07443ce75af1b4d89c5a70c61bb903c6a"
+        },
+        {
+          "file": "modules/commands/index.ts",
+          "sha256": "9822bfb6830fd7c63d332e3bd690e51814cdd5fe2422e1155f22716302e3dab1"
+        },
+        {
+          "file": "modules/commands/command-tools.ts",
+          "sha256": "1eb2ace5ef6aaa913e45500a0972a998fab6ab492a9ad4be8ed9935476a98402"
+        },
+        {
+          "file": "modules/commands/verification-tools.ts",
+          "sha256": "220746e18f63da525157c4d0edb92706d8080aa4015b5c90bc8e01da029a8abd"
+        },
+        {
+          "file": "modules/files/file-tools.ts",
+          "sha256": "701a3eadfbed179d8c789a5e263e69847bf7a0b9a6947a7187bc44902aeb9ea9"
+        },
+        {
+          "file": "modules/tools/registry.ts",
+          "sha256": "652bf1f6f3066c6427f1b8aeed5353b47cb0926a97501cd6a85fb9530462e914"
+        },
+        {
+          "file": "modules/sessions/tool-execution.ts",
+          "sha256": "8d1a3b8686d43b7a1af86c4bd904b8f4a8311eb659ddba1f2f81701f68f4f9cf"
+        },
+        {
+          "file": "shared/contracts/command.ts",
+          "sha256": "7591e44d953a70b878eafb47c2c530459b096ffc378d9620c0c0399c058777b1"
+        }
+      ]
+    },
+    {
+      "id": "saved-history-after-environment-guidance",
+      "seconds": 114.103677917,
+      "status": "failed",
+      "accepted": false,
+      "additionalPhysicalRequests": 8,
+      "previousBudget": 16,
+      "totalBudget": 24,
+      "timeoutSeconds": 120,
+      "allowedFilesOnly": false,
+      "otherHelpersUnchanged": true,
+      "agentTestObserved": false,
+      "qa": {
+        "oracle": true,
+        "tests": true,
+        "lint": true,
+        "types": true
+      },
+      "usage": {
+        "inputTokens": 155369,
+        "outputTokens": 3560,
+        "cachedInputTokens": 133588
+      },
+      "usagePartial": true,
+      "loadedModelsAfter": 0,
+      "runtimeBaseRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+      "overlays": [
+        {
+          "file": "modules/commands/command.ts",
+          "sha256": "6ab61a16946dec7ed98c7cc517e13be07443ce75af1b4d89c5a70c61bb903c6a"
+        },
+        {
+          "file": "modules/commands/index.ts",
+          "sha256": "9822bfb6830fd7c63d332e3bd690e51814cdd5fe2422e1155f22716302e3dab1"
+        },
+        {
+          "file": "modules/commands/command-tools.ts",
+          "sha256": "1eb2ace5ef6aaa913e45500a0972a998fab6ab492a9ad4be8ed9935476a98402"
+        },
+        {
+          "file": "modules/commands/verification-tools.ts",
+          "sha256": "220746e18f63da525157c4d0edb92706d8080aa4015b5c90bc8e01da029a8abd"
+        },
+        {
+          "file": "modules/files/file-tools.ts",
+          "sha256": "701a3eadfbed179d8c789a5e263e69847bf7a0b9a6947a7187bc44902aeb9ea9"
+        },
+        {
+          "file": "modules/tools/registry.ts",
+          "sha256": "652bf1f6f3066c6427f1b8aeed5353b47cb0926a97501cd6a85fb9530462e914"
+        },
+        {
+          "file": "modules/sessions/tool-execution.ts",
+          "sha256": "8d1a3b8686d43b7a1af86c4bd904b8f4a8311eb659ddba1f2f81701f68f4f9cf"
+        },
+        {
+          "file": "modules/sessions/views.ts",
+          "sha256": "9f0f13b999e534e1a217a14199c18ed11bc715eedf436b3463a5436b984677a9"
+        },
+        {
+          "file": "shared/contracts/command.ts",
+          "sha256": "7591e44d953a70b878eafb47c2c530459b096ffc378d9620c0c0399c058777b1"
+        }
+      ]
+    }
+  ],
+  "markdownAnalysis": [
+    {
+      "model": "mimo-v2.6:9b-q4_K_M",
+      "status": "interrupted",
+      "seconds": 120.17689954199997,
+      "sourceUnchanged": false,
+      "replayedModelArgumentsMatchFinalFile": true,
+      "invalidPatternIndexAlreadyInWriteArguments": true,
+      "lengthStops": 1,
+      "requests": 12,
+      "testsAdded": false,
+      "finalReportBytes": 0,
+      "toolErrors": [
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "model": "bonsai2.5:27b-q2_0",
+      "status": "interrupted",
+      "seconds": 120.18608008400001,
+      "sourceUnchanged": true,
+      "replayedModelArgumentsMatchFinalFile": true,
+      "invalidPatternIndexAlreadyInWriteArguments": false,
+      "lengthStops": 1,
+      "requests": 5,
+      "testsAdded": false,
+      "finalReportBytes": 0,
+      "toolErrors": []
+    }
+  ],
+  "medium": {
+    "model": "mimo-v2.6:9b-q4_K_M",
+    "task": "Opt-in backend collection failure fallback, both resolver entry points, public option, docs and new tests",
+    "protocol": {
+      "maxRequests": 24,
+      "timeoutSeconds": 300,
+      "contextTokens": 32768,
+      "outputTokens": 2048,
+      "thinking": true,
+      "retries": 0,
+      "shape": "solo"
+    },
+    "baselineRevision": "34def1ff789d3b9a099285c97d83fc5a9a69432e",
+    "runtimeBaseRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+    "overlays": [
+      {
+        "file": "modules/commands/command.ts",
+        "sha256": "6ab61a16946dec7ed98c7cc517e13be07443ce75af1b4d89c5a70c61bb903c6a"
+      },
+      {
+        "file": "modules/commands/index.ts",
+        "sha256": "9822bfb6830fd7c63d332e3bd690e51814cdd5fe2422e1155f22716302e3dab1"
+      },
+      {
+        "file": "modules/commands/command-tools.ts",
+        "sha256": "1eb2ace5ef6aaa913e45500a0972a998fab6ab492a9ad4be8ed9935476a98402"
+      },
+      {
+        "file": "modules/commands/verification-tools.ts",
+        "sha256": "220746e18f63da525157c4d0edb92706d8080aa4015b5c90bc8e01da029a8abd"
+      },
+      {
+        "file": "modules/files/file-tools.ts",
+        "sha256": "701a3eadfbed179d8c789a5e263e69847bf7a0b9a6947a7187bc44902aeb9ea9"
+      },
+      {
+        "file": "modules/tools/registry.ts",
+        "sha256": "652bf1f6f3066c6427f1b8aeed5353b47cb0926a97501cd6a85fb9530462e914"
+      },
+      {
+        "file": "modules/sessions/tool-execution.ts",
+        "sha256": "8d1a3b8686d43b7a1af86c4bd904b8f4a8311eb659ddba1f2f81701f68f4f9cf"
+      },
+      {
+        "file": "modules/sessions/views.ts",
+        "sha256": "9f0f13b999e534e1a217a14199c18ed11bc715eedf436b3463a5436b984677a9"
+      },
+      {
+        "file": "shared/contracts/command.ts",
+        "sha256": "7591e44d953a70b878eafb47c2c530459b096ffc378d9620c0c0399c058777b1"
+      }
+    ],
+    "physicalRequests": 19,
+    "seconds": 300.03627879199996,
+    "status": "interrupted",
+    "accepted": false,
+    "changedPaths": [
+      "src/context/resolver.ts",
+      "src/context/types.ts"
+    ],
+    "allowedFilesOnly": true,
+    "controls": {
+      "existingTests": true,
+      "baselineProtected": false,
+      "referenceProtected": true,
+      "referenceTypes": true
+    },
+    "qa": {
+      "protected": false,
+      "tests": true,
+      "lint": true,
+      "types": true,
+      "build": true
+    },
+    "protectedTests": {
+      "passed": 12,
+      "failed": 4,
+      "total": 16,
+      "defect": "Declared fallbackOnError is never read; collection rejection is swallowed even when option is false or omitted"
+    },
+    "existingTests": 40,
+    "agentChecks": {
+      "tests": false,
+      "lint": false,
+      "types": true,
+      "build": false
+    },
+    "newTestPresent": false,
+    "documented": false,
+    "finalAnswerBytes": 0,
+    "lengthStops": 4,
+    "usage": {
+      "inputTokens": 209086,
+      "outputTokens": 13218,
+      "cachedInputTokens": 188965
+    },
+    "usagePartial": true,
+    "originalsUnchanged": true,
+    "loadedModelsAfter": 0
+  },
+  "additionalPhysicalRequestsThisStage": 27,
+  "totalPhysicalRequestsAcrossSavedStudies": 90
+}

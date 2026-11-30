@@ -1,0 +1,5082 @@
+{
+  "updatedAt": "2026-11-30T00:11:21.396Z",
+  "hardware": {
+    "gpu": "RTX 3060",
+    "vramGiB": 12,
+    "ramGiB": 32,
+    "modelHost": "Windows",
+    "toolHost": "macOS"
+  },
+  "summary": {
+    "workflowRuns": 10,
+    "acceptedWorkflowRuns": 6,
+    "physicalInferenceRequests": 131,
+    "workflowPhysicalInferenceRequests": 106,
+    "realProjectPhysicalInferenceRequests": 25,
+    "realProjectCases": 2,
+    "acceptedRealProjectCases": 1
+  },
+  "reports": [
+    {
+      "label": "bonsai27b-after-update",
+      "engineVersion": "0.40.19",
+      "source": "artifacts/model-screen-2026-11-30-bonsai27b-after-update-1/report.json",
+      "report": {
+        "suite": "workflow",
+        "sourceRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "scriptHash": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf",
+        "harnessManifest": [
+          {
+            "path": "tooling/research/rtx-validation.mjs",
+            "sha256": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf"
+          },
+          {
+            "path": "tooling/research/llama-cpp-profile.mjs",
+            "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+          },
+          {
+            "path": "tooling/research/action-cases.mjs",
+            "sha256": "42aac755c5225e266f9431e7276d20772bbfdaee7b7c109741e2f23968800507"
+          },
+          {
+            "path": "tooling/research/workflow-cases.mjs",
+            "sha256": "25f483de742729291ae1b5a1a6cb92be648a4737db723d0aa4b553477c9229ac"
+          },
+          {
+            "path": "tooling/research/repository-cases.mjs",
+            "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+          },
+          {
+            "path": "tooling/research/analyze-team.mjs",
+            "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+          },
+          {
+            "path": "tooling/research/runtime.mjs",
+            "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+          }
+        ],
+        "protocol": {
+          "contextTokens": 32768,
+          "outputTokens": 2048,
+          "thinking": true,
+          "physicalRequestLimit": 13,
+          "retries": 0,
+          "capacity": 1
+        },
+        "plan": [
+          {
+            "id": "solo-1",
+            "label": "workflow-solo-1",
+            "kind": "workflow",
+            "mode": "solo",
+            "maxRequests": 10,
+            "timeoutSeconds": 180
+          }
+        ],
+        "model": {
+          "id": "buro-screen-bonsai25:q2_0",
+          "transport": "ollama",
+          "digest": "37848eea382ff9b8f1c33d95eb9602376a4410fe4dd0ee38ae1087f88854b97f",
+          "size": 7673194964,
+          "details": {
+            "parent_model": "Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "26.9B",
+            "quantization_level": "Q2_0",
+            "context_length": 262144,
+            "embedding_length": 5120,
+            "runner": "llamacpp"
+          },
+          "capabilities": [
+            "tools",
+            "thinking",
+            "completion"
+          ],
+          "initialLoadedModels": []
+        },
+        "controls": [
+          {
+            "name": "action-regression",
+            "passed": false
+          },
+          {
+            "name": "action-fixed",
+            "passed": true
+          }
+        ],
+        "preflight": {
+          "toolCallPassed": true,
+          "followUpPassed": true,
+          "gpuResident": true,
+          "cancellation": {
+            "passed": true,
+            "firstDataSeconds": 0.5099755409999998,
+            "elapsedSeconds": 0.6860688330000012,
+            "code": "MODEL_ABORTED"
+          },
+          "loadedAfterProbe": [
+            {
+              "name": "buro-screen-bonsai25:q2_0",
+              "digest": "37848eea382ff9b8f1c33d95eb9602376a4410fe4dd0ee38ae1087f88854b97f",
+              "size": 9801836788,
+              "size_vram": 9801836788,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ],
+          "finalLoadedModels": [
+            {
+              "name": "buro-screen-bonsai25:q2_0",
+              "digest": "37848eea382ff9b8f1c33d95eb9602376a4410fe4dd0ee38ae1087f88854b97f",
+              "size": 9801836788,
+              "size_vram": 9801836788,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "cases": [
+          {
+            "label": "workflow-solo-1",
+            "mode": "solo",
+            "kind": "workflow",
+            "checks": {
+              "completed": true,
+              "scope": true,
+              "contents": true,
+              "shape": true,
+              "test": true,
+              "lint": true
+            },
+            "fixtureHash": "42758839365fbbd6be2b78098dc636cc79a7247e04475317f02f075cbb10b9c0",
+            "status": "completed",
+            "passed": true,
+            "executionSeconds": 32.331983958,
+            "wallSeconds": 32.469574041,
+            "attempts": 5,
+            "unknownAttempts": 0,
+            "usage": {
+              "inputTokens": 22204,
+              "outputTokens": 647,
+              "cachedInputTokens": 16833
+            },
+            "sessions": [
+              {
+                "role": "main",
+                "status": "completed",
+                "attempts": 5,
+                "reportedAttempts": 5,
+                "usage": {
+                  "inputTokens": 22204,
+                  "outputTokens": 647,
+                  "cachedInputTokens": 16833
+                },
+                "toolCounts": {
+                  "list_files": 2,
+                  "work_read": 1,
+                  "read_file": 4,
+                  "edit_file": 1,
+                  "verification_run": 2
+                },
+                "failedTools": 0,
+                "finalReportBytes": 531,
+                "compactions": 0,
+                "repeatWarnings": 0
+              }
+            ],
+            "directCollaborators": 0,
+            "nestedCollaborators": 0,
+            "identicalReadRepeats": 0,
+            "crossSessionReadRepeats": 0,
+            "duplicateReadBytes": 0,
+            "handoffs": [],
+            "finishCounts": {
+              "tools": 4,
+              "stop": 1,
+              "length": 0
+            }
+          }
+        ],
+        "observedRequests": 8,
+        "unknownUsageRequests": 1,
+        "incompleteRequests": 0,
+        "requests": [
+          {
+            "sequence": 1,
+            "label": "preflight",
+            "model": "buro-screen-bonsai25:q2_0",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 556,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 15.237980625,
+            "usage": {
+              "inputTokens": 348,
+              "outputTokens": 63,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 17.1496433,
+              "loadSeconds": 9.8771676,
+              "inputSeconds": 5.336562,
+              "outputSeconds": 1.914044
+            },
+            "finish": "tools",
+            "wallSeconds": 17.164863874999998,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 32.914603844007765
+          },
+          {
+            "sequence": 2,
+            "label": "cancellation",
+            "model": "buro-screen-bonsai25:q2_0",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 253,
+            "status": "failed",
+            "httpStatus": 200,
+            "headerSeconds": 0.500538833999999,
+            "wallSeconds": 0.6848099589999983,
+            "failureCode": "MODEL_ABORTED",
+            "outcome": "unknown"
+          },
+          {
+            "sequence": 3,
+            "label": "tool-follow-up",
+            "model": "buro-screen-bonsai25:q2_0",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 688,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.4649203750000015,
+            "usage": {
+              "inputTokens": 150,
+              "outputTokens": 88,
+              "cachedInputTokens": 42
+            },
+            "timing": {
+              "totalSeconds": 3.1317909,
+              "loadSeconds": 0.0286973,
+              "inputSeconds": 0.430562,
+              "outputSeconds": 2.660786
+            },
+            "finish": "stop",
+            "wallSeconds": 3.1316708749999997,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 33.07293408789734
+          },
+          {
+            "sequence": 4,
+            "label": "workflow-solo-1",
+            "model": "buro-screen-bonsai25:q2_0",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 14648,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 6.5440576250000015,
+            "usage": {
+              "inputTokens": 3718,
+              "outputTokens": 61,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 8.426987,
+              "loadSeconds": 0.0383909,
+              "inputSeconds": 6.397217,
+              "outputSeconds": 1.886163
+            },
+            "finish": "tools",
+            "wallSeconds": 8.440342000000001,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 32.34078921068858
+          },
+          {
+            "sequence": 5,
+            "label": "workflow-solo-1",
+            "model": "buro-screen-bonsai25:q2_0",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 15927,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.7232223329999979,
+            "usage": {
+              "inputTokens": 3961,
+              "outputTokens": 119,
+              "cachedInputTokens": 3714
+            },
+            "timing": {
+              "totalSeconds": 4.444718,
+              "loadSeconds": 0.0338788,
+              "inputSeconds": 0.651927,
+              "outputSeconds": 3.714912
+            },
+            "finish": "tools",
+            "wallSeconds": 4.450977582999996,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 32.03306027168342
+          },
+          {
+            "sequence": 6,
+            "label": "workflow-solo-1",
+            "model": "buro-screen-bonsai25:q2_0",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 18462,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.2918564590000023,
+            "usage": {
+              "inputTokens": 4514,
+              "outputTokens": 100,
+              "cachedInputTokens": 3957
+            },
+            "timing": {
+              "totalSeconds": 4.4232961,
+              "loadSeconds": 0.0230897,
+              "inputSeconds": 1.203555,
+              "outputSeconds": 3.140712
+            },
+            "finish": "tools",
+            "wallSeconds": 4.428675875000001,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 31.83991400676025
+          },
+          {
+            "sequence": 7,
+            "label": "workflow-solo-1",
+            "model": "buro-screen-bonsai25:q2_0",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19142,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.6029447920000021,
+            "usage": {
+              "inputTokens": 4656,
+              "outputTokens": 141,
+              "cachedInputTokens": 4510
+            },
+            "timing": {
+              "totalSeconds": 5.0228127,
+              "loadSeconds": 0.0364118,
+              "inputSeconds": 0.514687,
+              "outputSeconds": 4.426157
+            },
+            "finish": "tools",
+            "wallSeconds": 5.041251124999995,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 31.856077405297643
+          },
+          {
+            "sequence": 8,
+            "label": "workflow-solo-1",
+            "model": "buro-screen-bonsai25:q2_0",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 21733,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.479133624999995,
+            "usage": {
+              "inputTokens": 5355,
+              "outputTokens": 226,
+              "cachedInputTokens": 4652
+            },
+            "timing": {
+              "totalSeconds": 8.6367817,
+              "loadSeconds": 0.0157697,
+              "inputSeconds": 1.419261,
+              "outputSeconds": 7.156868
+            },
+            "finish": "stop",
+            "wallSeconds": 8.647684917000007,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 31.57805900569914
+          }
+        ],
+        "limitations": [
+          "Small isolated actions do not establish repository completion or a general model ranking.",
+          "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+          "No direct NVIDIA telemetry is available through the model API.",
+          "No native process-reuse claim follows from a portable HTTP transport.",
+          "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+          "Hardware, model, fixture and wall deadline must be considered before comparing studies."
+        ]
+      },
+      "metrics": {
+        "taskPhysicalRequests": 5,
+        "reportedTaskRequests": 5,
+        "unknownTaskUsage": 0,
+        "inputTokens": 22204,
+        "cachedInputTokens": 16833,
+        "cachedInputShare": 0.7581066474509097,
+        "outputTokens": 647,
+        "decodeSeconds": 20.324812,
+        "prefillSeconds": 10.186647,
+        "decodeTokensPerSecond": 31.833012772762668,
+        "maxInputTokens": 5355,
+        "wireBytes": 89912,
+        "finishCounts": {
+          "tools": 4,
+          "stop": 1,
+          "length": 0
+        }
+      }
+    },
+    {
+      "label": "flint40b",
+      "engineVersion": "0.40.16",
+      "source": "artifacts/model-screen-2026-11-30-flint40b-1/report.json",
+      "report": {
+        "suite": "workflow",
+        "sourceRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "scriptHash": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf",
+        "harnessManifest": [
+          {
+            "path": "tooling/research/rtx-validation.mjs",
+            "sha256": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf"
+          },
+          {
+            "path": "tooling/research/llama-cpp-profile.mjs",
+            "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+          },
+          {
+            "path": "tooling/research/action-cases.mjs",
+            "sha256": "42aac755c5225e266f9431e7276d20772bbfdaee7b7c109741e2f23968800507"
+          },
+          {
+            "path": "tooling/research/workflow-cases.mjs",
+            "sha256": "25f483de742729291ae1b5a1a6cb92be648a4737db723d0aa4b553477c9229ac"
+          },
+          {
+            "path": "tooling/research/repository-cases.mjs",
+            "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+          },
+          {
+            "path": "tooling/research/analyze-team.mjs",
+            "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+          },
+          {
+            "path": "tooling/research/runtime.mjs",
+            "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+          }
+        ],
+        "protocol": {
+          "contextTokens": 32768,
+          "outputTokens": 2048,
+          "thinking": true,
+          "physicalRequestLimit": 13,
+          "retries": 0,
+          "capacity": 1
+        },
+        "plan": [
+          {
+            "id": "solo-1",
+            "label": "workflow-solo-1",
+            "kind": "workflow",
+            "mode": "solo",
+            "maxRequests": 10,
+            "timeoutSeconds": 180
+          }
+        ],
+        "model": {
+          "id": "flint:40b-a2b-q4_1",
+          "transport": "ollama",
+          "digest": "10f49bd042a0401ab9e976957f83ddde12b7bed4c30459b8ac3157cf872b4509",
+          "size": 25992978608,
+          "details": {
+            "parent_model": "flint-int4-q4_1.gguf",
+            "format": "gguf",
+            "family": "flint",
+            "families": [
+              "flint"
+            ],
+            "parameter_size": "39.8B",
+            "quantization_level": "Q4_1",
+            "context_length": 262144,
+            "embedding_length": 2048,
+            "runner": "llamacpp"
+          },
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ],
+          "initialLoadedModels": []
+        },
+        "controls": [
+          {
+            "name": "action-regression",
+            "passed": false
+          },
+          {
+            "name": "action-fixed",
+            "passed": true
+          }
+        ],
+        "preflight": {
+          "toolCallPassed": true,
+          "followUpPassed": true,
+          "gpuResident": true,
+          "cancellation": {
+            "passed": true,
+            "firstDataSeconds": 0.3399452079999974,
+            "elapsedSeconds": 0.5013755409999939,
+            "code": "MODEL_ABORTED"
+          },
+          "loadedAfterProbe": [
+            {
+              "name": "flint:40b-a2b-q4_1",
+              "digest": "10f49bd042a0401ab9e976957f83ddde12b7bed4c30459b8ac3157cf872b4509",
+              "size": 26388704787,
+              "size_vram": 9666696314,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ],
+          "finalLoadedModels": [
+            {
+              "name": "flint:40b-a2b-q4_1",
+              "digest": "10f49bd042a0401ab9e976957f83ddde12b7bed4c30459b8ac3157cf872b4509",
+              "size": 26388704787,
+              "size_vram": 9666696314,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "cases": [
+          {
+            "label": "workflow-solo-1",
+            "mode": "solo",
+            "kind": "workflow",
+            "checks": {
+              "completed": false,
+              "scope": true,
+              "contents": false,
+              "shape": true,
+              "test": false,
+              "lint": false
+            },
+            "fixtureHash": "e990460f39ba79cad0d4353ad3554bed84de30ace0ca39a947230748b7194676",
+            "status": "failed",
+            "failureKind": "shared-request-limit",
+            "passed": false,
+            "executionSeconds": 48.043478625,
+            "wallSeconds": 48.15302904100001,
+            "attempts": 11,
+            "unknownAttempts": 0,
+            "usage": {
+              "inputTokens": 37029,
+              "outputTokens": 1018,
+              "cachedInputTokens": 33293
+            },
+            "sessions": [
+              {
+                "role": "main",
+                "status": "failed",
+                "attempts": 11,
+                "reportedAttempts": 10,
+                "usage": {
+                  "inputTokens": 37029,
+                  "outputTokens": 1018,
+                  "cachedInputTokens": 33293
+                },
+                "toolCounts": {
+                  "read_file": 3,
+                  "command": 8,
+                  "list_files": 1
+                },
+                "failedTools": 8,
+                "finalReportBytes": 0,
+                "compactions": 0,
+                "repeatWarnings": 0
+              }
+            ],
+            "directCollaborators": 0,
+            "nestedCollaborators": 0,
+            "identicalReadRepeats": 0,
+            "crossSessionReadRepeats": 0,
+            "duplicateReadBytes": 0,
+            "handoffs": [],
+            "finishCounts": {
+              "tools": 10,
+              "stop": 0,
+              "length": 0
+            }
+          }
+        ],
+        "observedRequests": 13,
+        "unknownUsageRequests": 1,
+        "incompleteRequests": 0,
+        "requests": [
+          {
+            "sequence": 1,
+            "label": "preflight",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 549,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 37.479256,
+            "usage": {
+              "inputTokens": 164,
+              "outputTokens": 44,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 38.6906969,
+              "loadSeconds": 35.9939102,
+              "inputSeconds": 1.472503,
+              "outputSeconds": 1.215465
+            },
+            "finish": "tools",
+            "wallSeconds": 38.703348749999996,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 36.20013739597603
+          },
+          {
+            "sequence": 2,
+            "label": "cancellation",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 246,
+            "status": "failed",
+            "httpStatus": 200,
+            "headerSeconds": 0.33564670800000024,
+            "wallSeconds": 0.4996737910000011,
+            "failureCode": "MODEL_ABORTED",
+            "outcome": "unknown"
+          },
+          {
+            "sequence": 3,
+            "label": "tool-follow-up",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 659,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.1827887499999996,
+            "usage": {
+              "inputTokens": 104,
+              "outputTokens": 110,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 4.0258651,
+              "loadSeconds": 0.0143243,
+              "inputSeconds": 1.14605,
+              "outputSeconds": 2.848949
+            },
+            "finish": "stop",
+            "wallSeconds": 4.038201416999996,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 38.6107297814036
+          },
+          {
+            "sequence": 4,
+            "label": "workflow-solo-1",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 14627,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 9.435073458,
+            "usage": {
+              "inputTokens": 2879,
+              "outputTokens": 196,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 14.6094881,
+              "loadSeconds": 0.0241765,
+              "inputSeconds": 9.346528,
+              "outputSeconds": 5.176555
+            },
+            "finish": "tools",
+            "wallSeconds": 14.620435167000004,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 37.86301893827073
+          },
+          {
+            "sequence": 5,
+            "label": "workflow-solo-1",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 16357,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.6720125409999964,
+            "usage": {
+              "inputTokens": 3234,
+              "outputTokens": 156,
+              "cachedInputTokens": 3011
+            },
+            "timing": {
+              "totalSeconds": 5.7858725,
+              "loadSeconds": 0.0106325,
+              "inputSeconds": 1.624259,
+              "outputSeconds": 4.116667999
+            },
+            "finish": "tools",
+            "wallSeconds": 5.796091458000003,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 37.89472457771546
+          },
+          {
+            "sequence": 6,
+            "label": "workflow-solo-1",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 17406,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.3463924999999946,
+            "usage": {
+              "inputTokens": 3451,
+              "outputTokens": 47,
+              "cachedInputTokens": 3326
+            },
+            "timing": {
+              "totalSeconds": 2.5218445,
+              "loadSeconds": 0.0122912,
+              "inputSeconds": 1.282986,
+              "outputSeconds": 1.180088
+            },
+            "finish": "tools",
+            "wallSeconds": 2.536468458000003,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 39.82753828528042
+          },
+          {
+            "sequence": 7,
+            "label": "workflow-solo-1",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 18031,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.1176369169999962,
+            "usage": {
+              "inputTokens": 3559,
+              "outputTokens": 30,
+              "cachedInputTokens": 3488
+            },
+            "timing": {
+              "totalSeconds": 1.9233428,
+              "loadSeconds": 0.0228023,
+              "inputSeconds": 1.035619999,
+              "outputSeconds": 0.809346
+            },
+            "finish": "tools",
+            "wallSeconds": 1.9351006670000062,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 37.06696517929291
+          },
+          {
+            "sequence": 8,
+            "label": "workflow-solo-1",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 18594,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.0356171250000044,
+            "usage": {
+              "inputTokens": 3650,
+              "outputTokens": 75,
+              "cachedInputTokens": 3583
+            },
+            "timing": {
+              "totalSeconds": 2.9552779,
+              "loadSeconds": 0.0123312,
+              "inputSeconds": 0.976747,
+              "outputSeconds": 1.921769
+            },
+            "finish": "tools",
+            "wallSeconds": 2.964190540999989,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 39.02654273224305
+          },
+          {
+            "sequence": 9,
+            "label": "workflow-solo-1",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19384,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.0330885419999978,
+            "usage": {
+              "inputTokens": 3786,
+              "outputTokens": 40,
+              "cachedInputTokens": 3718
+            },
+            "timing": {
+              "totalSeconds": 2.0461795,
+              "loadSeconds": 0.0199823,
+              "inputSeconds": 0.966735,
+              "outputSeconds": 1.016118
+            },
+            "finish": "tools",
+            "wallSeconds": 2.060158083000002,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 39.36550676200992
+          },
+          {
+            "sequence": 10,
+            "label": "workflow-solo-1",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19991,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.0118787500000035,
+            "usage": {
+              "inputTokens": 3887,
+              "outputTokens": 67,
+              "cachedInputTokens": 3818
+            },
+            "timing": {
+              "totalSeconds": 2.7491936,
+              "loadSeconds": 0.0112539,
+              "inputSeconds": 0.951282,
+              "outputSeconds": 1.740804
+            },
+            "finish": "tools",
+            "wallSeconds": 2.7644171249999925,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 38.48796303317318
+          },
+          {
+            "sequence": 11,
+            "label": "workflow-solo-1",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 20723,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.003686207999999,
+            "usage": {
+              "inputTokens": 4015,
+              "outputTokens": 78,
+              "cachedInputTokens": 3948
+            },
+            "timing": {
+              "totalSeconds": 3.075614,
+              "loadSeconds": 0.0108351,
+              "inputSeconds": 0.926065,
+              "outputSeconds": 2.075309
+            },
+            "finish": "tools",
+            "wallSeconds": 3.090171708000009,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 37.584764485674185
+          },
+          {
+            "sequence": 12,
+            "label": "workflow-solo-1",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 21547,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.0211345419999998,
+            "usage": {
+              "inputTokens": 4154,
+              "outputTokens": 161,
+              "cachedInputTokens": 4087
+            },
+            "timing": {
+              "totalSeconds": 5.3987227,
+              "loadSeconds": 0.0111346,
+              "inputSeconds": 0.962575,
+              "outputSeconds": 4.379724
+            },
+            "finish": "tools",
+            "wallSeconds": 5.410213459000006,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 36.7603072705038
+          },
+          {
+            "sequence": 13,
+            "label": "workflow-solo-1",
+            "model": "flint:40b-a2b-q4_1",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 22852,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.1911680830000113,
+            "usage": {
+              "inputTokens": 4414,
+              "outputTokens": 168,
+              "cachedInputTokens": 4314
+            },
+            "timing": {
+              "totalSeconds": 5.8106767,
+              "loadSeconds": 0.0149613,
+              "inputSeconds": 1.129406,
+              "outputSeconds": 4.621878
+            },
+            "finish": "tools",
+            "wallSeconds": 5.83256525,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 36.34886078775771
+          }
+        ],
+        "limitations": [
+          "Small isolated actions do not establish repository completion or a general model ranking.",
+          "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+          "No direct NVIDIA telemetry is available through the model API.",
+          "No native process-reuse claim follows from a portable HTTP transport.",
+          "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+          "Hardware, model, fixture and wall deadline must be considered before comparing studies."
+        ]
+      },
+      "metrics": {
+        "taskPhysicalRequests": 10,
+        "reportedTaskRequests": 10,
+        "unknownTaskUsage": 0,
+        "inputTokens": 37029,
+        "cachedInputTokens": 33293,
+        "cachedInputShare": 0.8991061060250074,
+        "outputTokens": 1018,
+        "decodeSeconds": 27.038258998999996,
+        "prefillSeconds": 19.202202999,
+        "decodeTokensPerSecond": 37.65035315467799,
+        "maxInputTokens": 4414,
+        "wireBytes": 189512,
+        "finishCounts": {
+          "tools": 10,
+          "stop": 0,
+          "length": 0
+        }
+      }
+    },
+    {
+      "label": "gemma12b",
+      "engineVersion": "0.40.16",
+      "source": "artifacts/model-screen-2026-11-30-gemma12b-1/report.json",
+      "report": {
+        "suite": "workflow",
+        "sourceRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "scriptHash": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf",
+        "harnessManifest": [
+          {
+            "path": "tooling/research/rtx-validation.mjs",
+            "sha256": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf"
+          },
+          {
+            "path": "tooling/research/llama-cpp-profile.mjs",
+            "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+          },
+          {
+            "path": "tooling/research/action-cases.mjs",
+            "sha256": "42aac755c5225e266f9431e7276d20772bbfdaee7b7c109741e2f23968800507"
+          },
+          {
+            "path": "tooling/research/workflow-cases.mjs",
+            "sha256": "25f483de742729291ae1b5a1a6cb92be648a4737db723d0aa4b553477c9229ac"
+          },
+          {
+            "path": "tooling/research/repository-cases.mjs",
+            "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+          },
+          {
+            "path": "tooling/research/analyze-team.mjs",
+            "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+          },
+          {
+            "path": "tooling/research/runtime.mjs",
+            "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+          }
+        ],
+        "protocol": {
+          "contextTokens": 32768,
+          "outputTokens": 2048,
+          "thinking": true,
+          "physicalRequestLimit": 13,
+          "retries": 0,
+          "capacity": 1
+        },
+        "plan": [
+          {
+            "id": "solo-1",
+            "label": "workflow-solo-1",
+            "kind": "workflow",
+            "mode": "solo",
+            "maxRequests": 10,
+            "timeoutSeconds": 180
+          }
+        ],
+        "model": {
+          "id": "gemma4:12b",
+          "transport": "ollama",
+          "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+          "size": 8021618941,
+          "details": {
+            "parent_model": "imatrix-20260927-12b/model-q4_K_M.gguf",
+            "format": "gguf",
+            "family": "gemma4",
+            "families": [
+              "gemma4"
+            ],
+            "parameter_size": "11.9B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 262144,
+            "embedding_length": 3840,
+            "runner": "llamacpp"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "audio",
+            "tools",
+            "thinking"
+          ],
+          "initialLoadedModels": []
+        },
+        "controls": [
+          {
+            "name": "action-regression",
+            "passed": false
+          },
+          {
+            "name": "action-fixed",
+            "passed": true
+          }
+        ],
+        "preflight": {
+          "toolCallPassed": true,
+          "followUpPassed": true,
+          "gpuResident": true,
+          "cancellation": {
+            "passed": true,
+            "firstDataSeconds": 0.21655299999999988,
+            "elapsedSeconds": 0.3699389589999992,
+            "code": "MODEL_ABORTED"
+          },
+          "loadedAfterProbe": [
+            {
+              "name": "gemma4:12b",
+              "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+              "size": 1175076207,
+              "size_vram": 1175076207,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ],
+          "finalLoadedModels": [
+            {
+              "name": "gemma4:12b",
+              "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+              "size": 1175076207,
+              "size_vram": 1175076207,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "cases": [
+          {
+            "label": "workflow-solo-1",
+            "mode": "solo",
+            "kind": "workflow",
+            "checks": {
+              "completed": true,
+              "scope": true,
+              "contents": true,
+              "shape": true,
+              "test": true,
+              "lint": true
+            },
+            "fixtureHash": "3834a65395898ab45e039bff0783b95d6891a24076cb8a44ba43748eedbf7d94",
+            "status": "completed",
+            "passed": true,
+            "executionSeconds": 17.636779833,
+            "wallSeconds": 17.780009083,
+            "attempts": 9,
+            "unknownAttempts": 0,
+            "usage": {
+              "inputTokens": 32177,
+              "outputTokens": 608,
+              "cachedInputTokens": 28336
+            },
+            "sessions": [
+              {
+                "role": "main",
+                "status": "completed",
+                "attempts": 9,
+                "reportedAttempts": 9,
+                "usage": {
+                  "inputTokens": 32177,
+                  "outputTokens": 608,
+                  "cachedInputTokens": 28336
+                },
+                "toolCounts": {
+                  "list_files": 2,
+                  "read_file": 3,
+                  "edit_file": 1,
+                  "command": 2
+                },
+                "failedTools": 0,
+                "finalReportBytes": 161,
+                "compactions": 0,
+                "repeatWarnings": 0
+              }
+            ],
+            "directCollaborators": 0,
+            "nestedCollaborators": 0,
+            "identicalReadRepeats": 0,
+            "crossSessionReadRepeats": 0,
+            "duplicateReadBytes": 0,
+            "handoffs": [],
+            "finishCounts": {
+              "tools": 8,
+              "stop": 1,
+              "length": 0
+            }
+          }
+        ],
+        "observedRequests": 12,
+        "unknownUsageRequests": 1,
+        "incompleteRequests": 0,
+        "requests": [
+          {
+            "sequence": 1,
+            "label": "preflight",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 541,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 14.874690334,
+            "usage": {
+              "inputTokens": 100,
+              "outputTokens": 121,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 16.5044495,
+              "loadSeconds": 14.4416329,
+              "inputSeconds": 0.348802,
+              "outputSeconds": 1.708295
+            },
+            "finish": "tools",
+            "wallSeconds": 16.510873125000003,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 70.83085766802573
+          },
+          {
+            "sequence": 2,
+            "label": "cancellation",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 238,
+            "status": "failed",
+            "httpStatus": 200,
+            "headerSeconds": 0.21509037499999978,
+            "wallSeconds": 0.36905529100000056,
+            "failureCode": "MODEL_ABORTED",
+            "outcome": "unknown"
+          },
+          {
+            "sequence": 3,
+            "label": "tool-follow-up",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 893,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.342695667,
+            "usage": {
+              "inputTokens": 214,
+              "outputTokens": 124,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 1.9148711,
+              "loadSeconds": 0.0080852,
+              "inputSeconds": 0.255545,
+              "outputSeconds": 1.574144
+            },
+            "finish": "stop",
+            "wallSeconds": 1.9261116250000014,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 78.77297121483168
+          },
+          {
+            "sequence": 4,
+            "label": "workflow-solo-1",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 14619,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 2.755499916999997,
+            "usage": {
+              "inputTokens": 2779,
+              "outputTokens": 152,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 4.758768,
+              "loadSeconds": 0.0145213,
+              "inputSeconds": 2.587557,
+              "outputSeconds": 2.053728
+            },
+            "finish": "tools",
+            "wallSeconds": 4.768928249999997,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 74.0117483912183
+          },
+          {
+            "sequence": 5,
+            "label": "workflow-solo-1",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 15798,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.6269845829999977,
+            "usage": {
+              "inputTokens": 3047,
+              "outputTokens": 55,
+              "cachedInputTokens": 2915
+            },
+            "timing": {
+              "totalSeconds": 1.411243,
+              "loadSeconds": 0.0123504,
+              "inputSeconds": 0.580704,
+              "outputSeconds": 0.78993
+            },
+            "finish": "tools",
+            "wallSeconds": 1.4293703749999986,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 69.6264225944071
+          },
+          {
+            "sequence": 6,
+            "label": "workflow-solo-1",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 16403,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.5473949580000008,
+            "usage": {
+              "inputTokens": 3184,
+              "outputTokens": 40,
+              "cachedInputTokens": 3101
+            },
+            "timing": {
+              "totalSeconds": 1.1024129,
+              "loadSeconds": 0.0103472,
+              "inputSeconds": 0.508394,
+              "outputSeconds": 0.556481
+            },
+            "finish": "tools",
+            "wallSeconds": 1.1181146660000012,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 71.88026185979396
+          },
+          {
+            "sequence": 7,
+            "label": "workflow-solo-1",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 17096,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.5294182079999992,
+            "usage": {
+              "inputTokens": 3338,
+              "outputTokens": 111,
+              "cachedInputTokens": 3224
+            },
+            "timing": {
+              "totalSeconds": 2.146021,
+              "loadSeconds": 0.0152197,
+              "inputSeconds": 0.484064,
+              "outputSeconds": 1.620299
+            },
+            "finish": "tools",
+            "wallSeconds": 2.156557375,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 68.50587453303372
+          },
+          {
+            "sequence": 8,
+            "label": "workflow-solo-1",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 18118,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.5017440830000014,
+            "usage": {
+              "inputTokens": 3573,
+              "outputTokens": 45,
+              "cachedInputTokens": 3449
+            },
+            "timing": {
+              "totalSeconds": 1.1498289,
+              "loadSeconds": 0.0138969,
+              "inputSeconds": 0.461046,
+              "outputSeconds": 0.651745
+            },
+            "finish": "tools",
+            "wallSeconds": 1.1623372500000004,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 69.04540886389616
+          },
+          {
+            "sequence": 9,
+            "label": "workflow-solo-1",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19009,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.5878643330000014,
+            "usage": {
+              "inputTokens": 3781,
+              "outputTokens": 66,
+              "cachedInputTokens": 3617
+            },
+            "timing": {
+              "totalSeconds": 1.4719889,
+              "loadSeconds": 0.0158801,
+              "inputSeconds": 0.541043,
+              "outputSeconds": 0.886706
+            },
+            "finish": "tools",
+            "wallSeconds": 1.4868812920000019,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 74.43278831991664
+          },
+          {
+            "sequence": 10,
+            "label": "workflow-solo-1",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19630,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.5841044999999977,
+            "usage": {
+              "inputTokens": 3930,
+              "outputTokens": 38,
+              "cachedInputTokens": 3846
+            },
+            "timing": {
+              "totalSeconds": 1.1368088,
+              "loadSeconds": 0.0183753,
+              "inputSeconds": 0.536995,
+              "outputSeconds": 0.555621
+            },
+            "finish": "tools",
+            "wallSeconds": 1.1482568339999961,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 68.39194342906406
+          },
+          {
+            "sequence": 11,
+            "label": "workflow-solo-1",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 20509,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.7097515000000058,
+            "usage": {
+              "inputTokens": 4186,
+              "outputTokens": 32,
+              "cachedInputTokens": 3967
+            },
+            "timing": {
+              "totalSeconds": 1.1280863,
+              "loadSeconds": 0.0114516,
+              "inputSeconds": 0.654909,
+              "outputSeconds": 0.42158
+            },
+            "finish": "tools",
+            "wallSeconds": 1.1396759999999995,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 75.9049290763319
+          },
+          {
+            "sequence": 12,
+            "label": "workflow-solo-1",
+            "model": "gemma4:12b",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 21195,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.7744913750000051,
+            "usage": {
+              "inputTokens": 4359,
+              "outputTokens": 69,
+              "cachedInputTokens": 4217
+            },
+            "timing": {
+              "totalSeconds": 1.9811798,
+              "loadSeconds": 0.0425698,
+              "inputSeconds": 0.702289,
+              "outputSeconds": 1.20959
+            },
+            "finish": "stop",
+            "wallSeconds": 1.9925553339999968,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 57.044122388577954
+          }
+        ],
+        "limitations": [
+          "Small isolated actions do not establish repository completion or a general model ranking.",
+          "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+          "No direct NVIDIA telemetry is available through the model API.",
+          "No native process-reuse claim follows from a portable HTTP transport.",
+          "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+          "Hardware, model, fixture and wall deadline must be considered before comparing studies."
+        ]
+      },
+      "metrics": {
+        "taskPhysicalRequests": 9,
+        "reportedTaskRequests": 9,
+        "unknownTaskUsage": 0,
+        "inputTokens": 32177,
+        "cachedInputTokens": 28336,
+        "cachedInputShare": 0.8806290207290922,
+        "outputTokens": 608,
+        "decodeSeconds": 8.74568,
+        "prefillSeconds": 7.057001,
+        "decodeTokensPerSecond": 69.5200373212832,
+        "maxInputTokens": 4359,
+        "wireBytes": 162377,
+        "finishCounts": {
+          "tools": 8,
+          "stop": 1,
+          "length": 0
+        }
+      }
+    },
+    {
+      "label": "inkling26b-after-update",
+      "engineVersion": "0.40.19",
+      "source": "artifacts/model-screen-2026-11-30-inkling26b-after-update-1/report.json",
+      "report": {
+        "suite": "workflow",
+        "sourceRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "scriptHash": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf",
+        "harnessManifest": [
+          {
+            "path": "tooling/research/rtx-validation.mjs",
+            "sha256": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf"
+          },
+          {
+            "path": "tooling/research/llama-cpp-profile.mjs",
+            "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+          },
+          {
+            "path": "tooling/research/action-cases.mjs",
+            "sha256": "42aac755c5225e266f9431e7276d20772bbfdaee7b7c109741e2f23968800507"
+          },
+          {
+            "path": "tooling/research/workflow-cases.mjs",
+            "sha256": "25f483de742729291ae1b5a1a6cb92be648a4737db723d0aa4b553477c9229ac"
+          },
+          {
+            "path": "tooling/research/repository-cases.mjs",
+            "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+          },
+          {
+            "path": "tooling/research/analyze-team.mjs",
+            "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+          },
+          {
+            "path": "tooling/research/runtime.mjs",
+            "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+          }
+        ],
+        "protocol": {
+          "contextTokens": 32768,
+          "outputTokens": 2048,
+          "thinking": true,
+          "physicalRequestLimit": 13,
+          "retries": 0,
+          "capacity": 1
+        },
+        "plan": [
+          {
+            "id": "solo-1",
+            "label": "workflow-solo-1",
+            "kind": "workflow",
+            "mode": "solo",
+            "maxRequests": 10,
+            "timeoutSeconds": 180
+          }
+        ],
+        "model": {
+          "id": "inkling-2-mini:26b-a5b-iq4_NL",
+          "transport": "ollama",
+          "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+          "size": 19019130321,
+          "details": {
+            "parent_model": "inkling-2-mini:26b-a5b-iq4_NL",
+            "format": "gguf",
+            "family": "inkling2_loop",
+            "families": [
+              "inkling2_loop"
+            ],
+            "parameter_size": "26.1B",
+            "quantization_level": "IQ4_NL",
+            "context_length": 1048576,
+            "embedding_length": 2304,
+            "runner": "llamacpp"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "initialLoadedModels": []
+        },
+        "controls": [
+          {
+            "name": "action-regression",
+            "passed": false
+          },
+          {
+            "name": "action-fixed",
+            "passed": true
+          }
+        ],
+        "preflight": {
+          "toolCallPassed": true,
+          "followUpPassed": true,
+          "gpuResident": true,
+          "interrupted": true,
+          "cancellation": {
+            "passed": true,
+            "firstDataSeconds": 2.520556834000003,
+            "elapsedSeconds": 2.6954189170000027,
+            "code": "MODEL_ABORTED"
+          },
+          "loadedAfterProbe": [
+            {
+              "name": "inkling-2-mini:26b-a5b-iq4_NL",
+              "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+              "size": 11912483962,
+              "size_vram": 11912483962,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ],
+          "finalLoadedModels": [
+            {
+              "name": "inkling-2-mini:26b-a5b-iq4_NL",
+              "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+              "size": 11912483962,
+              "size_vram": 11912483962,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "cases": [
+          {
+            "label": "workflow-solo-1",
+            "mode": "solo",
+            "kind": "workflow",
+            "checks": {
+              "completed": false,
+              "scope": true,
+              "contents": true,
+              "shape": true,
+              "test": true,
+              "lint": true
+            },
+            "fixtureHash": "92ecedcc29e79708fc534cb6e4ddff7cebd3aa9255c0d3d8c18e22fec79236e7",
+            "status": "interrupted",
+            "failureKind": "other",
+            "passed": false,
+            "executionSeconds": 93.01592875,
+            "wallSeconds": 93.156011041,
+            "attempts": 6,
+            "unknownAttempts": 1,
+            "usage": {
+              "inputTokens": 25438,
+              "outputTokens": 382,
+              "cachedInputTokens": 20066
+            },
+            "sessions": [
+              {
+                "role": "main",
+                "status": "interrupted",
+                "attempts": 6,
+                "reportedAttempts": 5,
+                "usage": {
+                  "inputTokens": 25438,
+                  "outputTokens": 382,
+                  "cachedInputTokens": 20066
+                },
+                "toolCounts": {
+                  "list_files": 4,
+                  "read_file": 3,
+                  "edit_file": 1,
+                  "verification_run": 1
+                },
+                "failedTools": 0,
+                "finalReportBytes": 0,
+                "compactions": 0,
+                "repeatWarnings": 0
+              }
+            ],
+            "directCollaborators": 0,
+            "nestedCollaborators": 0,
+            "identicalReadRepeats": 0,
+            "crossSessionReadRepeats": 0,
+            "duplicateReadBytes": 0,
+            "handoffs": [],
+            "finishCounts": {
+              "tools": 5,
+              "stop": 0,
+              "length": 0
+            }
+          }
+        ],
+        "observedRequests": 9,
+        "unknownUsageRequests": 2,
+        "incompleteRequests": 0,
+        "requests": [
+          {
+            "sequence": 1,
+            "label": "preflight",
+            "model": "inkling-2-mini:26b-a5b-iq4_NL",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 560,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 92.923164292,
+            "usage": {
+              "inputTokens": 151,
+              "outputTokens": 72,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 100.8864985,
+              "loadSeconds": 62.0838137,
+              "inputSeconds": 23.697364,
+              "outputSeconds": 15.078408
+            },
+            "finish": "tools",
+            "wallSeconds": 100.926439875,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 4.775039911375259
+          },
+          {
+            "sequence": 2,
+            "label": "cancellation",
+            "model": "inkling-2-mini:26b-a5b-iq4_NL",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 257,
+            "status": "failed",
+            "httpStatus": 200,
+            "headerSeconds": 2.515372292,
+            "wallSeconds": 2.693409500000009,
+            "failureCode": "MODEL_ABORTED",
+            "outcome": "unknown"
+          },
+          {
+            "sequence": 3,
+            "label": "tool-follow-up",
+            "model": "inkling-2-mini:26b-a5b-iq4_NL",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 684,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 3.0887152499999937,
+            "usage": {
+              "inputTokens": 148,
+              "outputTokens": 87,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 12.2542457,
+              "loadSeconds": 0.0291139,
+              "inputSeconds": 2.167594,
+              "outputSeconds": 9.547029
+            },
+            "finish": "stop",
+            "wallSeconds": 12.274166125000004,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 9.112782625882879
+          },
+          {
+            "sequence": 4,
+            "label": "workflow-solo-1",
+            "model": "inkling-2-mini:26b-a5b-iq4_NL",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 14653,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 27.283880208999996,
+            "usage": {
+              "inputTokens": 4327,
+              "outputTokens": 42,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 31.21975,
+              "loadSeconds": 0.0516041,
+              "inputSeconds": 26.717542,
+              "outputSeconds": 4.394461
+            },
+            "finish": "tools",
+            "wallSeconds": 31.23263137500001,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 9.557486117182517
+          },
+          {
+            "sequence": 5,
+            "label": "workflow-solo-1",
+            "model": "inkling-2-mini:26b-a5b-iq4_NL",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 15362,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 6.324124291999993,
+            "usage": {
+              "inputTokens": 4535,
+              "outputTokens": 160,
+              "cachedInputTokens": 4368
+            },
+            "timing": {
+              "totalSeconds": 21.7409209,
+              "loadSeconds": 0.0250821,
+              "inputSeconds": 2.890053,
+              "outputSeconds": 18.801158
+            },
+            "finish": "tools",
+            "wallSeconds": 21.75448337499998,
+            "continuationObserved": false,
+            "decodeTokensPerSecond": 8.51011411105635
+          },
+          {
+            "sequence": 6,
+            "label": "workflow-solo-1",
+            "model": "inkling-2-mini:26b-a5b-iq4_NL",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 18136,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 10.14972870800001,
+            "usage": {
+              "inputTokens": 5347,
+              "outputTokens": 36,
+              "cachedInputTokens": 4694
+            },
+            "timing": {
+              "totalSeconds": 10.1507088,
+              "loadSeconds": 0.0613671,
+              "inputSeconds": 6.072383,
+              "outputSeconds": 3.980698
+            },
+            "finish": "tools",
+            "wallSeconds": 10.162500959000026,
+            "continuationObserved": false,
+            "decodeTokensPerSecond": 9.043640085231283
+          },
+          {
+            "sequence": 7,
+            "label": "workflow-solo-1",
+            "model": "inkling-2-mini:26b-a5b-iq4_NL",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 18749,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 3.241979082999984,
+            "usage": {
+              "inputTokens": 5516,
+              "outputTokens": 107,
+              "cachedInputTokens": 5382
+            },
+            "timing": {
+              "totalSeconds": 18.5223851,
+              "loadSeconds": 0.0153979,
+              "inputSeconds": 2.699831,
+              "outputSeconds": 15.762571
+            },
+            "finish": "tools",
+            "wallSeconds": 18.544066499999985,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 6.788232706453789
+          },
+          {
+            "sequence": 8,
+            "label": "workflow-solo-1",
+            "model": "inkling-2-mini:26b-a5b-iq4_NL",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19450,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 7.233395959000016,
+            "usage": {
+              "inputTokens": 5713,
+              "outputTokens": 37,
+              "cachedInputTokens": 5622
+            },
+            "timing": {
+              "totalSeconds": 7.228163,
+              "loadSeconds": 0.0147282,
+              "inputSeconds": 2.596829,
+              "outputSeconds": 4.586323
+            },
+            "finish": "tools",
+            "wallSeconds": 7.245656665999995,
+            "continuationObserved": false,
+            "decodeTokensPerSecond": 8.067464938688357
+          },
+          {
+            "sequence": 9,
+            "label": "workflow-solo-1",
+            "model": "inkling-2-mini:26b-a5b-iq4_NL",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 20574,
+            "status": "failed",
+            "headerSeconds": 2.6992531250000176,
+            "wallSeconds": 2.711602375000017,
+            "failureCode": "MODEL_ABORTED",
+            "outcome": "unknown"
+          }
+        ],
+        "limitations": [
+          "Small isolated actions do not establish repository completion or a general model ranking.",
+          "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+          "No direct NVIDIA telemetry is available through the model API.",
+          "No native process-reuse claim follows from a portable HTTP transport.",
+          "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+          "Hardware, model, fixture and wall deadline must be considered before comparing studies."
+        ]
+      },
+      "metrics": {
+        "taskPhysicalRequests": 6,
+        "reportedTaskRequests": 5,
+        "unknownTaskUsage": 1,
+        "inputTokens": 25438,
+        "cachedInputTokens": 20066,
+        "cachedInputShare": 0.7888198757763976,
+        "outputTokens": 382,
+        "decodeSeconds": 47.525211,
+        "prefillSeconds": 40.97663800000001,
+        "decodeTokensPerSecond": 8.03783911659014,
+        "maxInputTokens": 5713,
+        "wireBytes": 106924,
+        "finishCounts": {
+          "tools": 5,
+          "stop": 0,
+          "length": 0
+        }
+      }
+    },
+    {
+      "label": "mimo9b",
+      "engineVersion": "0.40.16",
+      "source": "artifacts/model-screen-2026-11-30-mimo9b-1/report.json",
+      "report": {
+        "suite": "workflow",
+        "sourceRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "scriptHash": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf",
+        "harnessManifest": [
+          {
+            "path": "tooling/research/rtx-validation.mjs",
+            "sha256": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf"
+          },
+          {
+            "path": "tooling/research/llama-cpp-profile.mjs",
+            "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+          },
+          {
+            "path": "tooling/research/action-cases.mjs",
+            "sha256": "42aac755c5225e266f9431e7276d20772bbfdaee7b7c109741e2f23968800507"
+          },
+          {
+            "path": "tooling/research/workflow-cases.mjs",
+            "sha256": "25f483de742729291ae1b5a1a6cb92be648a4737db723d0aa4b553477c9229ac"
+          },
+          {
+            "path": "tooling/research/repository-cases.mjs",
+            "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+          },
+          {
+            "path": "tooling/research/analyze-team.mjs",
+            "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+          },
+          {
+            "path": "tooling/research/runtime.mjs",
+            "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+          }
+        ],
+        "protocol": {
+          "contextTokens": 32768,
+          "outputTokens": 2048,
+          "thinking": true,
+          "physicalRequestLimit": 13,
+          "retries": 0,
+          "capacity": 1
+        },
+        "plan": [
+          {
+            "id": "solo-1",
+            "label": "workflow-solo-1",
+            "kind": "workflow",
+            "mode": "solo",
+            "maxRequests": 10,
+            "timeoutSeconds": 180
+          }
+        ],
+        "model": {
+          "id": "mimo-v2.6:9b-q4_K_M",
+          "transport": "ollama",
+          "digest": "cc58eacf0e3e4a96556657fe6f29c80ca38401bf242eec83f4eee074dd02bc86",
+          "size": 6550811033,
+          "details": {
+            "parent_model": "model-q4_K_M.gguf",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "9.0B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 262144,
+            "embedding_length": 4096,
+            "runner": "llamacpp"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "initialLoadedModels": []
+        },
+        "controls": [
+          {
+            "name": "action-regression",
+            "passed": false
+          },
+          {
+            "name": "action-fixed",
+            "passed": true
+          }
+        ],
+        "preflight": {
+          "toolCallPassed": true,
+          "followUpPassed": true,
+          "gpuResident": true,
+          "cancellation": {
+            "passed": true,
+            "firstDataSeconds": 0.1566729579999992,
+            "elapsedSeconds": 0.30829141699999674,
+            "code": "MODEL_ABORTED"
+          },
+          "loadedAfterProbe": [
+            {
+              "name": "mimo-v2.6:9b-q4_K_M",
+              "digest": "cc58eacf0e3e4a96556657fe6f29c80ca38401bf242eec83f4eee074dd02bc86",
+              "size": 6575221636,
+              "size_vram": 6575221636,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ],
+          "finalLoadedModels": [
+            {
+              "name": "mimo-v2.6:9b-q4_K_M",
+              "digest": "cc58eacf0e3e4a96556657fe6f29c80ca38401bf242eec83f4eee074dd02bc86",
+              "size": 6575221636,
+              "size_vram": 6575221636,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "cases": [
+          {
+            "label": "workflow-solo-1",
+            "mode": "solo",
+            "kind": "workflow",
+            "checks": {
+              "completed": true,
+              "scope": true,
+              "contents": true,
+              "shape": true,
+              "test": true,
+              "lint": true
+            },
+            "fixtureHash": "d6ea7dd96defed08e398d9c0894c9d605945e14f36c586699acd0132b8c76169",
+            "status": "completed",
+            "passed": true,
+            "executionSeconds": 24.757077125,
+            "wallSeconds": 24.895862541,
+            "attempts": 8,
+            "unknownAttempts": 0,
+            "usage": {
+              "inputTokens": 34015,
+              "outputTokens": 1036,
+              "cachedInputTokens": 28668
+            },
+            "sessions": [
+              {
+                "role": "main",
+                "status": "completed",
+                "attempts": 8,
+                "reportedAttempts": 8,
+                "usage": {
+                  "inputTokens": 34015,
+                  "outputTokens": 1036,
+                  "cachedInputTokens": 28668
+                },
+                "toolCounts": {
+                  "list_files": 2,
+                  "work_read": 1,
+                  "read_file": 6,
+                  "edit_file": 1,
+                  "command": 3
+                },
+                "failedTools": 1,
+                "finalReportBytes": 1230,
+                "compactions": 0,
+                "repeatWarnings": 0
+              }
+            ],
+            "directCollaborators": 0,
+            "nestedCollaborators": 0,
+            "identicalReadRepeats": 0,
+            "crossSessionReadRepeats": 0,
+            "duplicateReadBytes": 0,
+            "handoffs": [],
+            "finishCounts": {
+              "tools": 7,
+              "stop": 1,
+              "length": 0
+            }
+          }
+        ],
+        "observedRequests": 11,
+        "unknownUsageRequests": 1,
+        "incompleteRequests": 0,
+        "requests": [
+          {
+            "sequence": 1,
+            "label": "preflight",
+            "model": "mimo-v2.6:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 550,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 16.228289999999998,
+            "usage": {
+              "inputTokens": 123,
+              "outputTokens": 46,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 17.0546787,
+              "loadSeconds": 15.9679162,
+              "inputSeconds": 0.246412,
+              "outputSeconds": 0.826143
+            },
+            "finish": "tools",
+            "wallSeconds": 17.065239125,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 55.680433048515816
+          },
+          {
+            "sequence": 2,
+            "label": "cancellation",
+            "model": "mimo-v2.6:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 247,
+            "status": "failed",
+            "httpStatus": 200,
+            "headerSeconds": 0.15506583299999693,
+            "wallSeconds": 0.3078474580000002,
+            "failureCode": "MODEL_ABORTED",
+            "outcome": "unknown"
+          },
+          {
+            "sequence": 3,
+            "label": "tool-follow-up",
+            "model": "mimo-v2.6:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 650,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.18526258299999973,
+            "usage": {
+              "inputTokens": 123,
+              "outputTokens": 57,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 1.209107,
+              "loadSeconds": 0.0301697,
+              "inputSeconds": 0.120898,
+              "outputSeconds": 1.027111
+            },
+            "finish": "stop",
+            "wallSeconds": 1.2147686670000002,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 55.49546251573588
+          },
+          {
+            "sequence": 4,
+            "label": "workflow-solo-1",
+            "model": "mimo-v2.6:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 14626,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.7699650419999997,
+            "usage": {
+              "inputTokens": 3123,
+              "outputTokens": 40,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 2.4766191,
+              "loadSeconds": 0.0302126,
+              "inputSeconds": 1.664362,
+              "outputSeconds": 0.730247
+            },
+            "finish": "tools",
+            "wallSeconds": 2.4879811660000013,
+            "continuationObserved": false,
+            "decodeTokensPerSecond": 54.77598675516641
+          },
+          {
+            "sequence": 5,
+            "label": "workflow-solo-1",
+            "model": "mimo-v2.6:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 15871,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.575096458,
+            "usage": {
+              "inputTokens": 3356,
+              "outputTokens": 52,
+              "cachedInputTokens": 3119
+            },
+            "timing": {
+              "totalSeconds": 1.2086953,
+              "loadSeconds": 0.0094585,
+              "inputSeconds": 0.220671,
+              "outputSeconds": 0.954773
+            },
+            "finish": "tools",
+            "wallSeconds": 1.2239134169999997,
+            "continuationObserved": false,
+            "decodeTokensPerSecond": 54.4632074849205
+          },
+          {
+            "sequence": 6,
+            "label": "workflow-solo-1",
+            "model": "mimo-v2.6:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 17720,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.6805329579999998,
+            "usage": {
+              "inputTokens": 3733,
+              "outputTokens": 60,
+              "cachedInputTokens": 3352
+            },
+            "timing": {
+              "totalSeconds": 1.4239155,
+              "loadSeconds": 0.0076063,
+              "inputSeconds": 0.289562,
+              "outputSeconds": 1.107984
+            },
+            "finish": "tools",
+            "wallSeconds": 1.438695208000001,
+            "continuationObserved": false,
+            "decodeTokensPerSecond": 54.15240653294632
+          },
+          {
+            "sequence": 7,
+            "label": "workflow-solo-1",
+            "model": "mimo-v2.6:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19887,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.4188471669999999,
+            "usage": {
+              "inputTokens": 4250,
+              "outputTokens": 119,
+              "cachedInputTokens": 3729
+            },
+            "timing": {
+              "totalSeconds": 2.6350827,
+              "loadSeconds": 0.0050553,
+              "inputSeconds": 0.377203,
+              "outputSeconds": 2.220961
+            },
+            "finish": "tools",
+            "wallSeconds": 2.6473567919999987,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 53.5804095614466
+          },
+          {
+            "sequence": 8,
+            "label": "workflow-solo-1",
+            "model": "mimo-v2.6:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 20716,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.25558750000000147,
+            "usage": {
+              "inputTokens": 4442,
+              "outputTokens": 65,
+              "cachedInputTokens": 4246
+            },
+            "timing": {
+              "totalSeconds": 1.4457697,
+              "loadSeconds": 0.0042679,
+              "inputSeconds": 0.199785,
+              "outputSeconds": 1.20791
+            },
+            "finish": "tools",
+            "wallSeconds": 1.4602439589999994,
+            "continuationObserved": false,
+            "decodeTokensPerSecond": 53.8119561887889
+          },
+          {
+            "sequence": 9,
+            "label": "workflow-solo-1",
+            "model": "mimo-v2.6:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 22158,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.3445874159999985,
+            "usage": {
+              "inputTokens": 4811,
+              "outputTokens": 41,
+              "cachedInputTokens": 4438
+            },
+            "timing": {
+              "totalSeconds": 1.0964585,
+              "loadSeconds": 0.0322355,
+              "inputSeconds": 0.284655,
+              "outputSeconds": 0.752427
+            },
+            "finish": "tools",
+            "wallSeconds": 1.1045773750000007,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 54.490335939566236
+          },
+          {
+            "sequence": 10,
+            "label": "workflow-solo-1",
+            "model": "mimo-v2.6:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 22843,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.24530454200000168,
+            "usage": {
+              "inputTokens": 4981,
+              "outputTokens": 210,
+              "cachedInputTokens": 4807
+            },
+            "timing": {
+              "totalSeconds": 4.1801095,
+              "loadSeconds": 0.0269601,
+              "inputSeconds": 0.193013,
+              "outputSeconds": 3.937432
+            },
+            "finish": "tools",
+            "wallSeconds": 4.19496875,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 53.3342544074412
+          },
+          {
+            "sequence": 11,
+            "label": "workflow-solo-1",
+            "model": "mimo-v2.6:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 24237,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.32313991700000044,
+            "usage": {
+              "inputTokens": 5319,
+              "outputTokens": 449,
+              "cachedInputTokens": 4977
+            },
+            "timing": {
+              "totalSeconds": 8.778188,
+              "loadSeconds": 0.0120284,
+              "inputSeconds": 0.280939,
+              "outputSeconds": 8.458210999
+            },
+            "finish": "stop",
+            "wallSeconds": 8.790674583,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 53.08451161280849
+          }
+        ],
+        "limitations": [
+          "Small isolated actions do not establish repository completion or a general model ranking.",
+          "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+          "No direct NVIDIA telemetry is available through the model API.",
+          "No native process-reuse claim follows from a portable HTTP transport.",
+          "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+          "Hardware, model, fixture and wall deadline must be considered before comparing studies."
+        ]
+      },
+      "metrics": {
+        "taskPhysicalRequests": 8,
+        "reportedTaskRequests": 8,
+        "unknownTaskUsage": 0,
+        "inputTokens": 34015,
+        "cachedInputTokens": 28668,
+        "cachedInputShare": 0.8428046450095547,
+        "outputTokens": 1036,
+        "decodeSeconds": 19.369944998999998,
+        "prefillSeconds": 3.51019,
+        "decodeTokensPerSecond": 53.48492213341262,
+        "maxInputTokens": 5319,
+        "wireBytes": 158058,
+        "finishCounts": {
+          "tools": 7,
+          "stop": 1,
+          "length": 0
+        }
+      }
+    },
+    {
+      "label": "nemotron30b-after-update",
+      "engineVersion": "0.40.19",
+      "source": "artifacts/model-screen-2026-11-30-nemotron30b-after-update-1/report.json",
+      "report": {
+        "suite": "workflow",
+        "sourceRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "scriptHash": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf",
+        "harnessManifest": [
+          {
+            "path": "tooling/research/rtx-validation.mjs",
+            "sha256": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf"
+          },
+          {
+            "path": "tooling/research/llama-cpp-profile.mjs",
+            "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+          },
+          {
+            "path": "tooling/research/action-cases.mjs",
+            "sha256": "42aac755c5225e266f9431e7276d20772bbfdaee7b7c109741e2f23968800507"
+          },
+          {
+            "path": "tooling/research/workflow-cases.mjs",
+            "sha256": "25f483de742729291ae1b5a1a6cb92be648a4737db723d0aa4b553477c9229ac"
+          },
+          {
+            "path": "tooling/research/repository-cases.mjs",
+            "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+          },
+          {
+            "path": "tooling/research/analyze-team.mjs",
+            "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+          },
+          {
+            "path": "tooling/research/runtime.mjs",
+            "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+          }
+        ],
+        "protocol": {
+          "contextTokens": 32768,
+          "outputTokens": 2048,
+          "thinking": true,
+          "physicalRequestLimit": 13,
+          "retries": 0,
+          "capacity": 1
+        },
+        "plan": [
+          {
+            "id": "solo-1",
+            "label": "workflow-solo-1",
+            "kind": "workflow",
+            "mode": "solo",
+            "maxRequests": 10,
+            "timeoutSeconds": 180
+          }
+        ],
+        "model": {
+          "id": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+          "transport": "ollama",
+          "digest": "e7a64ff15fb174c42b4f463e5c888c4f2c7b9cabf9e8d65a1c0874405426c1b2",
+          "size": 25430749387,
+          "details": {
+            "parent_model": "nemotron3.5:30b-a3b-q4_K_M",
+            "format": "gguf",
+            "family": "nemotron_h_moe",
+            "families": [
+              "nemotron_h_moe"
+            ],
+            "parameter_size": "32.9B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 1048576,
+            "embedding_length": 2688,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ],
+          "initialLoadedModels": []
+        },
+        "controls": [
+          {
+            "name": "action-regression",
+            "passed": false
+          },
+          {
+            "name": "action-fixed",
+            "passed": true
+          }
+        ],
+        "preflight": {
+          "toolCallPassed": true,
+          "followUpPassed": true,
+          "gpuResident": true,
+          "cancellation": {
+            "passed": true,
+            "firstDataSeconds": 1.0302765,
+            "elapsedSeconds": 1.1964376249999986,
+            "code": "MODEL_ABORTED"
+          },
+          "loadedAfterProbe": [
+            {
+              "name": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+              "digest": "e7a64ff15fb174c42b4f463e5c888c4f2c7b9cabf9e8d65a1c0874405426c1b2",
+              "size": 26869277651,
+              "size_vram": 10156737820,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ],
+          "finalLoadedModels": [
+            {
+              "name": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+              "digest": "e7a64ff15fb174c42b4f463e5c888c4f2c7b9cabf9e8d65a1c0874405426c1b2",
+              "size": 26869277651,
+              "size_vram": 10156737820,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "cases": [
+          {
+            "label": "workflow-solo-1",
+            "mode": "solo",
+            "kind": "workflow",
+            "checks": {
+              "completed": false,
+              "scope": true,
+              "contents": true,
+              "shape": true,
+              "test": false,
+              "lint": false
+            },
+            "fixtureHash": "2a887e2543cd662e05e0ccf42f4476532480d87063d97e48240b36e0c5d7fd22",
+            "status": "failed",
+            "failureKind": "shared-request-limit",
+            "passed": false,
+            "executionSeconds": 71.9229565,
+            "wallSeconds": 72.026846875,
+            "attempts": 11,
+            "unknownAttempts": 0,
+            "usage": {
+              "inputTokens": 56832,
+              "outputTokens": 1535,
+              "cachedInputTokens": 50917
+            },
+            "sessions": [
+              {
+                "role": "main",
+                "status": "failed",
+                "attempts": 11,
+                "reportedAttempts": 10,
+                "usage": {
+                  "inputTokens": 56832,
+                  "outputTokens": 1535,
+                  "cachedInputTokens": 50917
+                },
+                "toolCounts": {
+                  "list_files": 3,
+                  "read_file": 5,
+                  "edit_file": 1,
+                  "command": 1
+                },
+                "failedTools": 0,
+                "finalReportBytes": 0,
+                "compactions": 0,
+                "repeatWarnings": 0
+              }
+            ],
+            "directCollaborators": 0,
+            "nestedCollaborators": 0,
+            "identicalReadRepeats": 0,
+            "crossSessionReadRepeats": 0,
+            "duplicateReadBytes": 0,
+            "handoffs": [],
+            "finishCounts": {
+              "tools": 10,
+              "stop": 0,
+              "length": 0
+            }
+          }
+        ],
+        "observedRequests": 13,
+        "unknownUsageRequests": 1,
+        "incompleteRequests": 0,
+        "requests": [
+          {
+            "sequence": 1,
+            "label": "preflight",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 568,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 42.119009125,
+            "usage": {
+              "inputTokens": 318,
+              "outputTokens": 63,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 43.8965477,
+              "loadSeconds": 35.2239441,
+              "inputSeconds": 6.874638,
+              "outputSeconds": 1.781028
+            },
+            "finish": "tools",
+            "wallSeconds": 43.921759,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 35.372829624239486
+          },
+          {
+            "sequence": 2,
+            "label": "cancellation",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 265,
+            "status": "failed",
+            "httpStatus": 200,
+            "headerSeconds": 1.0226468750000057,
+            "wallSeconds": 1.1952539170000018,
+            "failureCode": "MODEL_ABORTED",
+            "outcome": "unknown"
+          },
+          {
+            "sequence": 3,
+            "label": "tool-follow-up",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 702,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.6033247499999999,
+            "usage": {
+              "inputTokens": 160,
+              "outputTokens": 148,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 5.4975872,
+              "loadSeconds": 0.0132369,
+              "inputSeconds": 1.453954,
+              "outputSeconds": 3.900288
+            },
+            "finish": "stop",
+            "wallSeconds": 5.511493583000003,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 37.94591578878278
+          },
+          {
+            "sequence": 4,
+            "label": "workflow-solo-1",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 14662,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 14.365072791000006,
+            "usage": {
+              "inputTokens": 4275,
+              "outputTokens": 212,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 20.0717014,
+              "loadSeconds": 0.0307856,
+              "inputSeconds": 14.247145,
+              "outputSeconds": 5.708029
+            },
+            "finish": "tools",
+            "wallSeconds": 20.08453391600001,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 37.1406662439872
+          },
+          {
+            "sequence": 5,
+            "label": "workflow-solo-1",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 16011,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.5732355840000092,
+            "usage": {
+              "inputTokens": 4607,
+              "outputTokens": 115,
+              "cachedInputTokens": 4486
+            },
+            "timing": {
+              "totalSeconds": 4.3573366,
+              "loadSeconds": 0.0194603,
+              "inputSeconds": 1.514642,
+              "outputSeconds": 2.788486
+            },
+            "finish": "tools",
+            "wallSeconds": 4.372597208000006,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 41.241017527073836
+          },
+          {
+            "sequence": 6,
+            "label": "workflow-solo-1",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 16740,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.5322883749999892,
+            "usage": {
+              "inputTokens": 4804,
+              "outputTokens": 115,
+              "cachedInputTokens": 4721
+            },
+            "timing": {
+              "totalSeconds": 4.4827726,
+              "loadSeconds": 0.0169278,
+              "inputSeconds": 1.479147,
+              "outputSeconds": 2.954011
+            },
+            "finish": "tools",
+            "wallSeconds": 4.4947181249999995,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 38.93011908215643
+          },
+          {
+            "sequence": 7,
+            "label": "workflow-solo-1",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 17734,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.7378601250000065,
+            "usage": {
+              "inputTokens": 5110,
+              "outputTokens": 144,
+              "cachedInputTokens": 4918
+            },
+            "timing": {
+              "totalSeconds": 5.6928603,
+              "loadSeconds": 0.0125387,
+              "inputSeconds": 1.68434,
+              "outputSeconds": 3.959655
+            },
+            "finish": "tools",
+            "wallSeconds": 5.709228958000007,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 36.366804683741385
+          },
+          {
+            "sequence": 8,
+            "label": "workflow-solo-1",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19049,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.7702313329999888,
+            "usage": {
+              "inputTokens": 5491,
+              "outputTokens": 117,
+              "cachedInputTokens": 5253
+            },
+            "timing": {
+              "totalSeconds": 4.9494845,
+              "loadSeconds": 0.019559,
+              "inputSeconds": 1.709051,
+              "outputSeconds": 3.184073
+            },
+            "finish": "tools",
+            "wallSeconds": 4.961185041999998,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 36.74538868926686
+          },
+          {
+            "sequence": 9,
+            "label": "workflow-solo-1",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19848,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.5046619580000116,
+            "usage": {
+              "inputTokens": 5702,
+              "outputTokens": 120,
+              "cachedInputTokens": 5607
+            },
+            "timing": {
+              "totalSeconds": 4.5450667,
+              "loadSeconds": 0.0313771,
+              "inputSeconds": 1.429659,
+              "outputSeconds": 3.043777
+            },
+            "finish": "tools",
+            "wallSeconds": 4.55818858300001,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 39.42470161250315
+          },
+          {
+            "sequence": 10,
+            "label": "workflow-solo-1",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 21070,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.8045908329999947,
+            "usage": {
+              "inputTokens": 6093,
+              "outputTokens": 128,
+              "cachedInputTokens": 5821
+            },
+            "timing": {
+              "totalSeconds": 5.1470081,
+              "loadSeconds": 0.019351,
+              "inputSeconds": 1.737615,
+              "outputSeconds": 3.345278
+            },
+            "finish": "tools",
+            "wallSeconds": 5.161703583000009,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 38.262888764401644
+          },
+          {
+            "sequence": 11,
+            "label": "workflow-solo-1",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 22344,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.8567076249999954,
+            "usage": {
+              "inputTokens": 6508,
+              "outputTokens": 298,
+              "cachedInputTokens": 6220
+            },
+            "timing": {
+              "totalSeconds": 10.4937569,
+              "loadSeconds": 0.0156055,
+              "inputSeconds": 1.792522,
+              "outputSeconds": 8.64099
+            },
+            "finish": "tools",
+            "wallSeconds": 10.513437000000005,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 34.48678912948632
+          },
+          {
+            "sequence": 12,
+            "label": "workflow-solo-1",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 23873,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.7037801670000043,
+            "usage": {
+              "inputTokens": 6965,
+              "outputTokens": 121,
+              "cachedInputTokens": 6805
+            },
+            "timing": {
+              "totalSeconds": 4.7187444,
+              "loadSeconds": 0.0219675,
+              "inputSeconds": 1.629387,
+              "outputSeconds": 3.017837
+            },
+            "finish": "tools",
+            "wallSeconds": 4.734423500000005,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 40.094942172158405
+          },
+          {
+            "sequence": 13,
+            "label": "workflow-solo-1",
+            "model": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 24899,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.6874692500000092,
+            "usage": {
+              "inputTokens": 7277,
+              "outputTokens": 165,
+              "cachedInputTokens": 7086
+            },
+            "timing": {
+              "totalSeconds": 6.1380624,
+              "loadSeconds": 0.0121078,
+              "inputSeconds": 1.621549,
+              "outputSeconds": 4.454136
+            },
+            "finish": "tools",
+            "wallSeconds": 6.150568125000005,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 37.04422137087866
+          }
+        ],
+        "limitations": [
+          "Small isolated actions do not establish repository completion or a general model ranking.",
+          "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+          "No direct NVIDIA telemetry is available through the model API.",
+          "No native process-reuse claim follows from a portable HTTP transport.",
+          "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+          "Hardware, model, fixture and wall deadline must be considered before comparing studies."
+        ]
+      },
+      "metrics": {
+        "taskPhysicalRequests": 10,
+        "reportedTaskRequests": 10,
+        "unknownTaskUsage": 0,
+        "inputTokens": 56832,
+        "cachedInputTokens": 50917,
+        "cachedInputShare": 0.8959213119369369,
+        "outputTokens": 1535,
+        "decodeSeconds": 41.096272,
+        "prefillSeconds": 28.845056999999997,
+        "decodeTokensPerSecond": 37.35131984721145,
+        "maxInputTokens": 7277,
+        "wireBytes": 196230,
+        "finishCounts": {
+          "tools": 10,
+          "stop": 0,
+          "length": 0
+        }
+      },
+      "verdictCorrection": {
+        "reason": "A real successful invocation of the same fixture test used an absolute workspace path; the old command allowlist only recognized its relative form.",
+        "noNewInference": true,
+        "asRunChecks": {
+          "completed": false,
+          "scope": true,
+          "contents": true,
+          "shape": true,
+          "test": false,
+          "lint": false
+        },
+        "reviewedChecks": {
+          "completed": false,
+          "scope": true,
+          "contents": true,
+          "shape": true,
+          "test": true,
+          "lint": false
+        },
+        "asRunPassed": false,
+        "reviewedPassed": false,
+        "reviewedOracleSha256": "9ee44b6bb460374ada14434c12a5190c6585d0d881da074e2ca5e80ee5dc8f10"
+      }
+    },
+    {
+      "label": "north30b-after-update",
+      "engineVersion": "0.40.19",
+      "source": "artifacts/model-screen-2026-11-30-north30b-after-update-1/report.json",
+      "report": {
+        "suite": "workflow",
+        "sourceRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "scriptHash": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf",
+        "harnessManifest": [
+          {
+            "path": "tooling/research/rtx-validation.mjs",
+            "sha256": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf"
+          },
+          {
+            "path": "tooling/research/llama-cpp-profile.mjs",
+            "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+          },
+          {
+            "path": "tooling/research/action-cases.mjs",
+            "sha256": "42aac755c5225e266f9431e7276d20772bbfdaee7b7c109741e2f23968800507"
+          },
+          {
+            "path": "tooling/research/workflow-cases.mjs",
+            "sha256": "25f483de742729291ae1b5a1a6cb92be648a4737db723d0aa4b553477c9229ac"
+          },
+          {
+            "path": "tooling/research/repository-cases.mjs",
+            "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+          },
+          {
+            "path": "tooling/research/analyze-team.mjs",
+            "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+          },
+          {
+            "path": "tooling/research/runtime.mjs",
+            "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+          }
+        ],
+        "protocol": {
+          "contextTokens": 32768,
+          "outputTokens": 2048,
+          "thinking": true,
+          "physicalRequestLimit": 13,
+          "retries": 0,
+          "capacity": 1
+        },
+        "plan": [
+          {
+            "id": "solo-1",
+            "label": "workflow-solo-1",
+            "kind": "workflow",
+            "mode": "solo",
+            "maxRequests": 10,
+            "timeoutSeconds": 180
+          }
+        ],
+        "model": {
+          "id": "north-mini-code-1.0:q4_K_M",
+          "transport": "ollama",
+          "digest": "d8b269ad5c7c7144ce104b83ce93bc3efb85e0f74e01be6be5f5d6f7ca90b60f",
+          "size": 18593967008,
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "cohere2moe",
+            "families": [
+              "cohere2moe"
+            ],
+            "parameter_size": "30.5B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 500000,
+            "embedding_length": 2048,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ],
+          "initialLoadedModels": []
+        },
+        "controls": [
+          {
+            "name": "action-regression",
+            "passed": false
+          },
+          {
+            "name": "action-fixed",
+            "passed": true
+          }
+        ],
+        "preflight": {
+          "toolCallPassed": true,
+          "followUpPassed": true,
+          "gpuResident": true,
+          "cancellation": {
+            "passed": true,
+            "firstDataSeconds": 0.6506542499999923,
+            "elapsedSeconds": 0.8103871249999939,
+            "code": "MODEL_ABORTED"
+          },
+          "loadedAfterProbe": [
+            {
+              "name": "north-mini-code-1.0:q4_K_M",
+              "digest": "d8b269ad5c7c7144ce104b83ce93bc3efb85e0f74e01be6be5f5d6f7ca90b60f",
+              "size": 19702942268,
+              "size_vram": 9645494107,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ],
+          "finalLoadedModels": [
+            {
+              "name": "north-mini-code-1.0:q4_K_M",
+              "digest": "d8b269ad5c7c7144ce104b83ce93bc3efb85e0f74e01be6be5f5d6f7ca90b60f",
+              "size": 19702942268,
+              "size_vram": 9645494107,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "cases": [
+          {
+            "label": "workflow-solo-1",
+            "mode": "solo",
+            "kind": "workflow",
+            "checks": {
+              "completed": false,
+              "scope": true,
+              "contents": true,
+              "shape": true,
+              "test": true,
+              "lint": false
+            },
+            "fixtureHash": "e914783a3e263307dd120ed53cc2c20e51c3d5e7506ee779b7c298a3fe3d7c13",
+            "status": "failed",
+            "failureKind": "shared-request-limit",
+            "passed": false,
+            "executionSeconds": 75.696983125,
+            "wallSeconds": 75.807216041,
+            "attempts": 11,
+            "unknownAttempts": 0,
+            "usage": {
+              "inputTokens": 49939,
+              "outputTokens": 1671,
+              "cachedInputTokens": 42990
+            },
+            "sessions": [
+              {
+                "role": "main",
+                "status": "failed",
+                "attempts": 11,
+                "reportedAttempts": 10,
+                "usage": {
+                  "inputTokens": 49939,
+                  "outputTokens": 1671,
+                  "cachedInputTokens": 42990
+                },
+                "toolCounts": {
+                  "read_file": 7,
+                  "list_files": 2,
+                  "edit_file": 1,
+                  "command": 1
+                },
+                "failedTools": 1,
+                "finalReportBytes": 0,
+                "compactions": 0,
+                "repeatWarnings": 0
+              }
+            ],
+            "directCollaborators": 0,
+            "nestedCollaborators": 0,
+            "identicalReadRepeats": 0,
+            "crossSessionReadRepeats": 0,
+            "duplicateReadBytes": 0,
+            "handoffs": [],
+            "finishCounts": {
+              "tools": 10,
+              "stop": 0,
+              "length": 0
+            }
+          }
+        ],
+        "observedRequests": 13,
+        "unknownUsageRequests": 1,
+        "incompleteRequests": 0,
+        "requests": [
+          {
+            "sequence": 1,
+            "label": "preflight",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 557,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 68.677173167,
+            "usage": {
+              "inputTokens": 120,
+              "outputTokens": 74,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 78.6514872,
+              "loadSeconds": 52.408339,
+              "inputSeconds": 16.129483,
+              "outputSeconds": 9.965904
+            },
+            "finish": "tools",
+            "wallSeconds": 78.666357875,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 7.42531736207774
+          },
+          {
+            "sequence": 2,
+            "label": "cancellation",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 254,
+            "status": "failed",
+            "httpStatus": 200,
+            "headerSeconds": 0.6446900840000016,
+            "wallSeconds": 0.8084585839999927,
+            "failureCode": "MODEL_ABORTED",
+            "outcome": "unknown"
+          },
+          {
+            "sequence": 3,
+            "label": "tool-follow-up",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 730,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.8625051670000102,
+            "usage": {
+              "inputTokens": 200,
+              "outputTokens": 150,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 5.2862548,
+              "loadSeconds": 0.0155647,
+              "inputSeconds": 0.819269,
+              "outputSeconds": 4.423265
+            },
+            "finish": "stop",
+            "wallSeconds": 5.295755874999988,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 33.91160149798848
+          },
+          {
+            "sequence": 4,
+            "label": "workflow-solo-1",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 14648,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 6.590928917000012,
+            "usage": {
+              "inputTokens": 3338,
+              "outputTokens": 210,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 13.1066199,
+              "loadSeconds": 0.0482514,
+              "inputSeconds": 6.478985,
+              "outputSeconds": 6.519086
+            },
+            "finish": "tools",
+            "wallSeconds": 13.116627583000009,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 32.21310472050837
+          },
+          {
+            "sequence": 5,
+            "label": "workflow-solo-1",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 15880,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.7501490000000048,
+            "usage": {
+              "inputTokens": 3662,
+              "outputTokens": 104,
+              "cachedInputTokens": 3333
+            },
+            "timing": {
+              "totalSeconds": 4.8433397,
+              "loadSeconds": 0.0242432,
+              "inputSeconds": 1.696351,
+              "outputSeconds": 3.095974
+            },
+            "finish": "tools",
+            "wallSeconds": 4.853988749999989,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 33.59201336962132
+          },
+          {
+            "sequence": 6,
+            "label": "workflow-solo-1",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 16777,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.8149079159999966,
+            "usage": {
+              "inputTokens": 3917,
+              "outputTokens": 154,
+              "cachedInputTokens": 3657
+            },
+            "timing": {
+              "totalSeconds": 6.4879188,
+              "loadSeconds": 0.0632031,
+              "inputSeconds": 1.719348,
+              "outputSeconds": 4.672955
+            },
+            "finish": "tools",
+            "wallSeconds": 6.495896957999998,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 32.95559233932276
+          },
+          {
+            "sequence": 7,
+            "label": "workflow-solo-1",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 18217,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.9548975000000064,
+            "usage": {
+              "inputTokens": 4343,
+              "outputTokens": 146,
+              "cachedInputTokens": 3912
+            },
+            "timing": {
+              "totalSeconds": 6.40121,
+              "loadSeconds": 0.0253414,
+              "inputSeconds": 1.896641,
+              "outputSeconds": 4.448314
+            },
+            "finish": "tools",
+            "wallSeconds": 6.414376208999995,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 32.82142402717074
+          },
+          {
+            "sequence": 8,
+            "label": "workflow-solo-1",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19487,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.6670650000000022,
+            "usage": {
+              "inputTokens": 4708,
+              "outputTokens": 141,
+              "cachedInputTokens": 4342
+            },
+            "timing": {
+              "totalSeconds": 5.9139329,
+              "loadSeconds": 0.0250435,
+              "inputSeconds": 1.603759,
+              "outputSeconds": 4.24913
+            },
+            "finish": "tools",
+            "wallSeconds": 5.925583917000011,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 33.18326339744842
+          },
+          {
+            "sequence": 9,
+            "label": "workflow-solo-1",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 20644,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.6947177500000108,
+            "usage": {
+              "inputTokens": 5056,
+              "outputTokens": 150,
+              "cachedInputTokens": 4707
+            },
+            "timing": {
+              "totalSeconds": 6.2576029,
+              "loadSeconds": 0.0503816,
+              "inputSeconds": 1.604435,
+              "outputSeconds": 4.565477
+            },
+            "finish": "tools",
+            "wallSeconds": 6.270134749999998,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 32.855274487200354
+          },
+          {
+            "sequence": 10,
+            "label": "workflow-solo-1",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 21611,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.6173324160000047,
+            "usage": {
+              "inputTokens": 5330,
+              "outputTokens": 199,
+              "cachedInputTokens": 5055
+            },
+            "timing": {
+              "totalSeconds": 7.8022032,
+              "loadSeconds": 0.0185905,
+              "inputSeconds": 1.556646,
+              "outputSeconds": 6.188257
+            },
+            "finish": "tools",
+            "wallSeconds": 7.813543458000015,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 32.15768188037439
+          },
+          {
+            "sequence": 11,
+            "label": "workflow-solo-1",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 23961,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 2.531031958000007,
+            "usage": {
+              "inputTokens": 6093,
+              "outputTokens": 298,
+              "cachedInputTokens": 5329
+            },
+            "timing": {
+              "totalSeconds": 12.0508872,
+              "loadSeconds": 0.0233388,
+              "inputSeconds": 2.463104,
+              "outputSeconds": 9.522747
+            },
+            "finish": "tools",
+            "wallSeconds": 12.057561500000011,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 31.293491258352237
+          },
+          {
+            "sequence": 12,
+            "label": "workflow-solo-1",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 25585,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.7874473330000182,
+            "usage": {
+              "inputTokens": 6564,
+              "outputTokens": 157,
+              "cachedInputTokens": 6092
+            },
+            "timing": {
+              "totalSeconds": 6.5515597,
+              "loadSeconds": 0.0215772,
+              "inputSeconds": 1.721407,
+              "outputSeconds": 4.767382
+            },
+            "finish": "tools",
+            "wallSeconds": 6.562269542000023,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 32.93212081599503
+          },
+          {
+            "sequence": 13,
+            "label": "workflow-solo-1",
+            "model": "north-mini-code-1.0:q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 26829,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.720652625000017,
+            "usage": {
+              "inputTokens": 6928,
+              "outputTokens": 112,
+              "cachedInputTokens": 6563
+            },
+            "timing": {
+              "totalSeconds": 5.0671256,
+              "loadSeconds": 0.0170219,
+              "inputSeconds": 1.656821,
+              "outputSeconds": 3.348818
+            },
+            "finish": "tools",
+            "wallSeconds": 5.078923959000007,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 33.44463628659425
+          }
+        ],
+        "limitations": [
+          "Small isolated actions do not establish repository completion or a general model ranking.",
+          "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+          "No direct NVIDIA telemetry is available through the model API.",
+          "No native process-reuse claim follows from a portable HTTP transport.",
+          "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+          "Hardware, model, fixture and wall deadline must be considered before comparing studies."
+        ]
+      },
+      "metrics": {
+        "taskPhysicalRequests": 10,
+        "reportedTaskRequests": 10,
+        "unknownTaskUsage": 0,
+        "inputTokens": 49939,
+        "cachedInputTokens": 42990,
+        "cachedInputShare": 0.8608502372894932,
+        "outputTokens": 1671,
+        "decodeSeconds": 51.37814,
+        "prefillSeconds": 22.397497,
+        "decodeTokensPerSecond": 32.52355963061333,
+        "maxInputTokens": 6928,
+        "wireBytes": 203639,
+        "finishCounts": {
+          "tools": 10,
+          "stop": 0,
+          "length": 0
+        }
+      }
+    },
+    {
+      "label": "qwen35b",
+      "engineVersion": "0.40.16",
+      "source": "artifacts/model-screen-2026-11-30-qwen35b-1/report.json",
+      "report": {
+        "suite": "workflow",
+        "sourceRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "scriptHash": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf",
+        "harnessManifest": [
+          {
+            "path": "tooling/research/rtx-validation.mjs",
+            "sha256": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf"
+          },
+          {
+            "path": "tooling/research/llama-cpp-profile.mjs",
+            "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+          },
+          {
+            "path": "tooling/research/action-cases.mjs",
+            "sha256": "42aac755c5225e266f9431e7276d20772bbfdaee7b7c109741e2f23968800507"
+          },
+          {
+            "path": "tooling/research/workflow-cases.mjs",
+            "sha256": "25f483de742729291ae1b5a1a6cb92be648a4737db723d0aa4b553477c9229ac"
+          },
+          {
+            "path": "tooling/research/repository-cases.mjs",
+            "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+          },
+          {
+            "path": "tooling/research/analyze-team.mjs",
+            "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+          },
+          {
+            "path": "tooling/research/runtime.mjs",
+            "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+          }
+        ],
+        "protocol": {
+          "contextTokens": 32768,
+          "outputTokens": 2048,
+          "thinking": true,
+          "physicalRequestLimit": 13,
+          "retries": 0,
+          "capacity": 1
+        },
+        "plan": [
+          {
+            "id": "solo-1",
+            "label": "workflow-solo-1",
+            "kind": "workflow",
+            "mode": "solo",
+            "maxRequests": 10,
+            "timeoutSeconds": 180
+          }
+        ],
+        "model": {
+          "id": "qwen3.6:35b-a3b-q4_K_M",
+          "transport": "ollama",
+          "digest": "07d35212591fc27746f0a317c975a6d68754fb38e9053d82e25f06057af28522",
+          "size": 23938333577,
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35moe",
+            "families": [
+              "qwen35moe"
+            ],
+            "parameter_size": "36.0B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 262144,
+            "embedding_length": 2048,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "initialLoadedModels": []
+        },
+        "controls": [
+          {
+            "name": "action-regression",
+            "passed": false
+          },
+          {
+            "name": "action-fixed",
+            "passed": true
+          }
+        ],
+        "preflight": {
+          "toolCallPassed": true,
+          "followUpPassed": true,
+          "gpuResident": true,
+          "cancellation": {
+            "passed": true,
+            "firstDataSeconds": 0.7508070000000007,
+            "elapsedSeconds": 0.9151358330000002,
+            "code": "MODEL_ABORTED"
+          },
+          "loadedAfterProbe": [
+            {
+              "name": "qwen3.6:35b-a3b-q4_K_M",
+              "digest": "07d35212591fc27746f0a317c975a6d68754fb38e9053d82e25f06057af28522",
+              "size": 23872741044,
+              "size_vram": 9928085338,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ],
+          "finalLoadedModels": [
+            {
+              "name": "qwen3.6:35b-a3b-q4_K_M",
+              "digest": "07d35212591fc27746f0a317c975a6d68754fb38e9053d82e25f06057af28522",
+              "size": 23872741044,
+              "size_vram": 9928085338,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "cases": [
+          {
+            "label": "workflow-solo-1",
+            "mode": "solo",
+            "kind": "workflow",
+            "checks": {
+              "completed": true,
+              "scope": true,
+              "contents": true,
+              "shape": true,
+              "test": true,
+              "lint": true
+            },
+            "fixtureHash": "49047326ccc539915c74bc4b9c8c46c3991f073cb2e50fc61871c4a186e61d55",
+            "status": "completed",
+            "passed": true,
+            "executionSeconds": 39.026834334,
+            "wallSeconds": 39.168953458999994,
+            "attempts": 6,
+            "unknownAttempts": 0,
+            "usage": {
+              "inputTokens": 25900,
+              "outputTokens": 759,
+              "cachedInputTokens": 21014
+            },
+            "sessions": [
+              {
+                "role": "main",
+                "status": "completed",
+                "attempts": 6,
+                "reportedAttempts": 6,
+                "usage": {
+                  "inputTokens": 25900,
+                  "outputTokens": 759,
+                  "cachedInputTokens": 21014
+                },
+                "toolCounts": {
+                  "work_read": 1,
+                  "list_files": 3,
+                  "read_file": 6,
+                  "edit_file": 1,
+                  "command": 2
+                },
+                "failedTools": 0,
+                "finalReportBytes": 596,
+                "compactions": 0,
+                "repeatWarnings": 0
+              }
+            ],
+            "directCollaborators": 0,
+            "nestedCollaborators": 0,
+            "identicalReadRepeats": 0,
+            "crossSessionReadRepeats": 0,
+            "duplicateReadBytes": 0,
+            "handoffs": [],
+            "finishCounts": {
+              "tools": 5,
+              "stop": 1,
+              "length": 0
+            }
+          }
+        ],
+        "observedRequests": 9,
+        "unknownUsageRequests": 1,
+        "incompleteRequests": 0,
+        "requests": [
+          {
+            "sequence": 1,
+            "label": "preflight",
+            "model": "qwen3.6:35b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 553,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 36.137300333000006,
+            "usage": {
+              "inputTokens": 305,
+              "outputTokens": 176,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 41.4842161,
+              "loadSeconds": 34.6919744,
+              "inputSeconds": 1.430828,
+              "outputSeconds": 5.352448
+            },
+            "finish": "tools",
+            "wallSeconds": 41.500917459,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 32.88215037306294
+          },
+          {
+            "sequence": 2,
+            "label": "cancellation",
+            "model": "qwen3.6:35b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 250,
+            "status": "failed",
+            "httpStatus": 200,
+            "headerSeconds": 0.7450665000000009,
+            "wallSeconds": 0.9129847919999956,
+            "failureCode": "MODEL_ABORTED",
+            "outcome": "unknown"
+          },
+          {
+            "sequence": 3,
+            "label": "tool-follow-up",
+            "model": "qwen3.6:35b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 1115,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.146938792000001,
+            "usage": {
+              "inputTokens": 259,
+              "outputTokens": 1115,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 36.5102348,
+              "loadSeconds": 0.0102646,
+              "inputSeconds": 1.021569,
+              "outputSeconds": 35.369177
+            },
+            "finish": "stop",
+            "wallSeconds": 36.525631958000005,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 31.524623827124955
+          },
+          {
+            "sequence": 4,
+            "label": "workflow-solo-1",
+            "model": "qwen3.6:35b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 14630,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 8.38380879200001,
+            "usage": {
+              "inputTokens": 3302,
+              "outputTokens": 57,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 10.0465876,
+              "loadSeconds": 0.0177003,
+              "inputSeconds": 8.202267,
+              "outputSeconds": 1.665985
+            },
+            "finish": "tools",
+            "wallSeconds": 10.057792834000008,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 34.21399352335105
+          },
+          {
+            "sequence": 5,
+            "label": "workflow-solo-1",
+            "model": "qwen3.6:35b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 15885,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.247502416999996,
+            "usage": {
+              "inputTokens": 3560,
+              "outputTokens": 117,
+              "cachedInputTokens": 3358
+            },
+            "timing": {
+              "totalSeconds": 4.7575231,
+              "loadSeconds": 0.011681,
+              "inputSeconds": 1.215061,
+              "outputSeconds": 3.511976
+            },
+            "finish": "tools",
+            "wallSeconds": 4.770537292000008,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 33.31457845953389
+          },
+          {
+            "sequence": 6,
+            "label": "workflow-solo-1",
+            "model": "qwen3.6:35b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 18300,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.452270875000002,
+            "usage": {
+              "inputTokens": 4092,
+              "outputTokens": 105,
+              "cachedInputTokens": 3676
+            },
+            "timing": {
+              "totalSeconds": 4.5439756,
+              "loadSeconds": 0.0108828,
+              "inputSeconds": 1.420005,
+              "outputSeconds": 3.092463
+            },
+            "finish": "tools",
+            "wallSeconds": 4.556951291999998,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 33.95351860313284
+          },
+          {
+            "sequence": 7,
+            "label": "workflow-solo-1",
+            "model": "qwen3.6:35b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 20564,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.470638791999998,
+            "usage": {
+              "inputTokens": 4667,
+              "outputTokens": 112,
+              "cachedInputTokens": 4196
+            },
+            "timing": {
+              "totalSeconds": 4.6822059,
+              "loadSeconds": 0.0126937,
+              "inputSeconds": 1.428335,
+              "outputSeconds": 3.215934
+            },
+            "finish": "tools",
+            "wallSeconds": 4.694483250000005,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 34.82658537146596
+          },
+          {
+            "sequence": 8,
+            "label": "workflow-solo-1",
+            "model": "qwen3.6:35b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 21298,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.9511405410000007,
+            "usage": {
+              "inputTokens": 4859,
+              "outputTokens": 148,
+              "cachedInputTokens": 4778
+            },
+            "timing": {
+              "totalSeconds": 5.4667237,
+              "loadSeconds": 0.0226015,
+              "inputSeconds": 0.896418,
+              "outputSeconds": 4.517715
+            },
+            "finish": "tools",
+            "wallSeconds": 5.482811708000009,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 32.75992398812232
+          },
+          {
+            "sequence": 9,
+            "label": "workflow-solo-1",
+            "model": "qwen3.6:35b-a3b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 23311,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.4497122919999965,
+            "usage": {
+              "inputTokens": 5420,
+              "outputTokens": 220,
+              "cachedInputTokens": 5006
+            },
+            "timing": {
+              "totalSeconds": 8.3676983,
+              "loadSeconds": 0.0124622,
+              "inputSeconds": 1.395872,
+              "outputSeconds": 6.919969
+            },
+            "finish": "stop",
+            "wallSeconds": 8.379436500000011,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 31.792049935483814
+          }
+        ],
+        "limitations": [
+          "Small isolated actions do not establish repository completion or a general model ranking.",
+          "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+          "No direct NVIDIA telemetry is available through the model API.",
+          "No native process-reuse claim follows from a portable HTTP transport.",
+          "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+          "Hardware, model, fixture and wall deadline must be considered before comparing studies."
+        ]
+      },
+      "metrics": {
+        "taskPhysicalRequests": 6,
+        "reportedTaskRequests": 6,
+        "unknownTaskUsage": 0,
+        "inputTokens": 25900,
+        "cachedInputTokens": 21014,
+        "cachedInputShare": 0.8113513513513514,
+        "outputTokens": 759,
+        "decodeSeconds": 22.924042,
+        "prefillSeconds": 14.557958000000003,
+        "decodeTokensPerSecond": 33.10934432941625,
+        "maxInputTokens": 5420,
+        "wireBytes": 113988,
+        "finishCounts": {
+          "tools": 5,
+          "stop": 1,
+          "length": 0
+        }
+      }
+    },
+    {
+      "label": "qwen9b",
+      "engineVersion": "0.40.16",
+      "source": "artifacts/model-screen-2026-11-30-qwen9b-1/report.json",
+      "report": {
+        "suite": "workflow",
+        "sourceRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "scriptHash": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf",
+        "harnessManifest": [
+          {
+            "path": "tooling/research/rtx-validation.mjs",
+            "sha256": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf"
+          },
+          {
+            "path": "tooling/research/llama-cpp-profile.mjs",
+            "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+          },
+          {
+            "path": "tooling/research/action-cases.mjs",
+            "sha256": "42aac755c5225e266f9431e7276d20772bbfdaee7b7c109741e2f23968800507"
+          },
+          {
+            "path": "tooling/research/workflow-cases.mjs",
+            "sha256": "25f483de742729291ae1b5a1a6cb92be648a4737db723d0aa4b553477c9229ac"
+          },
+          {
+            "path": "tooling/research/repository-cases.mjs",
+            "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+          },
+          {
+            "path": "tooling/research/analyze-team.mjs",
+            "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+          },
+          {
+            "path": "tooling/research/runtime.mjs",
+            "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+          }
+        ],
+        "protocol": {
+          "contextTokens": 32768,
+          "outputTokens": 2048,
+          "thinking": true,
+          "physicalRequestLimit": 13,
+          "retries": 0,
+          "capacity": 1
+        },
+        "plan": [
+          {
+            "id": "solo-1",
+            "label": "workflow-solo-1",
+            "kind": "workflow",
+            "mode": "solo",
+            "maxRequests": 10,
+            "timeoutSeconds": 180
+          }
+        ],
+        "model": {
+          "id": "qwen3.5:9b-q4_K_M",
+          "transport": "ollama",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "size": 6550825550,
+          "details": {
+            "parent_model": "model.gguf",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "9.0B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 262144,
+            "embedding_length": 4096,
+            "runner": "llamacpp"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "initialLoadedModels": []
+        },
+        "controls": [
+          {
+            "name": "action-regression",
+            "passed": false
+          },
+          {
+            "name": "action-fixed",
+            "passed": true
+          }
+        ],
+        "preflight": {
+          "toolCallPassed": true,
+          "followUpPassed": true,
+          "gpuResident": true,
+          "cancellation": {
+            "passed": true,
+            "firstDataSeconds": 0.1457227499999999,
+            "elapsedSeconds": 0.31985570800000007,
+            "code": "MODEL_ABORTED"
+          },
+          "loadedAfterProbe": [
+            {
+              "name": "qwen3.5:9b-q4_K_M",
+              "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+              "size": 6575221636,
+              "size_vram": 6575221636,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ],
+          "finalLoadedModels": [
+            {
+              "name": "qwen3.5:9b-q4_K_M",
+              "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+              "size": 6575221636,
+              "size_vram": 6575221636,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "cases": [
+          {
+            "label": "workflow-solo-1",
+            "mode": "solo",
+            "kind": "workflow",
+            "checks": {
+              "completed": true,
+              "scope": true,
+              "contents": true,
+              "shape": true,
+              "test": true,
+              "lint": true
+            },
+            "fixtureHash": "b9c550c57c6352912637a231bdde3f6f81a55e300da3f5f30c1f6237368c8e10",
+            "status": "completed",
+            "passed": true,
+            "executionSeconds": 20.220994416,
+            "wallSeconds": 20.360753874999997,
+            "attempts": 7,
+            "unknownAttempts": 0,
+            "usage": {
+              "inputTokens": 28708,
+              "outputTokens": 832,
+              "cachedInputTokens": 24413
+            },
+            "sessions": [
+              {
+                "role": "main",
+                "status": "completed",
+                "attempts": 7,
+                "reportedAttempts": 7,
+                "usage": {
+                  "inputTokens": 28708,
+                  "outputTokens": 832,
+                  "cachedInputTokens": 24413
+                },
+                "toolCounts": {
+                  "list_files": 2,
+                  "read_file": 3,
+                  "edit_file": 1,
+                  "command": 2
+                },
+                "failedTools": 0,
+                "finalReportBytes": 525,
+                "compactions": 0,
+                "repeatWarnings": 0
+              }
+            ],
+            "directCollaborators": 0,
+            "nestedCollaborators": 0,
+            "identicalReadRepeats": 0,
+            "crossSessionReadRepeats": 0,
+            "duplicateReadBytes": 0,
+            "handoffs": [],
+            "finishCounts": {
+              "tools": 6,
+              "stop": 1,
+              "length": 0
+            }
+          }
+        ],
+        "observedRequests": 10,
+        "unknownUsageRequests": 1,
+        "incompleteRequests": 0,
+        "requests": [
+          {
+            "sequence": 1,
+            "label": "preflight",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 548,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 3.7759075839999996,
+            "usage": {
+              "inputTokens": 305,
+              "outputTokens": 61,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 4.9055363,
+              "loadSeconds": 3.4846916,
+              "inputSeconds": 0.278242,
+              "outputSeconds": 1.128865
+            },
+            "finish": "tools",
+            "wallSeconds": 4.916741041,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 54.036576561413455
+          },
+          {
+            "sequence": 2,
+            "label": "cancellation",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 245,
+            "status": "failed",
+            "httpStatus": 200,
+            "headerSeconds": 0.1387342920000001,
+            "wallSeconds": 0.31669079200000033,
+            "failureCode": "MODEL_ABORTED",
+            "outcome": "unknown"
+          },
+          {
+            "sequence": 3,
+            "label": "tool-follow-up",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 682,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.18848549999999978,
+            "usage": {
+              "inputTokens": 147,
+              "outputTokens": 96,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 1.9605929,
+              "loadSeconds": 0.012008,
+              "inputSeconds": 0.141592,
+              "outputSeconds": 1.777474
+            },
+            "finish": "stop",
+            "wallSeconds": 1.976409667,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 54.00922882697581
+          },
+          {
+            "sequence": 4,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 14624,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 1.8450684170000005,
+            "usage": {
+              "inputTokens": 3303,
+              "outputTokens": 116,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 4.0307386,
+              "loadSeconds": 0.0213335,
+              "inputSeconds": 1.768093,
+              "outputSeconds": 2.18828
+            },
+            "finish": "tools",
+            "wallSeconds": 4.040704749999999,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 53.00966969492022
+          },
+          {
+            "sequence": 5,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 15709,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.2088522090000006,
+            "usage": {
+              "inputTokens": 3531,
+              "outputTokens": 94,
+              "cachedInputTokens": 3418
+            },
+            "timing": {
+              "totalSeconds": 1.9758015,
+              "loadSeconds": 0.0305816,
+              "inputSeconds": 0.137486,
+              "outputSeconds": 1.770506
+            },
+            "finish": "tools",
+            "wallSeconds": 1.9850983749999995,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 53.09216687206934
+          },
+          {
+            "sequence": 6,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 17643,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.34541600000000106,
+            "usage": {
+              "inputTokens": 3959,
+              "outputTokens": 48,
+              "cachedInputTokens": 3624
+            },
+            "timing": {
+              "totalSeconds": 1.2559168,
+              "loadSeconds": 0.0751372,
+              "inputSeconds": 0.250847,
+              "outputSeconds": 0.898852
+            },
+            "finish": "tools",
+            "wallSeconds": 1.2527046250000002,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 53.40144984936341
+          },
+          {
+            "sequence": 7,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 18337,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.18077091699999984,
+            "usage": {
+              "inputTokens": 4118,
+              "outputTokens": 157,
+              "cachedInputTokens": 4006
+            },
+            "timing": {
+              "totalSeconds": 3.142182,
+              "loadSeconds": 0.0142564,
+              "inputSeconds": 0.137838,
+              "outputSeconds": 2.967445
+            },
+            "finish": "tools",
+            "wallSeconds": 3.161803833,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 52.90746753520284
+          },
+          {
+            "sequence": 8,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19273,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.1735696250000001,
+            "usage": {
+              "inputTokens": 4355,
+              "outputTokens": 63,
+              "cachedInputTokens": 4274
+            },
+            "timing": {
+              "totalSeconds": 1.3525627,
+              "loadSeconds": 0.0169416,
+              "inputSeconds": 0.124768,
+              "outputSeconds": 1.185705
+            },
+            "finish": "tools",
+            "wallSeconds": 1.369193000000003,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 53.132946221868
+          },
+          {
+            "sequence": 9,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 20224,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.2601510000000017,
+            "usage": {
+              "inputTokens": 4630,
+              "outputTokens": 45,
+              "cachedInputTokens": 4417
+            },
+            "timing": {
+              "totalSeconds": 1.0927492,
+              "loadSeconds": 0.032371,
+              "inputSeconds": 0.194527,
+              "outputSeconds": 0.84195
+            },
+            "finish": "tools",
+            "wallSeconds": 1.1045308330000008,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 53.447354355959384
+          },
+          {
+            "sequence": 10,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 20917,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.2256426250000004,
+            "usage": {
+              "inputTokens": 4812,
+              "outputTokens": 309,
+              "cachedInputTokens": 4674
+            },
+            "timing": {
+              "totalSeconds": 6.1079856,
+              "loadSeconds": 0.0245846,
+              "inputSeconds": 0.165794,
+              "outputSeconds": 5.8819
+            },
+            "finish": "stop",
+            "wallSeconds": 6.117218084,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 52.53404512147436
+          }
+        ],
+        "limitations": [
+          "Small isolated actions do not establish repository completion or a general model ranking.",
+          "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+          "No direct NVIDIA telemetry is available through the model API.",
+          "No native process-reuse claim follows from a portable HTTP transport.",
+          "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+          "Hardware, model, fixture and wall deadline must be considered before comparing studies."
+        ]
+      },
+      "metrics": {
+        "taskPhysicalRequests": 7,
+        "reportedTaskRequests": 7,
+        "unknownTaskUsage": 0,
+        "inputTokens": 28708,
+        "cachedInputTokens": 24413,
+        "cachedInputShare": 0.850390135153964,
+        "outputTokens": 832,
+        "decodeSeconds": 15.734638,
+        "prefillSeconds": 2.7793529999999995,
+        "decodeTokensPerSecond": 52.87697117658506,
+        "maxInputTokens": 4812,
+        "wireBytes": 126727,
+        "finishCounts": {
+          "tools": 6,
+          "stop": 1,
+          "length": 0
+        }
+      }
+    },
+    {
+      "label": "qwen9b-after-update",
+      "engineVersion": "0.40.19",
+      "source": "artifacts/model-screen-2026-11-30-qwen9b-after-update-1/report.json",
+      "report": {
+        "suite": "workflow",
+        "sourceRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+        "scriptHash": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf",
+        "harnessManifest": [
+          {
+            "path": "tooling/research/rtx-validation.mjs",
+            "sha256": "e10ee776f9156d7b5684fdc1b103fb6a2d2965cc7b3b5cd3630ed190f6e4e3bf"
+          },
+          {
+            "path": "tooling/research/llama-cpp-profile.mjs",
+            "sha256": "bb253a9fc82d8b2a57ea454721a9e5258ccaa09fd22ce4d58818303fb1d5654a"
+          },
+          {
+            "path": "tooling/research/action-cases.mjs",
+            "sha256": "42aac755c5225e266f9431e7276d20772bbfdaee7b7c109741e2f23968800507"
+          },
+          {
+            "path": "tooling/research/workflow-cases.mjs",
+            "sha256": "25f483de742729291ae1b5a1a6cb92be648a4737db723d0aa4b553477c9229ac"
+          },
+          {
+            "path": "tooling/research/repository-cases.mjs",
+            "sha256": "44dd59aaa5a5af191ada6a1f65f471e7a5b76407bd682d8fcd5ded0abc76b185"
+          },
+          {
+            "path": "tooling/research/analyze-team.mjs",
+            "sha256": "78eb138092b1c6105979f7df477d77424af21c40513862bbe8ba7bbd6bac4b3b"
+          },
+          {
+            "path": "tooling/research/runtime.mjs",
+            "sha256": "6329ef0875d5eb6a17d249202e9dcb68ba9ed952523865a7951b2fd9a388f5cb"
+          }
+        ],
+        "protocol": {
+          "contextTokens": 32768,
+          "outputTokens": 2048,
+          "thinking": true,
+          "physicalRequestLimit": 13,
+          "retries": 0,
+          "capacity": 1
+        },
+        "plan": [
+          {
+            "id": "solo-1",
+            "label": "workflow-solo-1",
+            "kind": "workflow",
+            "mode": "solo",
+            "maxRequests": 10,
+            "timeoutSeconds": 180
+          }
+        ],
+        "model": {
+          "id": "qwen3.5:9b-q4_K_M",
+          "transport": "ollama",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "size": 6550825550,
+          "details": {
+            "parent_model": "model.gguf",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "9.0B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 262144,
+            "embedding_length": 4096,
+            "runner": "llamacpp"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "initialLoadedModels": []
+        },
+        "controls": [
+          {
+            "name": "action-regression",
+            "passed": false
+          },
+          {
+            "name": "action-fixed",
+            "passed": true
+          }
+        ],
+        "preflight": {
+          "toolCallPassed": true,
+          "followUpPassed": true,
+          "gpuResident": true,
+          "cancellation": {
+            "passed": true,
+            "firstDataSeconds": 0.19927150000000257,
+            "elapsedSeconds": 0.36814958299999123,
+            "code": "MODEL_ABORTED"
+          },
+          "loadedAfterProbe": [
+            {
+              "name": "qwen3.5:9b-q4_K_M",
+              "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+              "size": 6575221636,
+              "size_vram": 6575221636,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ],
+          "finalLoadedModels": [
+            {
+              "name": "qwen3.5:9b-q4_K_M",
+              "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+              "size": 6575221636,
+              "size_vram": 6575221636,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "cases": [
+          {
+            "label": "workflow-solo-1",
+            "mode": "solo",
+            "kind": "workflow",
+            "checks": {
+              "completed": true,
+              "scope": true,
+              "contents": true,
+              "shape": true,
+              "test": true,
+              "lint": true
+            },
+            "fixtureHash": "e2798a7479ff1f689d657f5485a1da35523268ef2e66e47468d45c54f810c47f",
+            "status": "completed",
+            "passed": true,
+            "executionSeconds": 19.871776958,
+            "wallSeconds": 20.003282999999996,
+            "attempts": 5,
+            "unknownAttempts": 0,
+            "usage": {
+              "inputTokens": 21960,
+              "outputTokens": 804,
+              "cachedInputTokens": 17384
+            },
+            "sessions": [
+              {
+                "role": "main",
+                "status": "completed",
+                "attempts": 5,
+                "reportedAttempts": 5,
+                "usage": {
+                  "inputTokens": 21960,
+                  "outputTokens": 804,
+                  "cachedInputTokens": 17384
+                },
+                "toolCounts": {
+                  "list_files": 1,
+                  "read_file": 3,
+                  "edit_file": 1,
+                  "command": 2
+                },
+                "failedTools": 0,
+                "finalReportBytes": 365,
+                "compactions": 0,
+                "repeatWarnings": 0
+              }
+            ],
+            "directCollaborators": 0,
+            "nestedCollaborators": 0,
+            "identicalReadRepeats": 0,
+            "crossSessionReadRepeats": 0,
+            "duplicateReadBytes": 0,
+            "handoffs": [],
+            "finishCounts": {
+              "tools": 4,
+              "stop": 1,
+              "length": 0
+            }
+          }
+        ],
+        "observedRequests": 8,
+        "unknownUsageRequests": 1,
+        "incompleteRequests": 0,
+        "requests": [
+          {
+            "sequence": 1,
+            "label": "preflight",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 548,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 70.430335833,
+            "usage": {
+              "inputTokens": 310,
+              "outputTokens": 75,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 71.83518,
+              "loadSeconds": 33.6644039,
+              "inputSeconds": 36.746463,
+              "outputSeconds": 1.410902
+            },
+            "finish": "tools",
+            "wallSeconds": 71.85213908299998,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 53.157483652301856
+          },
+          {
+            "sequence": 2,
+            "label": "cancellation",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 245,
+            "status": "failed",
+            "httpStatus": 200,
+            "headerSeconds": 0.19472270899999422,
+            "wallSeconds": 0.366861459000007,
+            "failureCode": "MODEL_ABORTED",
+            "outcome": "unknown"
+          },
+          {
+            "sequence": 3,
+            "label": "tool-follow-up",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 740,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.272971916999988,
+            "usage": {
+              "inputTokens": 162,
+              "outputTokens": 105,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 2.2275204,
+              "loadSeconds": 0.0294484,
+              "inputSeconds": 0.170125,
+              "outputSeconds": 1.960726
+            },
+            "finish": "stop",
+            "wallSeconds": 2.237928291000004,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 53.55159262436465
+          },
+          {
+            "sequence": 4,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 14637,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 2.119915415999989,
+            "usage": {
+              "inputTokens": 3676,
+              "outputTokens": 155,
+              "cachedInputTokens": 0
+            },
+            "timing": {
+              "totalSeconds": 5.0565708,
+              "loadSeconds": 0.0234478,
+              "inputSeconds": 1.993193,
+              "outputSeconds": 2.94412
+            },
+            "finish": "tools",
+            "wallSeconds": 5.0734487090000036,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 52.647310571579965
+          },
+          {
+            "sequence": 5,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 16337,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.296539374999993,
+            "usage": {
+              "inputTokens": 4044,
+              "outputTokens": 87,
+              "cachedInputTokens": 3830
+            },
+            "timing": {
+              "totalSeconds": 1.9606497,
+              "loadSeconds": 0.0138225,
+              "inputSeconds": 0.258421,
+              "outputSeconds": 1.666749
+            },
+            "finish": "tools",
+            "wallSeconds": 1.9745697079999955,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 52.1974214473805
+          },
+          {
+            "sequence": 6,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 17928,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.3283191660000011,
+            "usage": {
+              "inputTokens": 4395,
+              "outputTokens": 233,
+              "cachedInputTokens": 4130
+            },
+            "timing": {
+              "totalSeconds": 4.7965216,
+              "loadSeconds": 0.0157751,
+              "inputSeconds": 0.282731,
+              "outputSeconds": 4.471024
+            },
+            "finish": "tools",
+            "wallSeconds": 4.803665124999999,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 52.11334137325141
+          },
+          {
+            "sequence": 7,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 19133,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.228975792000012,
+            "usage": {
+              "inputTokens": 4708,
+              "outputTokens": 90,
+              "cachedInputTokens": 4627
+            },
+            "timing": {
+              "totalSeconds": 1.9385809,
+              "loadSeconds": 0.0061204,
+              "inputSeconds": 0.192611,
+              "outputSeconds": 1.71177
+            },
+            "finish": "tools",
+            "wallSeconds": 1.9442550000000047,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 52.577156977865016
+          },
+          {
+            "sequence": 8,
+            "label": "workflow-solo-1",
+            "model": "qwen3.5:9b-q4_K_M",
+            "thinking": true,
+            "contextTokens": 32768,
+            "outputTokens": 2048,
+            "bytes": 20679,
+            "status": "completed",
+            "httpStatus": 200,
+            "headerSeconds": 0.37025004199999967,
+            "usage": {
+              "inputTokens": 5137,
+              "outputTokens": 239,
+              "cachedInputTokens": 4797
+            },
+            "timing": {
+              "totalSeconds": 4.9989525,
+              "loadSeconds": 0.0262988,
+              "inputSeconds": 0.321695,
+              "outputSeconds": 4.626767
+            },
+            "finish": "stop",
+            "wallSeconds": 5.005744915999996,
+            "continuationObserved": true,
+            "decodeTokensPerSecond": 51.65594031426264
+          }
+        ],
+        "limitations": [
+          "Small isolated actions do not establish repository completion or a general model ranking.",
+          "Client cancellation and subsequent recovery do not prove physical GPU termination.",
+          "No direct NVIDIA telemetry is available through the model API.",
+          "No native process-reuse claim follows from a portable HTTP transport.",
+          "Missing terminal token/timing data remains unknown. No local dollar cost is inferred.",
+          "Hardware, model, fixture and wall deadline must be considered before comparing studies."
+        ]
+      },
+      "metrics": {
+        "taskPhysicalRequests": 5,
+        "reportedTaskRequests": 5,
+        "unknownTaskUsage": 0,
+        "inputTokens": 21960,
+        "cachedInputTokens": 17384,
+        "cachedInputShare": 0.7916211293260473,
+        "outputTokens": 804,
+        "decodeSeconds": 15.42043,
+        "prefillSeconds": 3.048651,
+        "decodeTokensPerSecond": 52.138623890514076,
+        "maxInputTokens": 5137,
+        "wireBytes": 88714,
+        "finishCounts": {
+          "tools": 4,
+          "stop": 1,
+          "length": 0
+        }
+      }
+    }
+  ],
+  "realProjectCases": [
+    {
+      "label": "gemma12b",
+      "model": "gemma4:12b",
+      "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+      "sourceRevision": "da45553d64ac3a0b31b1e22e10da099aafd6d0e3",
+      "protocol": {
+        "codingRequests": 12,
+        "physicalLimit": 13,
+        "timeoutSeconds": 120,
+        "contextTokens": 32768,
+        "outputTokens": 2048,
+        "retries": 0
+      },
+      "driverSha256": "9bacf450fa6478708c8df36ab87abe86da436bd2af344673f955492db516f644",
+      "status": "failed",
+      "passed": false,
+      "executionSeconds": 47.687191125,
+      "scope": true,
+      "oracle": true,
+      "tests": true,
+      "lint": true,
+      "types": true,
+      "catchesBaseline": true,
+      "changedPaths": [
+        "src/__tests__/empty-browser.test.ts",
+        "src/context/helpers.ts"
+      ],
+      "physicalRequests": 12,
+      "totalPhysicalRequests": 13,
+      "sessions": [
+        {
+          "role": "main",
+          "status": "failed",
+          "toolCounts": {
+            "list_files": 3,
+            "read_file": 3,
+            "edit_file": 2,
+            "write_file": 1,
+            "command": 3
+          },
+          "failedTools": 1,
+          "finalReportBytes": 0,
+          "compactions": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 67898,
+        "outputTokens": 1773,
+        "cachedInputTokens": 60104
+      }
+    },
+    {
+      "label": "mimo9b",
+      "model": "mimo-v2.6:9b-q4_K_M",
+      "runtimeRevision": "8a38ad5c831247163da3e3d1b867a3cde932a480",
+      "sourceRevision": "da45553d64ac3a0b31b1e22e10da099aafd6d0e3",
+      "protocol": {
+        "codingRequests": 12,
+        "physicalLimit": 13,
+        "timeoutSeconds": 120,
+        "contextTokens": 32768,
+        "outputTokens": 2048,
+        "retries": 0
+      },
+      "driverSha256": "9bacf450fa6478708c8df36ab87abe86da436bd2af344673f955492db516f644",
+      "status": "completed",
+      "passed": true,
+      "executionSeconds": 56.700480666000004,
+      "scope": true,
+      "oracle": true,
+      "tests": true,
+      "lint": true,
+      "types": true,
+      "catchesBaseline": true,
+      "changedPaths": [
+        "src/__tests__/empty-browser.test.ts",
+        "src/context/helpers.ts"
+      ],
+      "physicalRequests": 11,
+      "totalPhysicalRequests": 12,
+      "sessions": [
+        {
+          "role": "main",
+          "status": "completed",
+          "toolCounts": {
+            "bash": 2,
+            "list_files": 3,
+            "read_file": 3,
+            "edit_file": 1,
+            "write_file": 1,
+            "command": 4
+          },
+          "failedTools": 2,
+          "finalReportBytes": 1547,
+          "compactions": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 66023,
+        "outputTokens": 2085,
+        "cachedInputTokens": 55926
+      }
+    }
+  ],
+  "limitations": [
+    "One small solo workflow per model; no statistical ranking.",
+    "An actual bug was additionally tested on Gemma and MiMo; different task from the workflow fixture.",
+    "Models run sequentially; downloads overlap some runs.",
+    "Server version changes from 0.40.16 to 0.40.19; version groups remain explicit.",
+    "No paid API or Codex-native inference in this series.",
+    "Local operating cost is unmeasured; zero API charges are not free hardware.",
+    "Controlled preflight cancellation can leave unknown usage and is not a coding failure.",
+    "Nemotron test execution has a separately reviewed correction; the as-run failed test flag remains preserved."
+  ]
+}

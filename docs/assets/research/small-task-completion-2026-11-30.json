@@ -1,0 +1,97 @@
+{
+  "auditedAt": "2026-11-30T12:34:50.275Z",
+  "accepted": false,
+  "codeAccepted": true,
+  "finalReportEvidenceAccepted": false,
+  "rawAccepted": false,
+  "rawCheckCandidates": {
+    "tests": false,
+    "lint": false,
+    "types": false,
+    "build": false
+  },
+  "rawMetricLimitation": "The conservative matcher does not recognize the four actual commands because they are wrapped in pipelines; this is not evidence that the checks were never invoked.",
+  "reportLimitation": "The shell returns a pipeline tail status; TSC_EXIT and BUILD_EXIT echo that status rather than reliably recording the checker exit. Independent unpiped checks pass, but the model report overstates what its own exit-code observations establish.",
+  "durationSeconds": 66.63023183399999,
+  "physicalRequests": 13,
+  "protocol": {
+    "maxRequests": 16,
+    "timeoutSeconds": 180,
+    "contextTokens": 32768,
+    "outputTokens": 2048,
+    "thinking": true,
+    "retries": 0,
+    "shape": "solo",
+    "automaticReportReservation": false
+  },
+  "runStatus": "completed",
+  "finalAnswerPresent": true,
+  "changedPaths": [
+    "src/__tests__/empty-browser.test.ts",
+    "src/context/helpers.ts"
+  ],
+  "allowedFilesOnly": true,
+  "otherHelpersUnchanged": true,
+  "sourceFix": "Return false when the trimmed application name is empty, before the existing partial-match scan.",
+  "newTests": {
+    "count": 6,
+    "baseline": {
+      "passed": 3,
+      "failed": 3
+    },
+    "candidate": {
+      "passed": 46,
+      "failed": 0
+    },
+    "catchesBaseline": true
+  },
+  "independentQA": {
+    "oracleCases": 9,
+    "oracle": true,
+    "tests": true,
+    "lint": true,
+    "types": true,
+    "build": true
+  },
+  "agentCheckInvocations": {
+    "tests": true,
+    "lint": true,
+    "types": true,
+    "build": true,
+    "eachCheckerExitCaptured": false
+  },
+  "failedToolCalls": 2,
+  "failedToolNames": [
+    "bash"
+  ],
+  "lengthStops": 0,
+  "hostCheckpointPresent": true,
+  "reviewDefaults": {
+    "enabled": false,
+    "maxRounds": null,
+    "maxInspectionTurns": null,
+    "maxReportTurns": null
+  },
+  "usage": {
+    "inputTokens": 99483,
+    "outputTokens": 2324,
+    "cachedInputTokens": 87679
+  },
+  "unknownAttempts": 0,
+  "monetaryEstimatePartial": true,
+  "originalsUnchanged": true,
+  "loadedModelsAfter": 0,
+  "localValidation": {
+    "tests": 256,
+    "checkPassed": true,
+    "browserPassed": true,
+    "browserLocatorScopedToCheckpointPanel": true
+  },
+  "limitations": [
+    "One known small defect from a previously exercised task family, not an unseen task or model-reliability estimate",
+    "No planner or model reviewer was invoked; the report reservation was not enabled",
+    "Candidate source and tests were not manually fixed or applied to the original project",
+    "Code acceptance is separate from the stricter evidence requirement on the model final report",
+    "The model statement that no checkpoint was saved should distinguish its unsaved work notes from the host-generated run checkpoint"
+  ]
+}

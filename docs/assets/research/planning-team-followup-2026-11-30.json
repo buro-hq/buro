@@ -1,0 +1,131 @@
+{
+  "auditedAt": "2026-11-30T12:10:09.689Z",
+  "rawAccepted": false,
+  "accepted": false,
+  "executionSeconds": 300.121666333,
+  "physicalRequests": 21,
+  "protocol": {
+    "maxRequests": 24,
+    "timeoutSeconds": 300,
+    "contextTokens": 32768,
+    "outputTokens": 2048,
+    "thinking": true,
+    "retries": 0,
+    "shape": "team",
+    "planningMaxRequests": 4,
+    "review": "current editable defaults, one participant; shared task budget"
+  },
+  "status": "interrupted",
+  "errorCode": null,
+  "planning": {
+    "profileAdvertised": true,
+    "profileSelected": true,
+    "instructionsMatch": true,
+    "instructionsBytes": 1943,
+    "catalogBytes": 406,
+    "catalogIncludesInstructions": false,
+    "readOnly": true,
+    "maxRequestsArgument": 4,
+    "returnedMaxRequests": 4,
+    "physicalRequests": 4,
+    "completedModelRequests": 4,
+    "status": "failed",
+    "errorCode": "TURN_ALLOWANCE_REACHED",
+    "finalPlanPresent": false,
+    "elapsedSeconds": 10.61,
+    "failureObservedByCaller": true,
+    "lengthStops": 0,
+    "toolCounts": {
+      "read_file": 6,
+      "list_files": 2
+    },
+    "followups": 0,
+    "usage": {
+      "inputTokens": 23480,
+      "outputTokens": 221,
+      "cachedInputTokens": 16140
+    }
+  },
+  "roleRequests": [
+    {
+      "role": "executor",
+      "physicalRequests": 17
+    },
+    {
+      "role": "planner",
+      "physicalRequests": 4
+    }
+  ],
+  "executor": {
+    "completedModelRequests": 16,
+    "lengthStops": 4
+  },
+  "changedPaths": [
+    "src/context/normalize.ts",
+    "src/context/resolver.ts",
+    "src/context/types.ts"
+  ],
+  "allowedFilesOnly": true,
+  "newTestPresent": false,
+  "newTestCatchesBaseline": false,
+  "documented": false,
+  "finalAnswerPresent": false,
+  "reviewStatus": "skipped",
+  "independentQA": {
+    "protected": {
+      "passed": false,
+      "expectedTests": 16,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "total": 0
+      },
+      "blockedByTransformError": true
+    },
+    "existingAndNew": {
+      "passed": false,
+      "expectedExistingTests": 40,
+      "counts": {
+        "passed": 33,
+        "failed": 0,
+        "total": 33
+      },
+      "blockedByTransformError": true
+    },
+    "lint": true,
+    "types": false,
+    "build": false
+  },
+  "confirmedTypeErrors": [
+    "Duplicate buildFinalContext import",
+    "buildFinalContext is not exported by normalize",
+    "PlatformBackendResult passed where UniversalContext is required"
+  ],
+  "staticFinding": "The rewritten resolver no longer calls measure for backendCollectMs; behavioral tests are blocked by the import error.",
+  "modelCheckCandidates": {
+    "tests": false,
+    "lint": false,
+    "types": false,
+    "build": false
+  },
+  "observedCommandCount": 1,
+  "repeatedReads": {
+    "acrossSessions": 6,
+    "duplicateOutputBytes": 19288
+  },
+  "usage": {
+    "inputTokens": 223508,
+    "outputTokens": 12124,
+    "cachedInputTokens": 193174
+  },
+  "usagePartial": true,
+  "unknownAttempts": 1,
+  "originalsUnchanged": true,
+  "loadedModelsAfter": 0,
+  "limitations": [
+    "One bounded follow-up, not a matched A/B comparison; runtime and delegation guidance both changed",
+    "Per-child limit covers model-loop requests, not a new shared budget; transport retries were disabled in this trial",
+    "The compact catalog and correct ID selection do not establish useful planning or task completion",
+    "Single-command check matching is conservative; compound commands require separate inspection of the recorded receipts"
+  ]
+}

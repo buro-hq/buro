@@ -22,6 +22,8 @@ Settings contains a `review` object. `runs.start` and `runs.retry` accept a `rev
   "review": {
     "enabled": true,
     "maxRounds": null,
+    "maxInspectionTurns": null,
+    "maxReportTurns": null,
     "participants": [
       {
         "name": "Correctness and verification",
@@ -41,19 +43,21 @@ Names are labels. The implementation does not branch on them. Add, remove or rew
 
 Omitted/null `maxRounds` means no fixed round count. A positive value is an explicit limit on review rounds. If findings remain on the last round, the executor still receives them and can correct the code; the result is marked `limited`, rather than claiming a final clean review.
 
-The shipped setting is opt-in and includes two editable participant descriptions. The user's local Buro settings have been enabled with no fixed round limit. Other installations and explicit `enabled: false` runs keep the original direct execution behavior.
+`maxInspectionTurns` and `maxReportTurns` independently limit each reviewer's inspection and reporting invocation per round. Omitted/null values add no local cap. A limited inspection can still return a tool-free report, explicitly marked as limited coverage. A configured shared work budget also covers reporting and transport retries.
+
+The shipped setting is disabled and includes one editable participant. All three caps default to `null`. The two-participant configuration above is an example; saved user settings and explicit numeric caps are preserved.
 
 ## UI and evidence
 
-Settings exposes the team editor, models, focus instructions and optional round count. Goal run options can inherit, enable or disable review and override the team. The run detail has an Automatic review tab with each session's findings, observed commands and a link to its conversation.
+Settings exposes the team editor, models, focus instructions and optional round, inspection and reporting limits. Goal run options can inherit, enable or disable review and override the team. The run detail has an Automatic review tab with each session's findings, observed commands and a link to its conversation.
 
 `Run.review` stores the configuration snapshot, cycle status and reports. Actual command observations are collected from the reviewer and its descendant sessions independently of tool names. Verification observations include the captured tree and distinguish explicit reuse from a fresh command. Reviewers may fix confirmed issues within the original scope when write access permits, and must check the resulting files after changes. They remain separate from the model's own summary. A successful command is not automatically labeled a passing test: reviewers must interpret it against the task.
 
-Review sessions inherit workspace access. Their default instructions request source inspection without source edits while allowing build/test artifacts. Read-only runs stay read-only; findings are reported without attempting corrections.
+Review sessions inherit workspace access. They may correct confirmed defects within the task when write access permits. Read-only runs stay read-only; findings are reported without claiming corrections. The final reporting invocation has no tools, receives observed command evidence and explicitly states the actual inspection access.
 
 ## Failures and limits
 
-A failed or malformed review is visible as a failed review result. It does not erase a completed implementation or become an approval to publish it. Cancellation joins active sessions and preserves files. Startup recovery marks unfinished review state interrupted and does not replay tool effects.
+A failed, malformed or limited review remains visible and prevents the whole run from being marked fully completed. It does not erase the executor's files and result or become an approval to publish them. If implementation does not finish, pending review is skipped. Cancellation joins active sessions and preserves files. Startup recovery marks unfinished review state interrupted and does not replay tool effects.
 
 The cycle does not add an accepted-commit requirement, minimum score, model allowlist or a permission to apply changes. Independent model opinions and green checks are evidence with limits, not a guarantee of correctness. Normal result inspection and application remain available.
 

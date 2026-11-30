@@ -2,7 +2,7 @@
 
 Buro is a local workspace for tasks carried out by agents. The user describes an outcome, the application creates an isolated attempt, and agents choose tools, models and collaborators. The server owns state, files and execution lifetimes; the quality of the result also depends on the model and how it organizes the work.
 
-This page reflects the implementation on November 29, 2026. Earlier measured model comparisons retain their original dates and revisions. Planned changes are marked separately. Comparisons use official project documentation, not measurements of their models' coding quality.
+This page reflects the implementation on November 30, 2026. The [core checkpoint](docs/CORE-CHECKPOINT-2026-11-30.md) identifies the frozen runtime revision and current validation. Earlier measured model comparisons retain their original dates and revisions. Planned changes are marked separately. Comparisons use official project documentation, not measurements of their models' coding quality.
 
 | Status           | Scope                                                                                                                                           |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -56,7 +56,9 @@ The response is saved before its proposed tools execute. Incomplete proposals do
 
 A model can be selected for a run or session and changed for the next request through `model_select`. There is no mandatory router based on agent roles. An individual `SessionTurn` can receive an optional `maxRequests` allowance; it is unset by default and belongs to the caller's execution options, not quality evaluation.
 
-`completed` means execution returned a result. Tests, review or manual inspection establish whether the code is correct. Synthetic benchmark assertions are outside the ordinary run. The loop defines no fixed roles, team size, phase order or minimum score.
+`completed` means execution returned a result and any enabled review did not stop incomplete. A failed, interrupted or limited review remains visible in the run status. Completion does not establish correctness; tests, review and manual inspection supply separate evidence. Synthetic benchmark assertions are outside the ordinary run. The loop defines no fixed roles, team size, phase order or minimum score.
+
+Ordinary collaboration tools expose the same optional invocation allowance. `reportRequests` can reserve tool-free final requests inside `maxRequests`; it never adds requests or bypasses a configured shared work budget. Both advertised tools and native callback dispatch honor that scope. Omission introduces no local cap or reporting phase.
 
 ## 4. Collaboration
 
@@ -93,6 +95,8 @@ History stores messages, not requests already formatted for one provider. Before
 The checkpoint can also reference a saved prefix boundary for bounded progress observations across several completed actions and collaborators. Host-only tool observations retain effect, argument/output hashes, code-tree evidence and observed status; they are excluded from provider messages. Recurrence feedback is scoped to a conversation and its current assignment, preserving independent review. The usage module owns serialized budget admission and persisted reservations shared by a run lineage; backends do not choose budgets by role or model name. See [shared budgets and continuity](docs/WORK-CONTINUITY-2026-11-29.md).
 
 The [work-state module](modules/work-state/index.ts) separately owns explicit agent checkpoints: remaining questions, evidence references and the reason for the next check. Each session updates only its own revised note; related sessions and successor attempts can read the work's notes and its current shared budget allocation. Notes are claims and do not execute commands, verify evidence or declare completion. The API and run UI expose the same records.
+
+At run completion or interruption, [host checkpoints](modules/runs/checkpoint.ts) capture changed-file metadata, observed command outcomes and actions with no confirmed result, without inference. Retries retain files and portable history while projecting a compact checkpoint into the active request. Older exchanges remain readable through scoped `session_status` history paging. Historical results and agent notes do not certify the new workspace or authorize replay of unknown actions.
 
 Providers serialize the shared request directly. The previous non-thinking Ollama commentary filter and its extra context-projection hooks were removed. There is no R1 JSON tool emulation or model-name routing in the session loop. Native tool proposals come from the configured backend's protocol; ordinary assistant prose is retained as text.
 

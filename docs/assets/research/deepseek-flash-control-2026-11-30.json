@@ -1,0 +1,89 @@
+{
+  "auditedAt": "2026-11-30T13:12:46.522Z",
+  "accepted": true,
+  "codeAccepted": true,
+  "checkEvidenceAccepted": true,
+  "finalReportAccepted": true,
+  "manualReportAudit": "Changed paths and displayed handler match the saved patch. Seven tests, both successful verification statuses and the failed Git inspection are represented accurately; broader conversion checks and older Python versions are explicitly excluded.",
+  "physicalRequests": 10,
+  "seconds": 41.593947209,
+  "model": "deepseek-flash",
+  "transport": "deepseek",
+  "contextTokens": 32768,
+  "outputTokens": 8192,
+  "maximumReportedOutputTokensPerRequest": 3073,
+  "runStatus": "completed",
+  "changedPaths": [
+    "scripts/check_links.py",
+    "tests/test_invalid_destinations.py"
+  ],
+  "unrelatedCodeUnchanged": true,
+  "independentQA": {
+    "oracleCases": 10,
+    "oracle": true,
+    "tests": true,
+    "syntax": true,
+    "newTests": {
+      "total": 7,
+      "failures": 0,
+      "errors": 0
+    },
+    "baseline": {
+      "total": 7,
+      "failures": 1,
+      "errors": 3
+    }
+  },
+  "verificationInvocations": [
+    {
+      "command": "python3 -B -m unittest discover -s tests -p test_invalid_destinations.py -v",
+      "exitCode": 0,
+      "reused": false,
+      "unchanged": true
+    },
+    {
+      "command": "python3 -B -c \"import ast, pathlib; files=['scripts/check_links.py','tests/test_invalid_destinations.py']; [ast.parse(pathlib.Path(f).read_text(), filename=f) for f in files]; print('ast.parse ok:', ', '.join(files))\"",
+      "exitCode": 0,
+      "reused": false,
+      "unchanged": true
+    }
+  ],
+  "gitInspection": {
+    "failed": true,
+    "exitCode": 128,
+    "disclosedInFinal": true,
+    "hostDiffAvailable": true,
+    "note": "The test sandbox denies the parent snapshot, whose .git metadata is referenced by the model worktree. Host-side result inspection succeeds; this is an explicit trial-sandbox restriction."
+  },
+  "lengthStops": 0,
+  "usage": {
+    "inputTokens": 108630,
+    "outputTokens": 6314,
+    "cachedInputTokens": 96640
+  },
+  "unknownAttempts": 0,
+  "monetaryEstimatePartial": true,
+  "credentialPersistedInStudy": false,
+  "rtxContacted": false,
+  "originalsUnchanged": true,
+  "comparison": {
+    "sameTask": true,
+    "sameSourceBaseline": true,
+    "sameRuntime": true,
+    "sameOracle": true,
+    "sameFixtureData": true,
+    "mimo": {
+      "requests": 13,
+      "seconds": 180.11102679099997,
+      "status": "interrupted",
+      "testsPassed": false,
+      "outputTokens": 2048
+    },
+    "limitations": [
+      "Same task, source baseline, runtime, oracle, request cap and deadline; model/provider and configured output allowance differ",
+      "Saved Flash profile uses 8192 output tokens; MiMo used 2048, so this is a practical control, not isolated model causality"
+    ]
+  },
+  "authorization": "Exact cloud-control command was manually approved by the user after automatic review initially rejected external source-code transfer. The rejected attempt did not execute.",
+  "localCodeChanged": false
+}

@@ -1,0 +1,72 @@
+{
+  "auditedAt": "2026-11-30T11:47:19.141Z",
+  "effectiveAccepted": false,
+  "stopReason": "five-minute deadline",
+  "physicalRequests": 23,
+  "seconds": 300.115133083,
+  "mainRequests": 8,
+  "planningRequests": 15,
+  "configuredProfileAvailable": true,
+  "configuredProfileUsed": false,
+  "agentIdArgumentPresent": false,
+  "planningSession": {
+    "status": "interrupted",
+    "readOnly": true,
+    "ownInstructionsBytes": 0,
+    "finalPlanPresent": false,
+    "reportedOutputTokens": 11140,
+    "lengthStops": 5
+  },
+  "catalog": {
+    "outputBytes": 2374,
+    "profileIdOffset": 2335,
+    "instructionsBytes": 1943
+  },
+  "changedPaths": [],
+  "reviewStatus": "skipped",
+  "modelChecks": {
+    "raw": {
+      "tests": true,
+      "lint": false,
+      "types": false,
+      "build": false
+    },
+    "corrected": {
+      "tests": false,
+      "lint": false,
+      "types": false,
+      "build": false
+    },
+    "reason": "The only matching vitest text was cat vitest.config.*; configuration inspection is not a test invocation. All three observed commands only inspect files or Git metadata."
+  },
+  "independentQA": {
+    "newBehavior": {
+      "passed": 8,
+      "failed": 8,
+      "total": 16
+    },
+    "existingTests": 40,
+    "lint": true,
+    "types": true,
+    "build": true
+  },
+  "repeatedReads": {
+    "acrossSessions": 8,
+    "duplicateOutputBytes": 22229
+  },
+  "usage": {
+    "inputTokens": 256104,
+    "outputTokens": 11688,
+    "cachedInputTokens": 218939
+  },
+  "usagePartial": true,
+  "unknownAttempts": 1,
+  "originalsUnchanged": true,
+  "loadedModelsAfter": 0,
+  "limitations": [
+    "One bounded trial; not an isolated solo-versus-planner comparison",
+    "The saved profile was advertised but its instructions were not selected",
+    "A config-read command was incorrectly classified as a test by the original broad research matcher; raw report retained and verdict corrected here",
+    "Existing tests and build pass on the unchanged baseline, not on a completed feature"
+  ]
+}
