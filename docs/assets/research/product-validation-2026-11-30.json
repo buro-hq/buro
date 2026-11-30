@@ -32,7 +32,8 @@
       "reportedScope": "native-turn; internal generations are not host attempts"
     },
     "pairedBaselineFixtures": true,
-    "attemptsPerBaselineProfileAndCase": 1
+    "attemptsPerBaselineProfileAndCase": 1,
+    "timingBoundary": "wholeRunSeconds measures runs.start through runs.wait; setupRunAndAutomatedAcceptanceSeconds also includes isolated app setup and independent host checks, derived from saved timestamps; human report-audit time is unknown"
   },
   "pricing": {
     "source": "https://api-docs.deepseek.com/quick_start/pricing",
@@ -182,7 +183,9 @@
       "nativeCostUnknown": false,
       "humanCodeCorrections": 0,
       "startedAt": "2026-11-30T14:09:03.497Z",
-      "finishedAt": "2026-11-30T14:09:30.607Z"
+      "finishedAt": "2026-11-30T14:09:30.607Z",
+      "setupRunAndAutomatedAcceptanceSeconds": 27.11,
+      "humanReportAuditSeconds": null
     },
     {
       "profile": "flash",
@@ -282,7 +285,9 @@
       "nativeCostUnknown": false,
       "humanCodeCorrections": 0,
       "startedAt": "2026-11-30T14:10:27.646Z",
-      "finishedAt": "2026-11-30T14:11:07.973Z"
+      "finishedAt": "2026-11-30T14:11:07.973Z",
+      "setupRunAndAutomatedAcceptanceSeconds": 40.327,
+      "humanReportAuditSeconds": null
     },
     {
       "profile": "flash",
@@ -386,7 +391,9 @@
       "nativeCostUnknown": false,
       "humanCodeCorrections": 0,
       "startedAt": "2026-11-30T14:12:35.149Z",
-      "finishedAt": "2026-11-30T14:14:02.248Z"
+      "finishedAt": "2026-11-30T14:14:02.248Z",
+      "setupRunAndAutomatedAcceptanceSeconds": 87.099,
+      "humanReportAuditSeconds": null
     },
     {
       "profile": "native",
@@ -502,7 +509,9 @@
       "nativeCostUnknown": true,
       "humanCodeCorrections": 0,
       "startedAt": "2026-11-30T14:14:44.752Z",
-      "finishedAt": "2026-11-30T14:15:54.364Z"
+      "finishedAt": "2026-11-30T14:15:54.364Z",
+      "setupRunAndAutomatedAcceptanceSeconds": 69.612,
+      "humanReportAuditSeconds": null
     },
     {
       "profile": "native",
@@ -597,7 +606,9 @@
       "nativeCostUnknown": true,
       "humanCodeCorrections": 0,
       "startedAt": "2026-11-30T14:16:37.501Z",
-      "finishedAt": "2026-11-30T14:17:58.040Z"
+      "finishedAt": "2026-11-30T14:17:58.040Z",
+      "setupRunAndAutomatedAcceptanceSeconds": 80.539,
+      "humanReportAuditSeconds": null
     },
     {
       "profile": "native",
@@ -657,7 +668,9 @@
       "nativeCostUnknown": true,
       "humanCodeCorrections": 0,
       "startedAt": "2026-11-30T14:18:18.308Z",
-      "finishedAt": "2026-11-30T14:18:43.016Z"
+      "finishedAt": "2026-11-30T14:18:43.016Z",
+      "setupRunAndAutomatedAcceptanceSeconds": 24.708,
+      "humanReportAuditSeconds": null
     },
     {
       "profile": "native",
@@ -749,7 +762,9 @@
       "nativeCostUnknown": true,
       "humanCodeCorrections": 0,
       "startedAt": "2026-11-30T14:23:16.102Z",
-      "finishedAt": "2026-11-30T14:26:28.346Z"
+      "finishedAt": "2026-11-30T14:26:28.346Z",
+      "setupRunAndAutomatedAcceptanceSeconds": 192.244,
+      "humanReportAuditSeconds": null
     }
   ],
   "flashTotals": {
@@ -764,7 +779,8 @@
     "peakUpperEstimateUsd": 0.037559256,
     "derivedOffPeakUsd": 0.018779628,
     "costPerAcceptedTaskAtOffPeakUsd": 0.006259876,
-    "unknownUsageAttempts": 0
+    "unknownUsageAttempts": 0,
+    "setupRunAndAutomatedAcceptanceSecondsSum": 154.536
   },
   "nativeShopRecovery": {
     "initialWholeRunSeconds": 18.100279833,

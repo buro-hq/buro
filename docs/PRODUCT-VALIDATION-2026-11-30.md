@@ -40,6 +40,8 @@ The browser oracle supplies a mocked documented API and exercises the real candi
 | Catalog API + UI         | Source/checks accepted, 84.4s | Refused without host-tool use, 18.1s; no changes           | 13 / 0                    |
 | Catalog, native followup | Not repeated                  | Source/checks accepted, 189.5s, after access clarification | Not repeated / 8          |
 
+Run times stop when Buro returns. Setup plus automatic host acceptance took 27.1s, 40.3s and 87.1s for the three Flash tasks, totaling 154.5s. These intervals come from saved timestamps; human report-audit time was not separately measured.
+
 One trial per baseline profile/task and one explicitly separate followup provide operational examples, not a general reliability percentage or model ranking. More tests do not automatically mean stronger coverage. Some development checks overlapped trials; timings are not idle-machine throughput measurements.
 
 The paired baseline used archived runtime `7450440`. The followup used `f2d638c`, whose only production change was the native access explanation. Both use the same version-1 fixture bytes, task and independent checks. Flash uses thinking, a 32K context, 8192 output tokens and zero retries. Native uses the installed `gpt-6.1-sol` profile with high reasoning effort. Buro's portable context setting does not bound the native client's internal execution.
