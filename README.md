@@ -5,8 +5,6 @@
   <img src="branding/logo.svg" alt="Buro" width="240">
 </picture>
 
-**Your models. One workspace for the work.**
-
 Buro is a local workspace for coding agents. Connect a repository and a model, describe a task, then inspect the changes, conversations and actual command outcomes before applying the result.
 
 [Website](https://burohq.dev) · [Architecture](ARCHITECTURE.md) · [Model connections](docs/MODELS.md) · [Recorded evaluations](docs/EVALUATION.md)
@@ -15,6 +13,7 @@ Buro is a local workspace for coding agents. Connect a repository and a model, d
 
 - **Keep attempts separate.** Each run gets a Git worktree. Existing source changes become its baseline and are excluded from the result patch. Applying a patch, previewing and publishing a draft PR are explicit, independent actions.
 - **Choose the inference.** Connect OpenAI compatible APIs, Ollama, DeepSeek or the installed Codex CLI. A session can change models for its next request while retaining portable history. Native Codex can use its existing login.
+- **Read formatted answers.** Agent replies, results, goal descriptions and Markdown materials support headings, tables, lists and code blocks. Tool outputs and patches retain their literal text.
 - **Inspect evidence.** See changed files, observed command outcomes, unknown actions and the agent's answer separately. A successful shell tail is not proof that a test passed.
 - **Continue saved work.** Stopped attempts retain files and a host-generated checkpoint without another model request. A retry uses a compact view; full inherited history remains available on demand.
 - **Use the team when useful.** Editable participants, collaboration and independent review are optional. There is no mandatory planner or fixed sequence of roles. Shared budgets and per-invocation limits are explicit options, unset by default.
@@ -47,7 +46,9 @@ Application data and API keys live in the private `.buro` directory by default, 
 
 These are individual recorded trials on isolated project copies, not a general success rate or model ranking.
 
-The latest [product validation](docs/PRODUCT-VALIDATION-2026-11-30.md) covers original issue-tracker, notes-export and storefront tasks: Flash source/check acceptance passed all three in 26–84 seconds, with an estimated $0.0188 for the batch at applicable dated rates. Native Codex passed two initially; a separate storefront followup passed after clarifying host-tool access. The report retains the initial refusal, pricing boundaries and report-fidelity caveat. It also records clean installation, UI inspection and explicit patch application.
+A [real-project pilot](docs/REAL-PROJECT-PILOT-2026-11-30.md) added SRT export to a copy of Gimme Transcript: seven changed files, nine new tests, 107 total tests and independent Electron checks passed. Implementation took 118.9 seconds; research plus implementation cost an estimated $0.0294 at the applicable dated off-peak rates. The original project was unchanged.
+
+The [product validation](docs/PRODUCT-VALIDATION-2026-11-30.md) covers original issue-tracker, notes-export and storefront tasks: Flash source/check acceptance passed all three in 26–84 seconds, with an estimated $0.0188 for the batch at applicable dated rates. Native Codex passed two initially; a separate storefront followup passed after clarifying host-tool access. The report retains the initial refusal, pricing boundaries and report-fidelity caveat. It also records clean installation, UI inspection and explicit patch application.
 
 | Task                                    | Observed result                                                                                             | Limits                                                                                                              |
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |

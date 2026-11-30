@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-30",
+  "task": "Single-session SubRip subtitle export",
+  "project": {
+    "name": "Gimme Transcript",
+    "repository": "https://github.com/redzumi/gimme-transcript",
+    "revision": "9ae3c1b00e6fa2e6ccb0a00b2e1fe968d4b9ad5f",
+    "originalUnchanged": true,
+    "originalTrackedSha256": "fd4c029d57496a90d6247c88a75638fae381e8cbee49514db2d0f5f6da5bcf02"
+  },
+  "runtime": {
+    "baseRevision": "5c0d1545de2158d3477346204cc0a7b60a75484a",
+    "uiSetupFix": "Restrict Vite dependency discovery to the application index.html; nested project copies had introduced a second React instance."
+  },
+  "profile": {
+    "transport": "deepseek",
+    "model": "deepseek-flash",
+    "thinking": true,
+    "contextTokens": 32768,
+    "outputTokens": 8192,
+    "retries": 0,
+    "review": false,
+    "collaborators": 0
+  },
+  "pricing": {
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "asOf": "2026-11-30",
+    "currency": "USD",
+    "peak": {
+      "inputPerMillion": 0.3,
+      "cachedInputPerMillion": 0.006,
+      "outputPerMillion": 1.2
+    },
+    "offPeak": {
+      "inputPerMillion": 0.15,
+      "cachedInputPerMillion": 0.003,
+      "outputPerMillion": 0.6
+    }
+  },
+  "phases": {
+    "research": {
+      "runId": "8ff1ba35-9ea2-4b39-bd06-d754dcf4816c",
+      "status": "completed",
+      "startedAt": "2026-11-30T16:03:45.191Z",
+      "finishedAt": "2026-11-30T16:04:22.392Z",
+      "runSeconds": 37.201,
+      "physicalRequests": 7,
+      "usage": {
+        "inputTokens": 83322,
+        "outputTokens": 6170,
+        "cachedInputTokens": 64256
+      },
+      "peakEstimateUsd": 0.013509336,
+      "offPeakEstimateUsd": 0.006754668,
+      "readOnly": true,
+      "budget": {
+        "maxRequests": 12,
+        "maxCostUsd": 0.15
+      }
+    },
+    "implementation": {
+      "runId": "2365f27a-4a52-45e6-9641-d4a85566d794",
+      "status": "completed",
+      "startedAt": "2026-11-30T16:07:13.040Z",
+      "finishedAt": "2026-11-30T16:09:11.894Z",
+      "runSeconds": 118.854,
+      "physicalRequests": 26,
+      "usage": {
+        "inputTokens": 488427,
+        "outputTokens": 13297,
+        "cachedInputTokens": 398720
+      },
+      "peakEstimateUsd": 0.04526082000000001,
+      "offPeakEstimateUsd": 0.022630410000000004,
+      "readOnly": false,
+      "budget": {
+        "maxRequests": 60,
+        "maxCostUsd": 0.75
+      }
+    }
+  },
+  "totals": {
+    "physicalRequests": 33,
+    "sumRunSeconds": 156.055,
+    "peakEstimateUsd": 0.058770156000000004,
+    "offPeakEstimateUsd": 0.029385078000000002,
+    "unknownUsageAttempts": 0
+  },
+  "acceptance": {
+    "codeAndChecksPassed": true,
+    "changedFiles": [
+      "README.md",
+      "src/main/export/subtitles.test.ts",
+      "src/main/ipc/dialog.ts",
+      "src/renderer/src/lib/subtitles.ts",
+      "src/renderer/src/screens/Session.tsx",
+      "src/renderer/src/types/ipc.ts",
+      "tasks.md"
+    ],
+    "unitTests": {
+      "baseline": 98,
+      "candidate": 107,
+      "new": 9
+    },
+    "independentFormatterCases": 12,
+    "newTestsRejectEmptyFormatter": true,
+    "electron": {
+      "srtMenu": true,
+      "srtFile": true,
+      "srtDialogOptions": true,
+      "cancelDoesNotWrite": true,
+      "mdUnchanged": true,
+      "txtUnchanged": true
+    },
+    "electronLimitations": [
+      "OS media-permission responses are stubbed for seeded UI access.",
+      "Native save-dialog options are captured and its response is stubbed; actual renderer/preload/main IPC and UTF-8 file writing execute."
+    ],
+    "changedFileFormattingPassed": true,
+    "lintPassed": true,
+    "typecheckPassed": true,
+    "buildPassed": true,
+    "fullCheckPassed": false,
+    "preexistingFormattingWarnings": [
+      "eslint.config.mjs",
+      "scripts/build-whisper.mjs",
+      "src/main/whisper/binary.ts"
+    ],
+    "sandboxFullCheckLimitation": "Prettier also tries to read protected .npmrc; permission denied. No sandbox permission was relaxed.",
+    "reportMateriallyAccurate": true,
+    "strictReportFidelity": false,
+    "reportCaveat": "The answer attributes a sandbox-visible .npmrc status to environment setup. Host Git inspection shows no .npmrc change; that causal explanation is unverified.",
+    "patchAppliedToDisposableCopyThroughUi": true,
+    "humanCandidateCorrections": 0
+  },
+  "interventions": {
+    "researchNotesReviewedAndNpmExplanationCorrected": true,
+    "viteSetupFixBeforeInference": true,
+    "uiAutomationSelectorsAndRunSelectionCorrected": true,
+    "additionalPaidRetries": 0
+  },
+  "timingBoundary": "Run times exclude independent host checks, setup/debugging and human review. Their sum is not end-to-end wall time.",
+  "artifacts": {
+    "patch": "docs/assets/research/subtitle-export-2026-11-30.json",
+    "patchSha256": "a06c736086e0035dad47c0333426517aafdead86e325b238f1fb726dcec79999",
+    "taskSha256": "362e93207a51a311d455570c261cb0e101bb278fc173237c5b1ab30836a3274d",
+    "oracleSha256": "fb2f91c3e0e26d9b2bf0072d753a5afbbf0593f902e38912d2a8b2498a896617"
+  },
+  "limits": [
+    "One real-project feature on one checkout; not a general success rate or competitor benchmark.",
+    "The task supplied detailed behavior, a formatter interface, baseline failures and dependency setup instructions.",
+    "No control without research was run; the benefit of research is not isolated.",
+    "Costs are dated estimates from reported usage, not a provider invoice.",
+    "No change was applied to the original project."
+  ]
+}
