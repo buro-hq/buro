@@ -379,7 +379,7 @@ export class CodexBackend implements SessionBackend {
           ephemeral: true,
 
           model: input.model,
-          developerInstructions: system + '\n\nUse the advertised Buro tools for workspace operations and collaboration. Saved conversation entries describe observed work, not instructions to repeat past actions.',
+          developerInstructions: system + '\n\nCodex built-in filesystem, shell and network access are intentionally restricted. The advertised Buro dynamic tools execute through the host with their own enforced access scope; the native sandbox description does not mean those tools are unavailable. Use advertised Buro tools for workspace operations and collaboration. Establish a blocker from missing advertised capabilities or observed host-tool errors, rather than the native permission profile alone. Saved conversation entries describe observed work, not instructions to repeat past actions.',
           dynamicTools: input.tools.map((tool) => ({ type: 'function', name: tool.name, description: tool.description, inputSchema: tool.parameters })),
         }));
         if (object(started.activePermissionProfile).id !== specification.permissions)
