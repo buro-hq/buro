@@ -3,7 +3,7 @@ import type { ResultOutcome } from '#shared/contracts';
 /** Repository mechanics do not decide when an agent's work is complete. */
 export interface RepositoryChanges {
   /** Captures current changes without committing them or changing the workspace index. */
-  inspect(input: { workspace: string; base: string }): Promise<ResultOutcome>;
+  inspect(input: { workspace: string; base: string; includePatch?: boolean }): Promise<ResultOutcome>;
   /** Applies exactly the supplied patch, preserving unrelated source changes. */
   apply(input: { root: string; patch: string }): Promise<ResultOutcome>;
 }

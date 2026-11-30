@@ -3,6 +3,9 @@ export interface CommandObservation {
   command: string;
   exitCode?: number;
   failed: boolean;
+  readOnly?: boolean;
+  interrupted?: boolean;
+  truncated?: boolean;
   verificationId?: string;
   reused?: boolean;
   tree?: string;

@@ -5,6 +5,12 @@ import { ToolFailure, type Tool, type ToolContext, type ToolResult, type Tools }
 export class ToolRegistry implements Tools {
   private tools = new Map<string, Tool>();
 
+  private selected(input: { names?: string[]; readOnly?: boolean }): Tool[] {
+    return [...this.tools.values()]
+      .filter((tool) => !input.names || input.names.includes(tool.definition.name))
+      .filter((tool) => !input.readOnly || tool.effect === 'read');
+  }
+
   effect(input: { name: string }): Tool['effect'] | undefined {
     return this.tools.get(input.name)?.effect;
   }
@@ -20,9 +26,7 @@ export class ToolRegistry implements Tools {
 
   /** Lists tools selected for this invocation, excluding effects forbidden by its access. */
   definitions(input: { names?: string[]; readOnly?: boolean } = {}): ToolDefinition[] {
-    return [...this.tools.values()]
-      .filter((tool) => !input.names || input.names.includes(tool.definition.name))
-      .filter((tool) => !input.readOnly || tool.effect === 'read')
+    return this.selected(input)
       .map((tool) => structuredClone(tool.definition));
   }
 
@@ -34,10 +38,16 @@ export class ToolRegistry implements Tools {
     names?: string[];
   }): Promise<ToolResult> {
     input.context.signal.throwIfAborted();
+    const names = input.names && input.context.tools
+      ? input.names.filter((name) => input.context.tools!.includes(name))
+      : input.names ?? input.context.tools;
     const tool = this.tools.get(input.name);
-    if (!tool || (input.names && !input.names.includes(input.name)))
+    if (!tool || (names && !names.includes(input.name)))
       return {
-        content: `Tool ${input.name} is unavailable. Choose an advertised tool.`,
+        content: `Tool ${input.name} is unavailable. Choose an advertised tool. Available names: ${this.selected({
+          names,
+          readOnly: input.context.readOnly,
+        }).slice(0, 24).map((entry) => entry.definition.name).join(', ') || '(none)'}.`,
         isError: true,
       };
 
@@ -49,7 +59,7 @@ export class ToolRegistry implements Tools {
         arguments: structuredClone(input.arguments),
         context: {
           ...input.context,
-          tools: input.context.tools ? [...input.context.tools] : undefined,
+          tools: names ? [...names] : undefined,
         },
       });
     } catch (error) {

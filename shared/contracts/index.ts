@@ -22,7 +22,7 @@ export type { ModelConfiguration, ModelConfigurationDraft, ModelConfigurationInp
 export type { Preview, PreviewOutcome } from './previews.ts';
 export type { Project, ProjectResult } from './projects.ts';
 export type { ChangedFile, ResultOutcome } from './results.ts';
-export type { Run, RunOptions, RunResult } from './runs.ts';
+export type { Run, RunOptions, RunResult, RunCheckpoint } from './runs.ts';
 export type { Session, SessionAccess, SessionHistory, SessionHistoryQuery, SessionMessage } from './sessions.ts';
 export type { ApplicationSettings } from './settings.ts';
 export type { Task, TaskInput } from './tasks.ts';

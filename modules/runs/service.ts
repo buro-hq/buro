@@ -10,6 +10,7 @@ import type { Run, RunOptions, RunResult } from '#shared/contracts';
 import { randomUUID } from 'node:crypto';
 import { reviewRun } from './review.ts';
 import type { RunStore, Runs } from './run.ts';
+import { collectCheckpoint, resumeSummary, type CheckpointSources } from './checkpoint.ts';
 
 /** A run is one isolated attempt. Sessions own their tool loop and report their own result. */
 export class RunService implements Runs {
@@ -25,6 +26,7 @@ export class RunService implements Runs {
   private jobs = new Map<string, { controller: AbortController; promise: Promise<void> }>();
   private starting = new Set<{ controller: AbortController; settled: Promise<void> }>();
   private closing = false;
+  private checkpointSources: CheckpointSources;
 
   /** Connects feature APIs through ordinary calls, without a workflow engine or role catalog. */
   constructor(input: {
@@ -37,6 +39,8 @@ export class RunService implements Runs {
     settings: Settings;
     materials: Materials;
     activity: ActivityHistory;
+    inspectChanges?: CheckpointSources['inspectChanges'];
+    readWorkState?: CheckpointSources['readWorkState'];
   }) {
     this.store = input.store;
     this.tasks = input.tasks;
@@ -47,6 +51,7 @@ export class RunService implements Runs {
     this.settings = input.settings;
     this.materials = input.materials;
     this.activity = input.activity;
+    this.checkpointSources = { inspectChanges: input.inspectChanges, readWorkState: input.readWorkState };
   }
 
   /** Lists attempts, optionally restricted to one task or project. */
@@ -171,6 +176,14 @@ export class RunService implements Runs {
       instructions: input.options?.instructions,
       access: { tools: input.options?.tools, readOnly: input.options?.readOnly },
       sourceSessionId: history?.id,
+      ...(previous
+        ? { resumeSummary: resumeSummary(previous, await collectCheckpoint({
+            ...this.checkpointSources,
+            run: previous,
+            sessions: this.sessions,
+            activity: this.activity,
+          })) }
+        : {}),
     });
     if (!created.ok)
       return { ok: false, error: created.error };
@@ -294,7 +307,7 @@ export class RunService implements Runs {
   async recover(): Promise<void> {
     for (const run of await this.store.list())
       if (run.status === 'running' && !this.jobs.has(run.id))
-        await this.save({
+        await this.finish({
           ...run,
           status: 'interrupted',
           ...(run.review && ['pending', 'running'].includes(run.review.status)
@@ -375,24 +388,42 @@ export class RunService implements Runs {
       await this.sessions.close({
         runId: run.id,
       });
-      await this.save({
+      const incompleteReview = run.review && ['limited', 'failed', 'interrupted'].includes(run.review.status);
+      await this.finish({
         ...run,
-        status: result.ok ? 'completed' : result.interrupted ? 'interrupted' : 'failed',
+        status: !result.ok ? result.interrupted ? 'interrupted' : 'failed' : incompleteReview ? run.review!.status : 'completed',
         result: result.text,
-        error: result.error,
+        error: result.error ?? (incompleteReview ? run.review!.error ?? 'The independent review did not complete.' : undefined),
+        errorCode: result.errorCode,
         finishedAt: new Date().toISOString(),
       });
     } catch (error) {
       await this.sessions.close({
         runId: input.run.id,
       });
-      await this.save({
+      await this.finish({
         ...run,
         status: input.signal.aborted ? 'interrupted' : 'failed',
         error: error instanceof Error ? error.message : String(error),
         finishedAt: new Date().toISOString(),
       });
     }
+  }
+
+  private async finish(run: Run): Promise<void> {
+    if (run.review?.status === 'pending' && run.status !== 'completed')
+      run = { ...run, review: { ...run.review, status: 'skipped', error: 'The implementation did not finish; review was not started.' } };
+
+    const checkpoint = await collectCheckpoint({
+      ...this.checkpointSources,
+      run,
+      sessions: this.sessions,
+      activity: this.activity,
+    });
+    await this.save({
+      ...run,
+      checkpoint,
+    });
   }
 
   private async save(run: Run): Promise<void> {

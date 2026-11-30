@@ -14,6 +14,8 @@ const task = z.object({
 const review = z.strictObject({
   enabled: z.boolean().optional(),
   maxRounds: z.number().int().positive().nullable().optional(),
+  maxInspectionTurns: z.number().int().positive().nullable().optional(),
+  maxReportTurns: z.number().int().positive().nullable().optional(),
   participants: z.array(z.strictObject({
     name: z.string(),
     instructions: z.string(),

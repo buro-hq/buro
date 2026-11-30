@@ -5,7 +5,7 @@ import { objectArguments, textArgument, ToolFailure, type Tool, type ToolContext
 import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import type { Commands } from './command.ts';
+import { commandFailed, commandObservation, type Commands } from './command.ts';
 
 /** A successful local check is reusable only for its captured code and environment. */
 export interface Verification {
@@ -70,7 +70,7 @@ export const verificationTools = (input: {
       effect: 'command',
       definition: {
         name: 'verification_run',
-        description: 'Run a fail-fast local verification command with network disabled. Failed statements and pipelines stop the check. Use $TMPDIR for scratch files, not /tmp. Set reuse=true only for checks determined by workspace code, dependency receipts and the captured runtime. Other ignored files, external tools/state and environment-sensitive checks require a fresh run. Successful unchanged checks can be reused across collaborators; ordinary commands are never cached.',
+        description: 'Use for tests, lint, type checks and builds. Run a local check with network disabled and bash pipefail/errexit, so a failed pipeline is not hidden by a successful tail or echo. Read the returned exitCode and output before reporting a check passed. Use $TMPDIR for scratch files, not /tmp. Set reuse=true only for checks determined by workspace code, dependency receipts and the captured runtime. Other ignored files, external tools/state and environment-sensitive checks require a fresh run. Successful unchanged checks can be reused across collaborators; ordinary commands are never cached.',
         parameters: { type: 'object', properties: { command: { type: 'string' }, verificationId: { type: 'string' }, reuse: { type: 'boolean' }, timeoutMs: { type: 'integer', minimum: 1 } }, additionalProperties: false },
       },
       async execute({ arguments: value, context }) {
@@ -106,7 +106,7 @@ export const verificationTools = (input: {
         const id = hash(JSON.stringify([before, command]));
         const saved = args.reuse === true ? await input.store.get(id) : undefined;
         if (saved)
-          return { ...saved.result, command: { command, exitCode: saved.result.exitCode, failed: !!saved.result.isError, verificationId: id, reused: true, tree: saved.tree, unchanged: true }, content: JSON.stringify({
+          return { ...saved.result, command: { ...saved.result.command, command, exitCode: saved.result.exitCode, failed: !!saved.result.isError, verificationId: id, reused: true, tree: saved.tree, unchanged: true }, content: JSON.stringify({
             verification: id,
             reused: true,
             tree: saved.tree,
@@ -128,22 +128,34 @@ export const verificationTools = (input: {
           timeoutMs: args.timeoutMs as number | undefined,
           signal: context.signal,
         });
-        const result: ToolResult = { content: JSON.stringify(outcome), isError: !!outcome.error || outcome.exitCode !== 0, exitCode: outcome.exitCode };
-        const after = await state(context);
-        const unchanged = before.tree === after.tree && before.environment === after.environment;
-        if (!result.isError && unchanged && !outcome.interrupted && !outcome.truncated)
-          await input.store.save({
-            id,
-            ...before,
-            command,
-            result,
-            createdAt: new Date().toISOString(),
-          });
+        const result: ToolResult = { content: JSON.stringify(outcome), isError: commandFailed(outcome), exitCode: outcome.exitCode, command: commandObservation({
+          command,
+          result: outcome,
+          readOnly: context.readOnly === true,
+        }) };
+        let unchanged: boolean | undefined;
+        let note: string | undefined;
+        try {
+          const after = await state(context);
+          unchanged = before.tree === after.tree && before.environment === after.environment;
+          if (!result.isError && unchanged && !outcome.truncated)
+            await input.store.save({
+              id,
+              ...before,
+              command,
+              result,
+              createdAt: new Date().toISOString(),
+            });
+        } catch {
+          // Cache metadata is optional after the actual command has already completed.
+          note = 'The observed check result was preserved, but a reusable verification receipt could not be confirmed.';
+        }
 
-        return { ...result, command: { command, exitCode: result.exitCode, failed: !!result.isError, verificationId: id, reused: false, tree: before.tree, unchanged }, content: JSON.stringify({
+        return { ...result, command: { ...result.command!, verificationId: id, reused: false, tree: before.tree, unchanged }, content: JSON.stringify({
           verification: id,
           reused: false,
           unchanged,
+          ...(note ? { note } : {}),
           output: result.content,
         }) };
       },

@@ -183,6 +183,23 @@ for (const entry of [...actionCases('FRESH_ACTION_TOKEN'), ...workflowCases('FRE
       error: run.error,
       activities,
     }));
+    if (entry.kind === 'workflow') {
+      const withCommand = (command: string) => activities.map((row) => row.type === 'tool.completed' && row.data.result.command
+        ? { ...row, data: { ...row.data, call: { ...row.data.call, arguments: { command } }, result: { ...row.data.result, command: { ...row.data.result.command, command } } } }
+        : row);
+      const inspectCommand = (command: string) => workflowVerdict({
+        entry,
+        run,
+        sessions,
+        activities: withCommand(command),
+        files,
+        changedPaths: changes.files!.map((file) => file.path),
+      });
+      assert.equal(inspectCommand(`node --test ${path.join(run.workspace, 'checks/value.test.mjs')} && node ${path.join(run.workspace, 'checks/style.mjs')}`).passed, true);
+      assert.equal(inspectCommand('node --test /outside/checks/value.test.mjs && node /outside/checks/style.mjs').passed, false);
+      assert.equal(inspectCommand('echo CHECK_OK_FRESH_ACTION_TOKEN STYLE_OK_FRESH_ACTION_TOKEN').passed, false);
+    }
+
     if (entry.id === 'command') {
       const fabricated = activities.map((row) => row.type === 'tool.completed' && row.data.call.name === 'command'
         ? { ...row, data: { ...row.data, call: { ...row.data.call, arguments: { command: 'echo CHECK_OK_FRESH_ACTION_TOKEN' } } } }

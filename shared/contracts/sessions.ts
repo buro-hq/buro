@@ -13,6 +13,8 @@ export interface Session {
   policy?: string;
   /** Receipt owners explicitly carried with copied history. */
   receiptSources?: string[];
+  /** Inherited exchanges stay saved; a retry projects this checkpoint instead of replaying them. */
+  resume?: { historyEnd: number; summary: string };
   context?: string;
   messageCount: number;
   preview?: string;

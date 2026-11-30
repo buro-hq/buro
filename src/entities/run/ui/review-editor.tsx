@@ -17,6 +17,8 @@ export interface ReviewEditorProps {
 export const ReviewEditor = ({ value, defaults, models, onChange }: ReviewEditorProps): ReactElement => {
   const participants = value.participants ?? defaults?.participants ?? [];
   const rounds = value.maxRounds === undefined ? defaults?.maxRounds : value.maxRounds;
+  const inspectionTurns = value.maxInspectionTurns === undefined ? defaults?.maxInspectionTurns : value.maxInspectionTurns;
+  const reportTurns = value.maxReportTurns === undefined ? defaults?.maxReportTurns : value.maxReportTurns;
   const modelChoices = (modelId?: string | null): { value: string; label: string }[] => {
     const choices = models.map((model) => ({ value: model.id, label: model.name ?? model.id }));
     const hasOverride = modelId !== undefined && modelId !== null;
@@ -92,6 +94,28 @@ export const ReviewEditor = ({ value, defaults, models, onChange }: ReviewEditor
           {t('Add reviewer')}
         </Button>
       </Group>
+      <NumberInput
+        label={t('Inspection turns per reviewer')}
+        description={t('Per round. Empty removes this stage limit; the shared work budget still applies.')}
+        value={inspectionTurns ?? ''}
+        allowDecimal={false}
+        min={1}
+        onChange={(turns) => onChange({
+          ...value,
+          maxInspectionTurns: typeof turns === 'number' ? turns : null,
+        })}
+      />
+      <NumberInput
+        label={t('Report turns per reviewer')}
+        description={t('Per round. Empty removes this stage limit; the shared work budget still applies.')}
+        value={reportTurns ?? ''}
+        allowDecimal={false}
+        min={1}
+        onChange={(turns) => onChange({
+          ...value,
+          maxReportTurns: typeof turns === 'number' ? turns : null,
+        })}
+      />
       <NumberInput
         label={t('Maximum review rounds')}
         description={t('Optional. Leave empty to continue until there are no actionable findings.')}

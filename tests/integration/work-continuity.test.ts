@@ -289,14 +289,14 @@ test('partial terminal usage stays partial and retains its unknown output reserv
   assert.equal(summary.budget!.requests, 1);
 });
 
-test('coordinator and two collaborators cannot exceed a shared run request allowance', async (t) => {
+test('coordinator and two collaborators cannot exceed a shared run budget with larger per-child allowances', async (t) => {
   let calls = 0;
   const f = await appFixture(t, async (request) => {
     calls++;
     if (request.messages.at(-1)!.content.startsWith('Helper'))
       return answer();
 
-    return { ...answer(), finish: 'tools', message: { role: 'assistant', content: '', toolCalls: [1, 2].map((index) => ({ id: `child-${index}`, name: 'session_start', arguments: { input: `Helper ${index}`, tools: [] } })) } };
+    return { ...answer(), finish: 'tools', message: { role: 'assistant', content: '', toolCalls: [1, 2].map((index) => ({ id: `child-${index}`, name: 'session_start', arguments: { input: `Helper ${index}`, tools: [], maxRequests: 8 } })) } };
   });
   const started = await f.app.runs.start({
     taskId: f.task.id,
@@ -333,6 +333,44 @@ test('coordinator and two collaborators cannot exceed a shared run request allow
   assert.deepEqual(budget.limits, {
     maxRequests: 2,
   });
+});
+
+test('a reserved collaborator report cannot dispatch beyond the shared request budget', async (t) => {
+  let calls = 0;
+  const f = await appFixture(t, async () => {
+    calls++;
+    return calls === 1 ? answer() : { ...answer(), finish: 'tools', message: { role: 'assistant', content: '', toolCalls: [{ id: 'inspect', name: 'inspect', arguments: {} }] } };
+  });
+  f.app.tools.register({
+    effect: 'read',
+    definition: { name: 'inspect', description: 'Inspect fixture', parameters: {} },
+    async execute() { return { content: 'Observed evidence' }; },
+  });
+  const started = await f.app.runs.start({
+    taskId: f.task.id,
+    options: { budget: { maxRequests: 2 } },
+  });
+  const main = (await f.app.runs.wait({
+    id: started.run!.id,
+  }))!;
+  const created = await f.app.tools.execute({
+    name: 'session_start',
+    arguments: { input: 'Inspect and report', maxRequests: 4, reportRequests: 3, tools: ['inspect'] },
+    context: { runId: main.id, sessionId: main.sessionId, workspace: main.workspace, signal: AbortSignal.timeout(5000) },
+  });
+  const childId = JSON.parse(created.content).sessionId;
+  const child = (await f.app.sessions.wait({
+    id: childId,
+  })).session!;
+  assert.equal(child.errorCode, 'WORK_BUDGET_EXHAUSTED');
+  assert.equal(child.result, undefined);
+  assert.equal(calls, 2, 'Reserving a report does not grant another physical attempt.');
+  assert.equal((await f.app.usage.summary({
+    runId: main.id,
+  })).budget!.requests, 2);
+  assert.equal((await f.app.activity.list({
+    sessionId: childId,
+  })).filter((row) => row.type === 'session.reporting').length, 1);
 });
 
 test('HTTP retries must acquire a fresh allowance instead of bypassing the coordinator budget', async (t) => {

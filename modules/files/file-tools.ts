@@ -1,4 +1,4 @@
-import type { Commands } from '#modules/commands';
+import { commandFailed, type Commands } from '#modules/commands';
 import type { Projects } from '#modules/projects';
 import { type Tool, objectArguments } from '#modules/tools';
 
@@ -91,7 +91,7 @@ export const fileTools = (input: { commands: Commands; projects: Projects }): To
         content:
           (result.stdout || result.stderr || result.error || 'No output.') +
           (result.truncated ? '\n[Output truncated; request a narrower range.]' : ''),
-        isError: !!result.error || result.exitCode !== 0,
+        isError: commandFailed(result),
         exitCode: result.exitCode,
       };
     },

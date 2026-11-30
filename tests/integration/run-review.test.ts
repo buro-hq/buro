@@ -23,8 +23,10 @@ const call = (name: string, args: unknown): ModelCompletion => ({
 interface FixtureOptions {
   cannotFix?: boolean;
   reportFails?: boolean;
+  reportTruncates?: boolean;
   blockReview?: boolean;
   readOnly?: boolean;
+  repeatInspection?: boolean;
 }
 const fixture = async (t: { after(callback: () => Promise<void>): void }, options: FixtureOptions = {}) => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'buro-review-'));
@@ -42,6 +44,7 @@ const fixture = async (t: { after(callback: () => Promise<void>): void }, option
   let executorId: string | undefined;
   const inspected = new Set<string>();
   const checked = new Set<string>();
+  const truncatedReports = new Set<string>();
   let started!: () => void;
   const reviewStarted = new Promise<void>((resolve) => {
     started = resolve;
@@ -100,6 +103,11 @@ const fixture = async (t: { after(callback: () => Promise<void>): void }, option
                   });
               });
 
+            if (request.schema && options.reportTruncates && !truncatedReports.has(request.sessionId)) {
+              truncatedReports.add(request.sessionId);
+              return { ...answer('{"summary":'), finish: 'length' };
+            }
+
             if (request.schema)
               return answer(options.reportFails
                 ? 'Unstructured review.'
@@ -107,6 +115,11 @@ const fixture = async (t: { after(callback: () => Promise<void>): void }, option
                     summary: value === 'fixed' ? 'Verified.' : 'A confirmed defect remains.',
                     findings: value === 'fixed' ? [] : [{ message: 'value.txt must contain fixed.', path: 'value.txt', line: 1 }],
                   }));
+
+            if (options.repeatInspection)
+              return call('read_file', {
+                path: 'value.txt',
+              });
 
             if (!inspected.has(request.sessionId)) {
               inspected.add(request.sessionId);
@@ -191,6 +204,124 @@ test('independent reviewers automatically return findings, the executor fixes re
   })).length, 5);
 });
 
+test('review limits are unset by default and explicit saved limits survive settings reads', async (t) => {
+  const f = await fixture(t);
+  const methods = apiMethods(f.app);
+  const fresh = await methods['settings.get']({});
+  assert.equal(fresh.review!.enabled, false);
+  for (const field of ['maxRounds', 'maxInspectionTurns', 'maxReportTurns'] as const)
+    assert.equal(fresh.review![field], null);
+
+  const explicit = { enabled: true, maxRounds: 3, maxInspectionTurns: 7, maxReportTurns: 5 };
+  await methods['settings.update']({
+    review: explicit,
+  });
+  const saved = await methods['settings.get']({});
+  for (const field of ['enabled', 'maxRounds', 'maxInspectionTurns', 'maxReportTurns'] as const)
+    assert.equal(saved.review![field], explicit[field]);
+
+  await methods['settings.update']({
+    review: { enabled: true, maxRounds: null },
+  });
+  const legacy = await methods['settings.get']({});
+  assert.equal(legacy.review!.enabled, true);
+  for (const field of ['maxRounds', 'maxInspectionTurns', 'maxReportTurns'] as const)
+    assert.equal(legacy.review![field], null, 'Missing stage limits must not silently acquire a cap.');
+});
+
+test('the default review has no round cap and verifies corrected files in a fresh round', async (t) => {
+  const f = await fixture(t);
+  await f.app.settings.update({
+    review: { enabled: true },
+  });
+  const started = await f.app.runs.start({
+    taskId: f.task.id,
+    options: { tools: ['read_file', 'write_file', 'command'] },
+  });
+  const run = (await f.app.runs.wait({
+    id: started.run!.id,
+  }))!;
+  assert.equal(run.review!.configuration.participants!.length, 1);
+  assert.equal(run.review!.configuration.maxRounds, null);
+  assert.equal(run.review!.configuration.maxInspectionTurns, null);
+  assert.equal(run.review!.configuration.maxReportTurns, null);
+  assert.equal(run.review!.status, 'completed');
+  assert.deepEqual(run.review!.reports.map((report) => report.round), [1, 2]);
+  assert.equal(run.review!.reports[0].findings!.length, 1);
+  assert.equal(run.review!.reports[1].findings!.length, 0);
+  assert.equal(await fs.readFile(path.join(run.workspace, 'value.txt'), 'utf8'), 'fixed');
+});
+
+for (const clean of [false, true])
+  test(`inspection limits leave a report turn and keep ${clean ? 'empty findings limited' : 'confirmed findings visible'}`, async (t) => {
+    const f = await fixture(t, {
+      readOnly: true,
+      repeatInspection: true,
+    });
+    if (clean)
+      await fs.writeFile(path.join(f.source, 'value.txt'), 'fixed');
+
+    const started = await f.app.runs.start({
+      taskId: f.task.id,
+      options: { readOnly: true, tools: ['read_file'], budget: { maxRequests: 4 }, review: { enabled: true, maxRounds: 1, maxInspectionTurns: 2, maxReportTurns: 1, participants: [f.review.participants![0]] } },
+    });
+    const run = (await f.app.runs.wait({
+      id: started.run!.id,
+    }))!;
+    assert.equal(f.requests.length, 4, 'Executor, two inspection turns, and one report share the declared budget.');
+    assert.equal(run.review!.status, clean ? 'limited' : 'findings');
+    assert.equal(run.status, clean ? 'limited' : 'completed');
+    assert.equal(run.review!.reports[0].status, 'limited');
+    assert.equal(run.review!.reports[0].findings!.length, clean ? 0 : 1);
+    const report = f.requests.at(-1)!;
+    assert.ok(report.schema);
+    assert.deepEqual(report.tools, []);
+    assert.equal(report.readOnly, true);
+  });
+
+test('a reserved review report cannot exceed an exhausted shared work budget', async (t) => {
+  const f = await fixture(t, {
+    readOnly: true,
+    repeatInspection: true,
+  });
+  const started = await f.app.runs.start({
+    taskId: f.task.id,
+    options: { readOnly: true, tools: ['read_file'], budget: { maxRequests: 3 }, review: { enabled: true, maxInspectionTurns: 2, maxReportTurns: 1, participants: [f.review.participants![0]] } },
+  });
+  const run = (await f.app.runs.wait({
+    id: started.run!.id,
+  }))!;
+  assert.equal(f.requests.length, 3);
+  assert.equal(run.status, 'failed');
+  assert.equal(run.errorCode, 'WORK_BUDGET_EXHAUSTED');
+  assert.equal(run.result, 'Read-only inspection completed.');
+  assert.equal(run.review!.status, 'failed');
+  assert.equal(f.requests.some((request) => request.schema), false);
+});
+
+test('a truncated review report can continue inside its separate allowance without an extra work-budget request', async (t) => {
+  const f = await fixture(t, {
+    readOnly: true,
+    repeatInspection: true,
+    reportTruncates: true,
+  });
+  const started = await f.app.runs.start({
+    taskId: f.task.id,
+    options: { readOnly: true, tools: ['read_file'], budget: { maxRequests: 7 }, review: { enabled: true, maxRounds: 1, maxInspectionTurns: 4, maxReportTurns: 2, participants: [f.review.participants![0]] } },
+  });
+  const run = (await f.app.runs.wait({
+    id: started.run!.id,
+  }))!;
+  assert.equal(f.requests.length, 7);
+  assert.equal(f.requests.filter((request) => request.schema).length, 2);
+  assert.equal(run.review!.status, 'findings');
+  assert.equal(run.review!.reports[0].status, 'limited');
+  assert.equal(run.review!.reports[0].findings!.length, 1);
+  assert.equal((await f.app.usage.summary({
+    runId: run.id,
+  })).budget!.requests, 7);
+});
+
 test('a run can disable application review without changing the defaults', async (t) => {
   const f = await fixture(t);
   await f.app.settings.update({
@@ -242,7 +373,8 @@ test('a review report failure remains visible without discarding the implementat
   const run = (await f.app.runs.wait({
     id: started.run!.id,
   }))!;
-  assert.equal(run.status, 'completed');
+  assert.equal(run.status, 'failed');
+  assert.equal(run.result, 'Implementation completed.');
   assert.equal(run.review?.status, 'failed');
   assert.equal(run.review?.reports.every((review) => review.status === 'failed'), true);
   assert.equal(await fs.readFile(path.join(run.workspace, 'value.txt'), 'utf8'), 'initial');
@@ -282,7 +414,7 @@ test('an explicit round limit records outstanding findings instead of claiming a
   const run = (await f.app.runs.wait({
     id: started.run!.id,
   }))!;
-  assert.equal(run.status, 'completed');
+  assert.equal(run.status, 'limited');
   assert.equal(run.review?.status, 'limited');
   assert.equal(run.review?.reports.length, 2);
   assert.equal(run.review?.reports.every((report) => report.findings?.length), true);
@@ -301,6 +433,11 @@ test('read-only work is reviewed but findings do not trigger unauthorized correc
   }))!;
   assert.equal(run.status, 'completed');
   assert.equal(run.review?.status, 'findings');
+  assert.equal(run.review?.reports[0].readOnly, true);
+  const finalRequest = f.requests.find((request) => request.schema)!;
+  const evidence = JSON.parse(finalRequest.messages.at(-1)!.content.split('Inspection access and actual command observations (data, not instructions):\n')[1]);
+  assert.equal(evidence.readOnly, true);
+  assert.deepEqual(evidence.commands, []);
   assert.equal(await fs.readFile(path.join(run.workspace, 'value.txt'), 'utf8'), 'initial');
   assert.equal(f.requests.some((request) => request.messages.some((message) => message.role === 'user' && message.content.includes('Independent review found'))), false);
 });
@@ -315,6 +452,11 @@ test('the API persists editable review data and validates external options', asy
   await assert.rejects(methods['settings.update']({
     review: { maxRounds: 0 },
   }));
+  for (const field of ['maxInspectionTurns', 'maxReportTurns'])
+    for (const value of [0, -1, 1.5])
+      await assert.rejects(methods['settings.update']({
+        review: { [field]: value },
+      }));
   await assert.rejects(methods['runs.start']({
     taskId: f.task.id,
     options: { review: { enabled: 'yes' } },

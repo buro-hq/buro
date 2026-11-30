@@ -50,6 +50,7 @@ test('composition uses supplied workspace and command ports and closes their own
     command: 'printf fixture',
     exitCode: 0,
     failed: false,
+    readOnly: false,
   });
   const second = await f.app.runs.retry({
     id: finished!.id,

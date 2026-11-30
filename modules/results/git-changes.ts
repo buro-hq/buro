@@ -9,16 +9,18 @@ import type { RepositoryChanges } from './result.ts';
 /** Uses an isolated temporary index, preserving binary changes, executable modes and new files. */
 export class GitChanges implements RepositoryChanges {
   /** Snapshots the workspace without staging files in its live index or creating a commit. */
-  async inspect(input: { workspace: string; base: string }): Promise<ResultOutcome> {
+  async inspect(input: { workspace: string; base: string; includePatch?: boolean }): Promise<ResultOutcome> {
     const options = { cwd: input.workspace };
     try {
       const tree = await captureGitTree(input);
-      const patch = (
-        await safeGit(
-          ['diff', '--binary', '--no-ext-diff', '--no-renames', input.base, tree],
-          options,
-        )
-      ).stdout;
+      const patch = input.includePatch === false
+        ? undefined
+        : (
+            await safeGit(
+              ['diff', '--binary', '--no-ext-diff', '--no-renames', input.base, tree],
+              options,
+            )
+          ).stdout;
       const names = (
         await safeGit(['diff', '--name-status', '--no-renames', '-z', input.base, tree], options)
       ).stdout.split('\0');
@@ -28,7 +30,7 @@ export class GitChanges implements RepositoryChanges {
           status: names[index],
           path: names[index + 1],
         });
-      return { ok: true, patch, files, revision: createHash('sha256').update(patch).digest('hex') };
+      return { ok: true, files, ...(patch !== undefined ? { patch, revision: createHash('sha256').update(patch).digest('hex') } : {}) };
     } catch (error) {
       return this.expected(error);
     }

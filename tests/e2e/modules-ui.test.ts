@@ -265,10 +265,14 @@ test(
       name: 'Work checkpoints',
       exact: true,
     }).click();
-    await expect(page.getByText('Does the result file contain the requested text?', {
+    const checkpoints = page.getByRole('tabpanel', {
+      name: 'Work checkpoints',
+      exact: true,
+    });
+    await expect(checkpoints.getByText('Does the result file contain the requested text?', {
       exact: true,
     })).toBeVisible();
-    await expect(page.getByText('Confirm the file content before reporting completion.', {
+    await expect(checkpoints.getByText('Confirm the file content before reporting completion.', {
       exact: true,
     })).toBeVisible();
     const completedRun = (await app.runs.list())[0];
@@ -283,7 +287,7 @@ test(
       openQuestions: [],
       evidence: ['Independent fixture observation'],
     });
-    await expect(page.getByText('A collaborator confirmed the result independently.', {
+    await expect(checkpoints.getByText('A collaborator confirmed the result independently.', {
       exact: true,
     })).toBeVisible();
     await page.getByRole('tab', {
@@ -323,6 +327,12 @@ test(
       }),
     ).toHaveCount(0);
     await assert.rejects(fs.access(path.join(root, 'result.txt')));
+    await expect(page.getByText('Saved observations', {
+      exact: true,
+    })).toBeVisible();
+    await expect(page.getByText('Recorded when this attempt stopped. Check results may be stale after later changes.', {
+      exact: true,
+    })).toBeVisible();
     await page.getByRole('tab', {
       name: 'Changes',
       exact: true,
@@ -404,11 +414,17 @@ test(
     }).check();
     await expect(page.getByLabel('Reviewer name', {
       exact: true,
-    })).toHaveCount(2);
+    })).toHaveCount(1);
     await page.getByLabel('Reviewer name', {
       exact: true,
     }).first().fill('Independent quality');
     await page.getByLabel('Maximum review rounds', {
+      exact: true,
+    }).fill('2');
+    await page.getByLabel('Inspection turns per reviewer', {
+      exact: true,
+    }).fill('3');
+    await page.getByLabel('Report turns per reviewer', {
       exact: true,
     }).fill('2');
     await page.getByRole('button', {
@@ -417,6 +433,8 @@ test(
     }).click();
     await expect.poll(async () => (await app.settings.get()).review?.enabled).toBe(true);
     assert.equal((await app.settings.get()).review?.participants?.[0].name, 'Independent quality');
+    assert.equal((await app.settings.get()).review?.maxInspectionTurns, 3);
+    assert.equal((await app.settings.get()).review?.maxReportTurns, 2);
     await page.screenshot({
       path: 'artifacts/architecture-refactor/review-settings-desktop.png',
       fullPage: true,
@@ -447,14 +465,14 @@ test(
     }).click();
     await expect(page.getByText('Review completed', {
       exact: true,
-    })).toBeVisible();
+    }).first()).toBeVisible();
     await expect(page.getByText('Independent quality', {
       exact: true,
     })).toBeVisible();
     await expect(page.getByRole('button', {
       name: 'Open review conversation',
       exact: true,
-    })).toHaveCount(2);
+    })).toHaveCount(1);
     await page.setViewportSize({
       width: 390,
       height: 844,

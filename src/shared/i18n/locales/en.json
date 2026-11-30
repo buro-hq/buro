@@ -265,5 +265,19 @@
   "Review and edit these notes. They will be available as a project material for future goals; they are a snapshot, not proof of current behavior.": "Review and edit these notes. They will be available as a project material for future goals; they are a snapshot, not proof of current behavior.",
   "Project notes": "Project notes",
   "Save context": "Save context",
-  "Context saved": "Context saved"
+  "Context saved": "Context saved",
+  "Saved observations": "Saved observations",
+  "Recorded when this attempt stopped. Check results may be stale after later changes.": "Recorded when this attempt stopped. Check results may be stale after later changes.",
+  "Changes unavailable": "Changes unavailable",
+  "Showing {shown} of {total}": "Showing {shown} of {total}",
+  "Unknown action outcomes": "Unknown action outcomes",
+  "Inspect saved history and current state before repeating these actions.": "Inspect saved history and current state before repeating these actions.",
+  "Agent notes (unverified)": "Agent notes (unverified)",
+  "Inspection turns per reviewer": "Inspection turns per reviewer",
+  "Report turns per reviewer": "Report turns per reviewer",
+  "limited": "Limit reached",
+  "Review not started": "Review not started",
+  "Read-only review": "Read-only review",
+  "This reviewer had read-only workspace access. Proposed changes have not been applied by this review.": "This reviewer had read-only workspace access. Proposed changes have not been applied by this review.",
+  "Per round. Empty removes this stage limit; the shared work budget still applies.": "Per round. Empty removes this stage limit; the shared work budget still applies."
 }

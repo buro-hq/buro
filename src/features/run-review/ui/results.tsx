@@ -11,6 +11,7 @@ const statusLabels: Record<string, string> = {
   interrupted: 'Review interrupted',
   limited: 'Configured review limit reached',
   findings: 'Review findings',
+  skipped: 'Review not started',
 };
 
 /** Shows independent review outcomes alongside actual command receipts. */
@@ -36,8 +37,10 @@ export const ReviewResults = ({ review, onSession }: ReviewResultsProps): ReactE
               number: report.round,
             })}
             </Badge>
-            <Badge variant="outline">{t(report.status)}</Badge>
+            <Badge variant="outline">{t(statusLabels[report.status] ?? report.status)}</Badge>
+            {report.readOnly && <Badge variant="outline">{t('Read-only review')}</Badge>}
           </Group>
+          {report.readOnly && <Text size="xs" c="dimmed">{t('This reviewer had read-only workspace access. Proposed changes have not been applied by this review.')}</Text>}
           {report.summary && <Text size="sm">{report.summary}</Text>}
           {report.error && <Text size="sm" c="red">{report.error}</Text>}
           {report.findings?.map((finding, index) => (

@@ -116,7 +116,7 @@ export class SessionToolExecution {
     });
     // The saved receipt keeps the complete output addressable without crowding the conversation.
     const receipts = this.receipts;
-    const { content, receipt } = receipts
+    const compacted = receipts
       ? compactToolResult({
           id: action.id,
           sessionId: session.id,
@@ -124,9 +124,16 @@ export class SessionToolExecution {
           toolName: call.name,
           result,
         })
-      : { content: result.content };
+      : { content: result.content, receipt: undefined };
+    let content = compacted.content;
+    const receipt = compacted.receipt;
     if (receipt && receipts)
-      await receipts.save(receipt);
+      try {
+        await receipts.save(receipt);
+      } catch {
+        // Preserve the actual result in history when the optional full-output store fails.
+        content = result.content;
+      }
 
     const next: SessionConversation = {
       ...session,

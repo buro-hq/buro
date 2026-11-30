@@ -14,6 +14,9 @@ export interface ReviewSettings {
   participants?: ReviewParticipant[];
   /** Omit or use null to continue until the team has no actionable findings. */
   maxRounds?: number | null;
+  /** Independent per-participant, per-round allowances; null removes that stage's limit. */
+  maxInspectionTurns?: number | null;
+  maxReportTurns?: number | null;
 }
 
 /** An actionable observation against the actual task and changed files. */
@@ -32,6 +35,7 @@ export interface RunReview {
   name: string;
   round: number;
   status: string;
+  readOnly?: boolean;
   summary?: string;
   findings?: ReviewFinding[];
   commands?: ReviewCommand[];

@@ -68,15 +68,18 @@ test('tool workspace is explicit and stable within a turn and refreshes without 
       input: 'Inspect the workspace.',
       workspace,
       tools: ['location'],
+      readOnly: workspace === other,
     })).ok, true);
 
   assert.equal(headers.length, 3);
   assert.equal(headers[0], headers[1]);
   assert.ok(headers[0].includes(JSON.stringify({
     workspace: f.directory,
+    readOnly: false,
   })));
   assert.ok(headers[2].includes(JSON.stringify({
     workspace: other,
+    readOnly: true,
   })));
   assert.notEqual(headers[1], headers[2]);
   assert.equal(JSON.stringify(await f.app.sessions.history({

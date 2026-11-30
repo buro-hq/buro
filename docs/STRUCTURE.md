@@ -27,6 +27,12 @@ Small modules remain flat. Service and registry filenames are short within their
 
 Helpers return new conversation additions to the session owner. They do not own an independent mutable conversation or call back into a service locator. Native callbacks remain sequential, completed tool results survive canceled post-execution evidence, and private continuation stays with the selected model adapter.
 
+`runs/checkpoint.ts` derives stop observations from saved actions, repository metadata and explicit agent notes. These observations are separate from completion claims and do not dispatch inference. Run composition supplies read ports; result application remains owned by `results`. Repository inspection can omit patch serialization for this metadata-only view. Retry projection keeps inherited history saved while replacing its active request prefix with a bounded checkpoint, and interrupted-exchange repair preserves that boundary.
+
+Review uses the existing session loop with independently configurable inspection and reporting allowances. The shared work budget remains authoritative. Review findings, limited coverage, actual commands and read-only access are separate from the executor's result. A reusable planning participant is application data in the agent catalog, not a new runtime phase or a source-project instruction.
+
+An ordinary session invocation can opt into `reportRequests`, reserving tool-free requests inside its `maxRequests`. The sessions module validates the allowance and controls the transition; agent tools only pass the explicit options. Tool definitions and actual dispatch both use the reporting scope. No agent name enables the reservation, and no extra budget is granted.
+
 `ApplicationOptions` accepts `commands` and `workspaces` alongside storage, transports, publishers and material loaders. Defaults use the existing isolated commands and Git workspaces. The application closes its command adapter once after work has stopped; workspace adapters implement preparation without acquiring a new global lifecycle contract. Supplying an adapter does not require replacing tools after composition.
 
 ## Browser slices
@@ -58,6 +64,7 @@ src/
     run-preview/
     publish-run/
     run-review/
+    run-progress/
     work-state/
     presets/
   entities/

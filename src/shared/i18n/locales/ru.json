@@ -265,5 +265,19 @@
   "Review and edit these notes. They will be available as a project material for future goals; they are a snapshot, not proof of current behavior.": "Проверьте и отредактируйте заметки. Они будут доступны как материал проекта для следующих задач. Это снимок состояния, актуальность которого нужно проверять.",
   "Project notes": "Заметки о проекте",
   "Save context": "Сохранить контекст",
-  "Context saved": "Контекст сохранен"
+  "Context saved": "Контекст сохранен",
+  "Saved observations": "Сохраненные результаты действий",
+  "Recorded when this attempt stopped. Check results may be stale after later changes.": "Зафиксировано при остановке попытки. После изменений результаты проверок могут устареть.",
+  "Changes unavailable": "Изменения недоступны",
+  "Showing {shown} of {total}": "Показано {shown} из {total}",
+  "Unknown action outcomes": "Действия с неизвестным результатом",
+  "Inspect saved history and current state before repeating these actions.": "Перед повтором этих действий проверьте историю и текущее состояние.",
+  "Agent notes (unverified)": "Заметки агента (не проверены)",
+  "Inspection turns per reviewer": "Ходов исследования на ревьюера",
+  "Report turns per reviewer": "Ходов отчета на ревьюера",
+  "limited": "Достигнут лимит",
+  "Review not started": "Ревью не запускалось",
+  "Read-only review": "Ревью на чтение",
+  "This reviewer had read-only workspace access. Proposed changes have not been applied by this review.": "У ревьюера был доступ к рабочей папке только на чтение. Предложенные изменения этим ревью не применялись.",
+  "Per round. Empty removes this stage limit; the shared work budget still applies.": "На каждый круг. Пустое поле отключает предел этого этапа; общий бюджет сохраняется."
 }

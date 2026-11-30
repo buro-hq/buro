@@ -182,6 +182,7 @@ const composeApplication = async (scope: {
     }),
   ])
     tools.register(tool);
+  const changes = new GitChanges();
   const runs: RunService = new RunService({
     store: storage.records('runs', {
       indexes: [['budgetRootId'], ['taskId'], ['projectId']],
@@ -194,11 +195,16 @@ const composeApplication = async (scope: {
     materials,
     activity,
     events,
+    inspectChanges: (input) => changes.inspect({
+      ...input,
+      includePatch: false,
+    }),
+    readWorkState: (input) => workState.read(input),
   });
   const results = new ResultService({
     runs,
     projects,
-    changes: new GitChanges(),
+    changes,
     events,
   });
   const previews = new PreviewService({

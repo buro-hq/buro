@@ -15,6 +15,7 @@ import type { ReceiptStore } from './receipts.ts';
 import type { SessionConversation, SessionInput, SessionResult, Sessions, SessionStore, SessionTurn, SessionWaitResult } from './session.ts';
 import { SessionToolExecution, type ToolExecutionResult } from './tool-execution.ts';
 import { SessionViews } from './views.ts';
+import { turnAllowanceError } from './turn-allowance.ts';
 
 interface ActiveSession {
   controller: AbortController;
@@ -107,6 +108,9 @@ export class SessionService implements Sessions {
       instructions: input.instructions ?? '',
       policy: input.policy,
       ...(source && input.messages === undefined ? { receiptSources: [...new Set([source.id, ...(source.receiptSources ?? [])])] } : {}),
+      ...(source && input.messages === undefined && input.resumeSummary !== undefined
+        ? { resume: { historyEnd: copied.filter((message) => message.role !== 'system').length + 1, summary: input.resumeSummary } }
+        : {}),
       context: input.context,
       access: structuredClone(input.access),
       messages: [
@@ -288,6 +292,10 @@ export class SessionService implements Sessions {
 
   /** Executes model requests and tool calls until the agent returns a result or the caller stops it. */
   async run(input: SessionTurn): Promise<SessionResult> {
+    const allowanceError = turnAllowanceError(input);
+    if (allowanceError)
+      return { ok: false, sessionId: input.sessionId, error: allowanceError, errorCode: 'INVALID_TURN_ALLOWANCE' };
+
     input = {
       ...input,
       tools: input.tools ? [...input.tools] : undefined,
@@ -320,11 +328,16 @@ export class SessionService implements Sessions {
       if (!session)
         return { ok: false, sessionId: input.sessionId, error: 'Session not found.' };
 
-      const repaired = settledHistory(session.messages).map((message) =>
+      const historyEnd = session.resume?.historyEnd;
+      const inherited = historyEnd === undefined ? undefined : settledHistory(session.messages.slice(0, historyEnd));
+      const repaired = settledHistory(inherited ? [...inherited, ...session.messages.slice(historyEnd)] : session.messages).map((message) =>
         message.id ? message : { ...message, id: randomUUID() });
       const changed =
         repaired.length !== session.messages.length ||
-        repaired.some((message, index) => message.id !== session!.messages[index]?.id);
+        repaired.some((message, index) => message.id !== session!.messages[index]?.id) ||
+        (inherited !== undefined && inherited.length !== historyEnd);
+      if (inherited && session.resume)
+        session = { ...session, resume: { ...session.resume, historyEnd: inherited.length } };
 
       if (changed)
         await this.store.replace({
@@ -350,6 +363,7 @@ export class SessionService implements Sessions {
       };
       await this.save(session);
       let requests = 0;
+      let reporting = false;
 
       while (true) {
         controller.signal.throwIfAborted();
@@ -375,20 +389,42 @@ export class SessionService implements Sessions {
             ok: false,
             sessionId: session.id,
             error: 'The request allowance supplied for this turn was reached.',
+            errorCode: 'TURN_ALLOWANCE_REACHED',
           });
 
+        if (!reporting && input.reportRequests !== undefined && requests >= input.maxRequests! - input.reportRequests) {
+          reporting = true;
+          session = {
+            ...session,
+            messages: [...session.messages, {
+              id: randomUUID(),
+              role: 'user',
+              content: `The tool phase of this invocation has ended. At most ${input.reportRequests} model requests remain inside the original allowance for your answer, including output continuations. Tools are unavailable. Return the assigned result using observed evidence. State incomplete coverage, assumptions and unresolved issues explicitly. Distinguish proposed steps and checks from actions actually performed. Do not claim edits, passing checks or task completion without observed evidence.`,
+            }],
+          };
+          await this.save(session);
+          await this.activity.append({
+            sessionId: session.id,
+            runId: session.runId,
+            type: 'session.reporting',
+            data: { maxRequests: input.maxRequests, reportRequests: input.reportRequests, requestsUsed: requests },
+          });
+        }
+
         requests++;
+        const tools = reporting ? [] : input.tools;
+        const readOnly = reporting || input.readOnly;
         const definitions = this.tools.definitions({
-          names: input.tools,
-          readOnly: input.readOnly,
+          names: tools,
+          readOnly,
         });
         const toolContext: ToolContext = {
           sessionId: session.id,
           runId: session.runId,
           workspace: input.workspace,
           projectId: input.projectId,
-          readOnly: input.readOnly,
-          tools: input.tools,
+          readOnly,
+          tools,
           signal: controller.signal,
         };
         const { response, requestId } = await this.modelTurn.complete({

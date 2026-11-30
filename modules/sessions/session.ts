@@ -51,6 +51,8 @@ export interface SessionInput {
   agentId?: string;
   messages?: ModelMessage[];
   sourceSessionId?: string;
+  /** Keeps source history saved while presenting a compact checkpoint to the next attempt. */
+  resumeSummary?: string;
   access?: SessionAccess;
 }
 
@@ -73,7 +75,10 @@ export interface SessionTurn {
   tools?: string[];
   schema?: unknown;
   signal?: AbortSignal;
+  /** Maximum model-loop requests for this invocation; retries still consume the shared work budget. */
   maxRequests?: number;
+  /** Reserves this many final requests inside maxRequests for an answer without tools. */
+  reportRequests?: number;
 }
 
 /** A public conversation API independent of a particular loop implementation. */

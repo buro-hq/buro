@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import path from 'node:path';
 import { actionCases } from './action-cases.mjs';
 
 /** A complete small repair exposes its real package scripts and has independent final checks. */
@@ -41,6 +42,9 @@ export const workflowVerdict = ({ entry, run, sessions, activities, files, chang
 
     const parts = command.trim().split(/\s*&&\s*/);
     const allowed = ['npm test', 'npm run test', 'npm run lint', 'node --test checks/value.test.mjs', 'node checks/style.mjs'];
+    if (run.workspace)
+      allowed.push(`node --test ${path.join(run.workspace, 'checks/value.test.mjs')}`, `node ${path.join(run.workspace, 'checks/style.mjs')}`);
+
     return parts.length > 0 && parts.every((part) => allowed.includes(part)) && result.content.includes(marker + entry.token);
   });
   checks.test = observed('CHECK_OK_');

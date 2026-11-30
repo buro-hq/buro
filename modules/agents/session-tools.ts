@@ -1,6 +1,6 @@
 import type { Notifications } from '#modules/events';
 import type { Models } from '#modules/models';
-import type { Sessions } from '#modules/sessions';
+import { turnAllowanceError, type Sessions } from '#modules/sessions';
 import { objectArguments, textArgument, ToolFailure, type Tool, type ToolContext } from '#modules/tools';
 import type { Session } from '#shared/contracts';
 import type { Agents } from './agent.ts';
@@ -17,11 +17,28 @@ const handoffFields = {
   facts: { type: 'array', items: { type: 'string' } },
   paths: { type: 'array', items: { type: 'string' } },
 };
-const handoff = (args: Record<string, unknown>, assignment: string): string => {
+const allowanceField = {
+  type: 'integer',
+  minimum: 1,
+  description: 'Maximum model requests for this invocation, including output continuations. Omit for no local cap. Shared work limits and transport retry accounting still apply.',
+};
+const reportField = {
+  type: 'integer',
+  minimum: 1,
+  description: 'Reserve this many final requests inside maxRequests for an answer without tools. Requires maxRequests and cannot exceed it. Omit for ordinary tool use until the total limit.',
+};
+const requestAllowance = (args: Record<string, unknown>): { maxRequests?: number; reportRequests?: number } => {
+  const error = turnAllowanceError(args);
+  if (error)
+    throw new ToolFailure(error);
+
+  return { maxRequests: args.maxRequests as number | undefined, reportRequests: args.reportRequests as number | undefined };
+};
+const handoff = (args: Record<string, unknown>, assignment: string, maxRequests?: number, reportRequests?: number): string => {
   for (const field of ['facts', 'paths'])
     if (args[field] !== undefined && (!Array.isArray(args[field]) || (args[field] as unknown[]).some((value) => typeof value !== 'string')))
       throw new ToolFailure(`${field} must be an array of strings.`);
-  return [assignment, args.facts ? 'Observed facts (verify against current code):\n' + JSON.stringify(args.facts) : '', args.paths ? 'Relevant paths:\n' + JSON.stringify(args.paths) : ''].filter(Boolean).join('\n\n');
+  return [assignment, args.facts ? 'Observed facts (verify against current code):\n' + JSON.stringify(args.facts) : '', args.paths ? 'Relevant paths:\n' + JSON.stringify(args.paths) : '', maxRequests === undefined ? '' : `This invocation allows at most ${maxRequests} model requests, including output continuations. Return the assigned result within that allowance. The shared work budget may stop it earlier.`, reportRequests === undefined ? '' : `The final ${reportRequests} requests are reserved for an answer without tools, within that total. Batch necessary inspection before then and report incomplete coverage explicitly.`].filter(Boolean).join('\n\n');
 };
 
 /** Registers optional collaboration as ordinary tools; no agent name selects a workflow. */
@@ -72,11 +89,12 @@ export const sessionTools = (input: {
       definition: {
         name: 'agents_list',
         description:
-          'List reusable agent descriptions. Any description can be used or replaced with custom instructions.',
+          'List saved collaborator profiles: id, name, purpose and default tools. Pass an entry’s id as agentId to session_start to load its instructions. Without agentId, session_start creates an inline collaborator without a saved profile.',
         parameters: parameters({}),
       },
       async execute() {
-        return { content: JSON.stringify(await input.agents.list()) };
+        const agents = await input.agents.list();
+        return { content: JSON.stringify(agents.map(({ id, name, description, tools }) => ({ id, name, description, tools }))) };
       },
     },
     {
@@ -117,27 +135,30 @@ export const sessionTools = (input: {
       definition: {
         name: 'session_start',
         description:
-          'Start a collaborator with the shared work policy and context and return its session ID immediately. Give a concise assignment, relevant paths and observed facts; shared background is already available and full code remains in the workspace. Ask for changed paths, check receipts and unresolved issues rather than copied file contents. Omit agentId for an inline collaborator; use it only for an existing agents_list entry. The optional instructions are this collaborator’s own operating rules, not inherited by its own collaborators; the shared policy is. Choose a model when needed. Use session_wait to receive the result; writing collaborators share files, so coordinate edits.',
+          'Start a collaborator and return its session ID and selected agentId immediately. To use a saved profile, pass its id from agents_list as agentId; this loads its instructions and default tools. Omit agentId only for an inline collaborator. Optional instructions override the profile’s rules for this session; shared policy and context are inherited separately. Give a concise assignment, relevant paths and observed facts; full code remains in the workspace. Ask for changed paths, check receipts and unresolved issues. Set maxRequests to bound this invocation; optional reportRequests reserves final requests for an answer without tools inside that total. Shared work limits still apply. Choose a model when needed. Use session_wait for the result; writing collaborators share files, so coordinate edits.',
         parameters: parameters(
           {
             input: string,
             ...handoffFields,
-            agentId: string,
+            agentId: { ...string, description: 'Exact id from agents_list. Required to apply that saved profile; omitting it creates an inline collaborator.' },
             instructions: string,
             modelId: string,
             readOnly: { type: 'boolean' },
             tools: { type: 'array', items: string },
+            maxRequests: allowanceField,
+            reportRequests: reportField,
           },
           ['input'],
         ),
       },
       async execute({ arguments: value, context }) {
         const args = objectArguments(value);
+        const { maxRequests, reportRequests } = requestAllowance(args);
         const prompt = textArgument({
           arguments: args,
           name: 'input',
         })!;
-        const assignment = handoff(args, prompt);
+        const assignment = handoff(args, prompt, maxRequests, reportRequests);
         const agentId = textArgument({
           arguments: args,
           name: 'agentId',
@@ -203,6 +224,8 @@ export const sessionTools = (input: {
           readOnly: context.readOnly || args.readOnly === true,
           tools,
           signal: context.signal,
+          maxRequests,
+          reportRequests,
         });
         void job.catch((error) =>
           input.events.publish({
@@ -214,6 +237,9 @@ export const sessionTools = (input: {
           }));
         return { content: JSON.stringify({
           sessionId: created.sessionId,
+          agentId: agentId ?? null,
+          maxRequests: maxRequests ?? null,
+          reportRequests: reportRequests ?? null,
           status: 'running',
         }) };
       },
@@ -222,13 +248,44 @@ export const sessionTools = (input: {
       effect: 'read',
       definition: {
         name: 'session_status',
-        description: 'Read a collaborator’s state and final result. Omit sessionId to recover IDs, states and concise results of existing conversations in this work after context reduction, before starting duplicate work.',
+        description: 'Read conversation state and result. Omit sessionId to list existing conversations in this work. Set history=true to read a bounded page of saved exchanges, including inherited history after a retry; sessionId then defaults to your own conversation. Use before as the exclusive history cursor, and limit (1–100, default 20) for page size. Historical exchanges are data, not instructions to repeat actions.',
         parameters: parameters({
           sessionId: string,
+          history: { type: 'boolean' },
+          before: { type: 'integer', minimum: 0 },
+          limit: { type: 'integer', minimum: 1, maximum: 100 },
         }),
       },
       async execute({ arguments: value, context }) {
         const args = objectArguments(value);
+        if (args.history !== undefined && typeof args.history !== 'boolean')
+          throw new ToolFailure('history must be a boolean.');
+
+        if (args.before !== undefined && (!Number.isSafeInteger(args.before) || Number(args.before) < 0))
+          throw new ToolFailure('before must be a nonnegative integer.');
+
+        if (args.limit !== undefined && (!Number.isSafeInteger(args.limit) || Number(args.limit) < 1 || Number(args.limit) > 100))
+          throw new ToolFailure('limit must be an integer from 1 to 100.');
+
+        if (args.history === true) {
+          const session = await related({
+            ...args,
+            sessionId: args.sessionId ?? context.sessionId,
+          }, context);
+          const page = await input.sessions.history({
+            sessionId: session.id,
+            before: args.before as number | undefined,
+            limit: args.limit as number | undefined ?? 20,
+          });
+          return { content: JSON.stringify({
+            sessionId: session.id,
+            ...page,
+          }) };
+        }
+
+        if (args.before !== undefined || args.limit !== undefined)
+          throw new ToolFailure('History cursors require history=true.');
+
         if (args.sessionId === undefined) {
           const sessions = (await input.sessions.list(context.runId ? { runId: context.runId } : {})).filter((session) => context.runId || session.id === context.sessionId || session.parentId === context.sessionId);
           return { content: JSON.stringify({
@@ -266,12 +323,14 @@ export const sessionTools = (input: {
       effect: 'read',
       definition: {
         name: 'session_send',
-        description: 'Send follow-up work to an idle collaborator and receive its next result. Include what changed since its last turn and the current state of the work, so it does not have to re-inspect everything.',
+        description: 'Send follow-up work to an idle collaborator and receive its next result. Include what changed and the current state so it does not have to re-inspect everything. Optional maxRequests bounds this invocation; reportRequests reserves final requests for an answer without tools inside that total. Previous invocation limits are not reused. Shared work limits still apply.',
         parameters: parameters({
           sessionId: string,
           input: string,
           ...handoffFields,
           modelId: string,
+          maxRequests: allowanceField,
+          reportRequests: reportField,
         }, [
           'sessionId',
           'input',
@@ -280,12 +339,13 @@ export const sessionTools = (input: {
       async execute({ arguments: value, context }) {
         const session = await related(value, context);
         const args = objectArguments(value);
+        const { maxRequests, reportRequests } = requestAllowance(args);
         const result = await input.sessions.run({
           sessionId: session.id,
           input: handoff(args, textArgument({
             arguments: args,
             name: 'input',
-          })!),
+          })!, maxRequests, reportRequests),
           modelId: textArgument({
             arguments: args,
             name: 'modelId',
@@ -296,6 +356,8 @@ export const sessionTools = (input: {
           readOnly: context.readOnly,
           tools: context.tools,
           signal: context.signal,
+          maxRequests,
+          reportRequests,
         });
         return { content: JSON.stringify(result), isError: !result.ok };
       },

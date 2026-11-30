@@ -5,6 +5,7 @@ import type { ChangedFile, UsageSummary as ReportedUsage, WorkBudget, Run, Sessi
 import { BudgetEditor } from '@/entities/run';
 
 import { ReviewResults } from '@/features/run-review';
+import { RunProgress } from '@/features/run-progress';
 import { WorkStatePanel } from '@/features/work-state';
 import { useOperation } from '@/shared/lib';
 import { ErrorNotice, QueryFeedback } from '@/shared/ui';
@@ -221,6 +222,7 @@ export const RunDetail = (input: {
           </Text>
           {sessions.data && <UsageSummary run={run.data} sessions={sessions.data} usage={usage.data} />}
           {run.data.result && <pre className="feature-pre">{run.data.result}</pre>}
+          {run.data.checkpoint && <RunProgress checkpoint={run.data.checkpoint} />}
           <SaveProjectContext key={run.data.id} run={run.data} />
         </Paper>
       )}

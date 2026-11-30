@@ -1,3 +1,5 @@
+import type { CommandObservation } from '#shared/contracts';
+
 /** One process invocation in an isolated run workspace. */
 export interface CommandInput {
   workspace: string;
@@ -23,6 +25,19 @@ export interface CommandResult {
   interrupted?: boolean;
   truncated?: boolean;
 }
+
+/** An interrupted process is not a successful check even if its last exit code is zero. */
+export const commandFailed = (result: CommandResult): boolean => !!result.error || !!result.interrupted || result.exitCode !== 0;
+
+/** Keeps execution facts consistent across shell tools and reusable checks. */
+export const commandObservation = (input: { command: string; result: CommandResult; readOnly?: boolean }): CommandObservation => ({
+  command: input.command,
+  exitCode: input.result.exitCode,
+  failed: commandFailed(input.result),
+  readOnly: input.readOnly,
+  ...(input.result.interrupted ? { interrupted: true } : {}),
+  ...(input.result.truncated ? { truncated: true } : {}),
+});
 
 /** Process execution is independent of model transports and agent descriptions. */
 export interface Commands {

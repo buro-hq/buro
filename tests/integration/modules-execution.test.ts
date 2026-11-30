@@ -459,7 +459,7 @@ test('retry carries saved files and history into a new attempt and preserves exp
     if (requests === 1)
       return reply('First attempt result');
 
-    assert.ok(input.messages.some((message) => message.content === 'First attempt result'));
+    assert.ok(input.messages.some((message) => message.content.includes('First attempt result')));
     assert.ok(input.messages.at(-1)!.content.includes('new attempt'));
     return reply('Continued result');
   });
@@ -529,9 +529,10 @@ test('recovery marks an abandoned run interrupted and a new attempt does not rep
     },
   });
   f.model('local', async (input) => {
+    assert.equal(input.messages.some((message) => message.role === 'tool'), false, 'A repaired inherited result must not leak into the active request without its hidden tool call.');
     assert.ok(
       input.messages.some(
-        (message) => message.role === 'tool' && message.content.includes('outcome is unknown'),
+        (message) => message.content.includes('unknownActions') && message.content.includes('external-action'),
       ),
     );
     return reply('Inspected saved state');
@@ -1039,37 +1040,48 @@ test('a collaborator started from a saved agent description keeps its own instru
     name: 'Reviewer',
     description: 'Reviews work',
     instructions: 'Description rules.',
+    tools: [],
   });
   let rootRequests = 0;
   f.model('root', async (input) => {
     rootRequests++;
     if (rootRequests === 1)
-      return tool('session_start', {
-        input: 'Review the task',
-        agentId: description.id,
-        modelId: 'helper',
-      });
+      return tool('agents_list');
 
     const last = JSON.parse(input.messages.at(-1)!.content);
-    if (rootRequests === 2)
+    if (rootRequests === 2) {
+      assert.deepEqual(last, [{ id: description.id, name: description.name, description: description.description, tools: [] }]);
+      return tool('session_start', {
+        input: 'Review the task',
+        agentId: last[0].id,
+        modelId: 'helper',
+      });
+    }
+
+    if (rootRequests === 3) {
+      assert.equal(last.agentId, description.id);
       return tool('session_wait', {
         sessionId: last.sessionId,
       });
+    }
 
+    assert.equal(last.result, 'Review done');
     return reply('Root done');
   });
   f.model('helper', async (input) => {
     const system = input.messages[0].content;
     assert.ok(system.includes('<work_policy>\nShared policy\n</work_policy>'));
     assert.ok(system.includes('Description rules.'));
+    assert.deepEqual(input.tools, []);
     return reply('Review done');
   });
   const started = (await f.runs.start({
     taskId: f.task.id,
   })).run!;
-  await f.runs.wait({
+  const finished = await f.runs.wait({
     id: started.id,
   });
+  assert.equal(finished!.status, 'completed', finished!.error);
   const conversations = await f.sessions.list({
     runId: started.id,
   });
@@ -1077,6 +1089,350 @@ test('a collaborator started from a saved agent description keeps its own instru
   assert.equal(child.agentId, description.id);
   assert.equal(child.instructions, 'Description rules.');
   assert.equal(child.policy, 'Shared policy');
+  assert.equal((await agents.get({
+    id: description.id,
+  }))!.instructions, 'Description rules.');
+});
+
+test('collaborator allowances bound truncated output and follow-ups without selecting an omitted profile', async (t) => {
+  const f = fixture(t);
+  const agents = new AgentService({
+    store: f.storage.records('agents'),
+    events: f.events,
+  });
+  await agents.save({
+    name: 'Any saved profile',
+    description: 'Optional reusable rules',
+    instructions: 'Saved rules must only apply when selected.',
+  });
+  for (const entry of sessionTools({
+    sessions: f.sessions,
+    models: f.models,
+    agents,
+    events: f.events,
+  }))
+    f.tools.register(entry);
+
+  let calls = 0;
+  let reads = 0;
+  f.tools.register({
+    effect: 'read',
+    definition: { name: 'inspect', description: 'Inspect', parameters: {} },
+    async execute() {
+      reads++;
+      return { content: 'Observed facts' };
+    },
+  });
+  f.model('helper', async (input) => {
+    calls++;
+    assert.ok(!input.messages[0].content.includes('Saved rules must only apply when selected.'));
+    const assignment = input.messages.findLast((message) => message.role === 'user')!.content;
+    if (calls === 1)
+      assert.match(assignment, /at most 2 model requests/);
+
+    if (calls === 3)
+      assert.match(assignment, /at most 1 model requests/);
+
+    if (calls === 4)
+      assert.equal(assignment, 'Finish using the saved facts');
+
+    if (calls === 2)
+      return reply('', 'length');
+
+    if (calls === 5)
+      return reply('Finished after explicit follow-up');
+
+    return tool('inspect');
+  });
+  const parent = await f.sessions.create();
+  const context = { sessionId: parent.sessionId, workspace: '/tmp', signal: AbortSignal.timeout(5000) };
+  const started = JSON.parse((await f.tools.execute({
+    name: 'session_start',
+    arguments: { input: 'Inspect the task', modelId: 'helper', readOnly: true, maxRequests: 2 },
+    context,
+  })).content);
+  assert.equal(started.agentId, null);
+  assert.equal(started.maxRequests, 2);
+  const first = JSON.parse((await f.tools.execute({
+    name: 'session_wait',
+    arguments: { sessionId: started.sessionId },
+    context,
+  })).content);
+  assert.equal(first.errorCode, 'TURN_ALLOWANCE_REACHED');
+  assert.equal(first.result, undefined);
+  assert.equal(calls, 2);
+  assert.equal(reads, 1);
+  const child = (await f.sessions.get({
+    id: started.sessionId,
+  }))!;
+  assert.equal(child.instructions, '');
+  assert.equal(child.access!.readOnly, true);
+
+  const limited = await f.tools.execute({
+    name: 'session_send',
+    arguments: { sessionId: child.id, input: 'Inspect one more fact', maxRequests: 1 },
+    context,
+  });
+  assert.equal(limited.isError, true);
+  assert.equal(JSON.parse(limited.content).errorCode, 'TURN_ALLOWANCE_REACHED');
+  assert.equal(calls, 3);
+  assert.equal(reads, 2);
+
+  const finished = await f.tools.execute({
+    name: 'session_send',
+    arguments: { sessionId: child.id, input: 'Finish using the saved facts' },
+    context,
+  });
+  assert.equal(JSON.parse(finished.content).text, 'Finished after explicit follow-up');
+  assert.equal(calls, 5, 'Omitting maxRequests on a new invocation does not reuse the previous cap.');
+  assert.equal(reads, 3);
+});
+
+test('a reserved report request disables tools inside a collaborator allowance and applies independently to follow-ups', async (t) => {
+  const f = fixture(t);
+  const agents = new AgentService({
+    store: f.storage.records('agents'),
+    events: f.events,
+  });
+  for (const entry of sessionTools({
+    sessions: f.sessions,
+    models: f.models,
+    agents,
+    events: f.events,
+  }))
+    f.tools.register(entry);
+
+  let calls = 0;
+  let reads = 0;
+  f.tools.register({
+    effect: 'read',
+    definition: { name: 'inspect', description: 'Inspect', parameters: {} },
+    async execute() {
+      reads++;
+      return { content: 'Observed source' };
+    },
+  });
+  f.model('helper', async (input) => {
+    calls++;
+    if (calls === 4 || calls === 5) {
+      assert.deepEqual(input.tools, []);
+      assert.match(input.messages.at(-1)!.content, /tool phase.*ended/i);
+      assert.match(input.messages.at(-1)!.content, /incomplete|unverified/i);
+      return reply('Plan from inspected source; test coverage remains unverified.');
+    }
+
+    assert.ok(input.tools.some((tool) => tool.name === 'inspect'));
+    return calls === 6 ? reply('Ordinary follow-up') : tool('inspect');
+  });
+  const parent = await f.sessions.create();
+  const context = { sessionId: parent.sessionId, workspace: '/tmp', signal: AbortSignal.timeout(5000) };
+  const started = JSON.parse((await f.tools.execute({
+    name: 'session_start',
+    arguments: { input: 'Plan the change', modelId: 'helper', maxRequests: 4, reportRequests: 1 },
+    context,
+  })).content);
+  assert.equal(started.reportRequests, 1);
+  const waited = JSON.parse((await f.tools.execute({
+    name: 'session_wait',
+    arguments: { sessionId: started.sessionId },
+    context,
+  })).content);
+  assert.equal(waited.status, 'completed');
+  assert.equal(waited.result, 'Plan from inspected source; test coverage remains unverified.');
+  assert.equal(reads, 3);
+  assert.equal(calls, 4);
+
+  const reportOnly = await f.tools.execute({
+    name: 'session_send',
+    arguments: { sessionId: started.sessionId, input: 'Summarize known evidence', maxRequests: 1, reportRequests: 1 },
+    context,
+  });
+  assert.equal(JSON.parse(reportOnly.content).ok, true);
+  const ordinary = await f.tools.execute({
+    name: 'session_send',
+    arguments: { sessionId: started.sessionId, input: 'An ordinary follow-up' },
+    context,
+  });
+  assert.equal(JSON.parse(ordinary.content).text, 'Ordinary follow-up');
+  assert.equal(calls, 6);
+  assert.equal(reads, 3);
+});
+
+test('reserved reporting allows truncated-output continuation inside the same total allowance', async (t) => {
+  const f = fixture(t);
+  let calls = 0;
+  let reads = 0;
+  f.tools.register({
+    effect: 'read',
+    definition: { name: 'inspect', description: 'Inspect', parameters: {} },
+    async execute() {
+      reads++;
+      return { content: 'Observed source' };
+    },
+  });
+  f.model('helper', async (input) => {
+    calls++;
+    if (calls <= 2)
+      return tool('inspect');
+
+    assert.deepEqual(input.tools, []);
+    return calls === 3 ? reply('', 'length') : reply('A completed evidence report');
+  });
+  const session = await f.sessions.create();
+  const result = await f.sessions.run({
+    sessionId: session.sessionId,
+    input: 'Inspect and report',
+    workspace: '/tmp',
+    maxRequests: 4,
+    reportRequests: 2,
+  });
+  assert.equal(result.text, 'A completed evidence report');
+  assert.equal(calls, 4);
+  assert.equal(reads, 2);
+  const history = await f.sessions.history({
+    sessionId: session.sessionId,
+  });
+  assert.equal(history.messages.filter((message) => /tool phase.*ended/i.test(message.content)).length, 1);
+});
+
+test('a truncated reserved report fails at the total cap without an extra finishing request', async (t) => {
+  const f = fixture(t);
+  let calls = 0;
+  f.model('helper', async (input) => {
+    calls++;
+    assert.deepEqual(input.tools, []);
+    return reply('', 'length');
+  });
+  const session = await f.sessions.create();
+  const result = await f.sessions.run({
+    sessionId: session.sessionId,
+    input: 'Report known evidence',
+    workspace: '/tmp',
+    maxRequests: 1,
+    reportRequests: 1,
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.errorCode, 'TURN_ALLOWANCE_REACHED');
+  assert.equal(calls, 1);
+  assert.equal((await f.sessions.get({
+    id: session.sessionId,
+  }))!.result, undefined);
+});
+
+for (const dispatch of ['proposal', 'callback'])
+  test(`reserved reporting denies ${dispatch} tool dispatch rather than only hiding definitions`, async (t) => {
+    const f = fixture(t);
+    let writes = 0;
+    let calls = 0;
+    f.tools.register({
+      effect: 'write',
+      definition: { name: 'save', description: 'Save', parameters: {} },
+      async execute() {
+        writes++;
+        return { content: 'Saved' };
+      },
+    });
+    f.models.register({
+      id: 'native',
+      name: 'Native fixture',
+      model: 'native',
+      contextTokens: 32768,
+      outputTokens: 2048,
+      backend: {
+        id: 'fixture',
+        revision: 'one',
+        async complete(input) {
+          calls++;
+          assert.equal(input.readOnly, true);
+          assert.deepEqual(input.tools, []);
+          if (dispatch === 'callback') {
+            const denied = await input.executeTool!({
+              id: 'write',
+              name: 'save',
+              arguments: {},
+            });
+            assert.equal(denied.isError, true);
+            return reply('No write was performed');
+          }
+
+          return calls === 1 ? tool('save') : reply('No write was performed');
+        },
+      },
+    });
+    const session = await f.sessions.create();
+    const result = await f.sessions.run({
+      sessionId: session.sessionId,
+      input: 'Report only',
+      workspace: '/tmp',
+      maxRequests: 2,
+      reportRequests: 2,
+    });
+    assert.equal(result.ok, true);
+    assert.equal(writes, 0);
+    assert.equal(calls, dispatch === 'proposal' ? 2 : 1);
+  });
+
+test('invalid collaborator allowances cannot create a child or append follow-up work', async (t) => {
+  const f = fixture(t);
+  f.model('idle', async () => {
+    assert.fail('Invalid limits must fail before inference.');
+  });
+  const agents = new AgentService({
+    store: f.storage.records('agents'),
+    events: f.events,
+  });
+  for (const entry of sessionTools({
+    sessions: f.sessions,
+    models: f.models,
+    agents,
+    events: f.events,
+  }))
+    f.tools.register(entry);
+
+  const parent = await f.sessions.create();
+  const child = await f.sessions.create({
+    parentId: parent.sessionId,
+  });
+  const before = await f.sessions.history({
+    sessionId: child.sessionId,
+  });
+  for (const maxRequests of [0, -1, 1.5, '2', null, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1])
+    for (const name of ['session_start', 'session_send']) {
+      const result = await f.tools.execute({
+        name,
+        arguments: { input: 'Do not dispatch invalid work', sessionId: child.sessionId, maxRequests },
+        context: { sessionId: parent.sessionId, workspace: '/tmp', signal: AbortSignal.timeout(5000) },
+      });
+      assert.equal(result.isError, true);
+      assert.match(result.content, /maxRequests must be a positive safe integer/);
+    }
+
+  for (const allowance of [{ reportRequests: 1 }, ...[0, -1, 1.5, '1', null, NaN, Infinity, 5].map((reportRequests) => ({ maxRequests: 4, reportRequests }))])
+    for (const name of ['session_start', 'session_send']) {
+      const result = await f.tools.execute({
+        name,
+        arguments: { input: 'Invalid report reserve', sessionId: child.sessionId, ...allowance },
+        context: { sessionId: parent.sessionId, workspace: '/tmp', signal: AbortSignal.timeout(5000) },
+      });
+      assert.equal(result.isError, true);
+      assert.match(result.content, /reportRequests/);
+    }
+
+  for (const allowance of [{ maxRequests: 0 }, { maxRequests: 4, reportRequests: 5 }, { reportRequests: 1 }]) {
+    const result = await f.sessions.run({
+      sessionId: child.sessionId,
+      input: 'Invalid direct allowance',
+      workspace: '/tmp',
+      ...allowance,
+    });
+    assert.equal(result.ok, false);
+    assert.equal(result.errorCode, 'INVALID_TURN_ALLOWANCE');
+  }
+
+  assert.equal((await f.sessions.list()).length, 2);
+  assert.deepEqual(await f.sessions.history({
+    sessionId: child.sessionId,
+  }), before);
 });
 
 test('an explicit empty instructions override keeps the main session without run instructions but leaves the shared policy', async (t) => {

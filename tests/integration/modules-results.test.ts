@@ -6,6 +6,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createApplication } from '../../modules/application/create-application.ts';
+import { GitChanges } from '../../modules/results/git-changes.ts';
 
 const exec = promisify(execFile);
 
@@ -107,6 +108,15 @@ test('initial dirty source becomes the baseline; results preserve binary/mode ch
   assert.ok(snapshot.files!.some((file) => file.path === 'new.txt' && file.status === 'A'));
   assert.ok(snapshot.files!.some((file) => file.path === 'delete.txt' && file.status === 'D'));
   assert.ok(snapshot.patch!.includes('GIT binary patch'));
+  const metadata = await new GitChanges().inspect({
+    workspace: run.workspace,
+    base: run.base,
+    includePatch: false,
+  });
+  assert.equal(metadata.ok, true);
+  assert.deepEqual(metadata.files, snapshot.files);
+  assert.equal(metadata.patch, undefined, 'Stop observations must not serialize an unnecessary binary patch.');
+  assert.equal(metadata.revision, undefined, 'A metadata-only view is not an applyable patch revision.');
   assert.ok(snapshot.patch!.includes('new mode 100755'));
   assert.ok(!snapshot.patch!.includes('private-test-value'));
   assert.ok(!snapshot.files!.some((file) => file.path === '.env' || file.path === 'local.txt'));

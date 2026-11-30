@@ -12,7 +12,7 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 4317,
     strictPort: true,
-    watch: { ignored: ['**/.buro/**'] },
+    watch: { ignored: ['**/.buro/**', '**/artifacts/**'] },
   },
   build: {
     rollupOptions: {
