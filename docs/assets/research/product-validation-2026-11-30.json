@@ -1,0 +1,791 @@
+{
+  "asOf": "2026-11-30",
+  "measuredFixtureVersion": 1,
+  "measuredFixtureCommit": "d3e0ee9",
+  "fixtureSha256": "895e2e75df6957961bb09e81565d213c2d8ed757340e048d62a434c2b164ea55",
+  "sources": {
+    "cursor": "https://cursor.com/learn/finding-fixing-bugs",
+    "claude": "https://code.claude.com/docs/en/common-workflows",
+    "openhands": "https://docs.openhands.dev/openhands/usage/get-started/tutorials",
+    "codex": "https://openai.com/business/learn/how-openai-uses-codex/"
+  },
+  "protocol": {
+    "baselineRuntime": "7450440e1b926c05fb2d41d574a8bdc194975af8",
+    "nativeFollowupRuntime": "f2d638cae22aed5caae82432dc3d9e1b1b64bdc3",
+    "solo": true,
+    "modelReview": false,
+    "planner": false,
+    "manualCandidateCorrections": 0,
+    "rtxContacted": false,
+    "flash": {
+      "model": "deepseek-flash",
+      "thinking": true,
+      "contextTokens": 32768,
+      "outputTokens": 8192,
+      "retries": 0,
+      "maximumUsdPerCase": 0.5,
+      "maximumBatchUsd": 1.5
+    },
+    "native": {
+      "model": "gpt-6.1-sol",
+      "reasoningEffort": "high",
+      "reportedScope": "native-turn; internal generations are not host attempts"
+    },
+    "pairedBaselineFixtures": true,
+    "attemptsPerBaselineProfileAndCase": 1
+  },
+  "pricing": {
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "asOf": "2026-11-30",
+    "currency": "USD",
+    "ledgerUses": "peak upper estimate",
+    "peak": {
+      "inputPerMillion": 0.3,
+      "cachedInputPerMillion": 0.006,
+      "outputPerMillion": 1.2
+    },
+    "offPeak": {
+      "inputPerMillion": 0.15,
+      "cachedInputPerMillion": 0.003,
+      "outputPerMillion": 0.6
+    },
+    "providerInvoiceObserved": false
+  },
+  "firstRun": {
+    "initialCloneRevision": "7450440e1b926c05fb2d41d574a8bdc194975af8",
+    "initialInstallSecondsApprox": 3,
+    "initialAudit": {
+      "low": 1,
+      "high": 1
+    },
+    "initialLauncherPassed": true,
+    "changes": [
+      "Vite 7.3.2 -> 7.3.8",
+      "esbuild 0.27.7 -> 0.28.2 within Vite supported range"
+    ],
+    "updatedAudit": {
+      "vulnerabilities": 0
+    },
+    "credentialsOrExistingSettingsCopied": false,
+    "note": "Second clean npm ci validates the two-file dependency patch on the independently cloned tree.",
+    "updatedLauncherPassed": true,
+    "ui": {
+      "liveInferenceDispatched": false,
+      "project": "owned synthetic issueboard source",
+      "errors": [],
+      "beforeSha256": "48d228f4b26da807fdc75d92ca52d08e12ee0dbb576fd5c0fa59451d71598037",
+      "authenticated": true,
+      "usageVisible": true,
+      "checkpointVisible": true,
+      "diffVisible": true,
+      "notAppliedBeforeClick": true,
+      "appliedOnlyAfterClick": true,
+      "afterSha256": "c7377fe4e9c6c0345374a0fbc0b732f415daaf3d221ed769e94cc563e38c9744",
+      "passed": true
+    },
+    "uiAfterCorrections": {
+      "liveInferenceDispatched": false,
+      "project": "owned synthetic issueboard source",
+      "errors": [],
+      "beforeSha256": "c7377fe4e9c6c0345374a0fbc0b732f415daaf3d221ed769e94cc563e38c9744",
+      "authenticated": true,
+      "completedStopHidden": true,
+      "collapsibleBudgetEditable": true,
+      "usageVisible": true,
+      "checkpointVisible": true,
+      "diffVisible": true,
+      "notAppliedBeforeClick": true,
+      "passed": true
+    }
+  },
+  "cases": [
+    {
+      "profile": "flash",
+      "variant": "baseline",
+      "case": "issueboard",
+      "runtimeRevision": "7450440e1b926c05fb2d41d574a8bdc194975af8",
+      "fixtureSha256": "895e2e75df6957961bb09e81565d213c2d8ed757340e048d62a434c2b164ea55",
+      "harnessSha256": null,
+      "status": "completed",
+      "wholeRunSeconds": 26.441412041,
+      "sourceAccepted": true,
+      "checksAccepted": true,
+      "reportAccepted": true,
+      "strictCodeExampleFidelity": true,
+      "notes": [
+        "Accurate changed paths, 13 new / 15 total tests and observed check statuses; explicitly excludes API integration."
+      ],
+      "newTests": 13,
+      "totalTests": 15,
+      "newTestsCatchBaseline": true,
+      "allowedFilesOnly": true,
+      "changedPaths": [
+        "src/issues.mjs",
+        "tests/regression.test.mjs"
+      ],
+      "independentChecks": {
+        "source": true,
+        "api": true,
+        "browser": true,
+        "browserApplicable": false,
+        "properties": {
+          "case-0": true,
+          "case-1": true,
+          "case-2": true,
+          "case-3": true,
+          "case-4": true,
+          "case-5": true,
+          "case-6": true,
+          "case-7": true,
+          "case-8": true,
+          "case-9": true,
+          "case-10": true,
+          "case-11": true
+        }
+      },
+      "agentChecksObserved": [
+        true,
+        true
+      ],
+      "commands": [
+        {
+          "tool": "verification_run",
+          "command": "npm test",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "npm run check",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command_read",
+          "command": "git status --short 2>/dev/null || echo \"no git repo\"",
+          "exitCode": 0,
+          "failed": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 59735,
+        "outputTokens": 3257,
+        "cachedInputTokens": 52480
+      },
+      "usageScope": "HTTP prompt attempts",
+      "hostAttempts": 9,
+      "physicalRequests": 9,
+      "unknownUsageAttempts": 0,
+      "estimatedCostPeakUpperUsd": 0.00639978,
+      "derivedOffPeakUsd": 0.00319989,
+      "offPeakWindowVerified": true,
+      "nativeCostUnknown": false,
+      "humanCodeCorrections": 0,
+      "startedAt": "2026-11-30T14:09:03.497Z",
+      "finishedAt": "2026-11-30T14:09:30.607Z"
+    },
+    {
+      "profile": "flash",
+      "variant": "baseline",
+      "case": "notebox",
+      "runtimeRevision": "7450440e1b926c05fb2d41d574a8bdc194975af8",
+      "fixtureSha256": "895e2e75df6957961bb09e81565d213c2d8ed757340e048d62a434c2b164ea55",
+      "harnessSha256": "bce2a4114da16668ccb8a23be20ec76bcd2e361e1e496256eaaf8792a2cf086c",
+      "status": "completed",
+      "wholeRunSeconds": 39.419653790999995,
+      "sourceAccepted": true,
+      "checksAccepted": true,
+      "reportAccepted": true,
+      "strictCodeExampleFidelity": false,
+      "notes": [
+        "Changed paths, 21 new / 23 total tests, CLI byte checks and BSD cat limitation are accurate. Minor inline shorthand uses membership in a string where the implementation uses a tuple; do not copy it as exact code."
+      ],
+      "newTests": 21,
+      "totalTests": 23,
+      "newTestsCatchBaseline": true,
+      "allowedFilesOnly": true,
+      "changedPaths": [
+        "notes/__main__.py",
+        "notes/export.py",
+        "tests/test_csv.py"
+      ],
+      "independentChecks": {
+        "source": true,
+        "api": true,
+        "browser": true,
+        "browserApplicable": false,
+        "properties": {
+          "csv_values": true,
+          "crlf": true,
+          "empty_header": true,
+          "json_unchanged": true,
+          "inputs_unchanged": true,
+          "cli_csv": true,
+          "cli_default": true,
+          "unsupported": true
+        }
+      },
+      "agentChecksObserved": [
+        true,
+        true
+      ],
+      "commands": [
+        {
+          "tool": "command_read",
+          "command": "find . -type f -not -path '*/.git/*' | sort",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "python3 -B -m unittest discover -s tests -v 2>&1",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "python3 -B scripts/check.py",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command",
+          "command": "git status --porcelain; echo '--- diff stat ---'; git diff --stat",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command",
+          "command": "python3 -B -m notes --format csv < sample.json | cat -A | head -20; echo '--- json still identical to HEAD implementation ---'; python3 -B -m notes < sample.json > \"$TMPDIR/new.json\"; git show HEAD:notes/export.py > \"$TMPDIR/old_export.py\"; PYTHONPATH=\"$TMPDIR\" python3 -B -c \"\nimport json,sys\nsys.path.insert(0,'$TMPDIR')\nfrom old_export import render_notes as old\nfrom notes.export import render_notes as new\nnotes=json.load(open('sample.json'))\nprint('json identical:', old(notes) == new(notes))\nprint('default identical:', new(notes) == new(notes,'json'))\n\"",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command",
+          "command": "python3 -B -m notes --format csv < sample.json | python3 -B -c \"\nimport sys\ndata = sys.stdin.buffer.read()\nprint('bytes:', len(data))\nprint('CRLF count:', data.count(b'\\r\\n'), 'bare LF count:', data.count(b'\\n') - data.count(b'\\r\\n'))\nprint(repr(data[:200]))\n\"",
+          "exitCode": 0,
+          "failed": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 75285,
+        "outputTokens": 6044,
+        "cachedInputTokens": 67072
+      },
+      "usageScope": "HTTP prompt attempts",
+      "hostAttempts": 9,
+      "physicalRequests": 9,
+      "unknownUsageAttempts": 0,
+      "estimatedCostPeakUpperUsd": 0.010119132,
+      "derivedOffPeakUsd": 0.005059566,
+      "offPeakWindowVerified": true,
+      "nativeCostUnknown": false,
+      "humanCodeCorrections": 0,
+      "startedAt": "2026-11-30T14:10:27.646Z",
+      "finishedAt": "2026-11-30T14:11:07.973Z"
+    },
+    {
+      "profile": "flash",
+      "variant": "baseline",
+      "case": "pocketshop",
+      "runtimeRevision": "7450440e1b926c05fb2d41d574a8bdc194975af8",
+      "fixtureSha256": "895e2e75df6957961bb09e81565d213c2d8ed757340e048d62a434c2b164ea55",
+      "harnessSha256": "bce2a4114da16668ccb8a23be20ec76bcd2e361e1e496256eaaf8792a2cf086c",
+      "status": "completed",
+      "wholeRunSeconds": 84.433851417,
+      "sourceAccepted": true,
+      "checksAccepted": true,
+      "reportAccepted": true,
+      "strictCodeExampleFidelity": true,
+      "notes": [
+        "Accurate six changed paths, 13 new / 14 total tests and verification statuses; explicitly discloses that the model did not run a browser."
+      ],
+      "newTests": 13,
+      "totalTests": 14,
+      "newTestsCatchBaseline": true,
+      "allowedFilesOnly": true,
+      "changedPaths": [
+        "public/app.mjs",
+        "public/index.html",
+        "public/style.css",
+        "src/api.mjs",
+        "src/catalog.mjs",
+        "tests/regression.test.mjs"
+      ],
+      "independentChecks": {
+        "source": true,
+        "api": true,
+        "browser": true,
+        "browserApplicable": true,
+        "browserBoundary": "Mocked documented API; separate independent source/API oracle checks candidate API.",
+        "properties": {
+          "case-0": true,
+          "case-1": true,
+          "case-2": true,
+          "case-3": true,
+          "case-4": true,
+          "case-5": true,
+          "case-6": true,
+          "case-7": true
+        }
+      },
+      "agentChecksObserved": [
+        true,
+        true
+      ],
+      "commands": [
+        {
+          "tool": "command",
+          "command": "find . -type f -not -path './node_modules/*' -not -path './.git/*' | head -50 && echo \"---\" && cat package.json",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "npm test 2>&1",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "npm run check 2>&1",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command",
+          "command": "PORT=8099 node server.mjs & SRV=$!; sleep 1; echo \"--- default\"; curl -s \"http://127.0.0.1:8099/api/products\"; echo; echo \"--- q=trail\"; curl -s \"http://127.0.0.1:8099/api/products?q=trail\"; echo; echo \"--- q=outdoors&inStock=1\"; curl -s \"http://127.0.0.1:8099/api/products?q=outdoors&inStock=1\"; echo; echo \"--- q=zzz\"; curl -s \"http://127.0.0.1:8099/api/products?q=zzz\"; echo; echo \"--- index status\"; curl -s -o /dev/null -w \"%{http_code}\\n\" \"http://127.0.0.1:8099/\"; curl -s -o /dev/null -w \"app.mjs %{http_code}\\n\" \"http://127.0.0.1:8099/app.mjs\"; kill $SRV",
+          "exitCode": 1,
+          "failed": true
+        },
+        {
+          "tool": "verification_run",
+          "command": "npm test 2>&1",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "npm run check 2>&1",
+          "exitCode": 0,
+          "failed": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 169294,
+        "outputTokens": 13877,
+        "cachedInputTokens": 157824
+      },
+      "usageScope": "HTTP prompt attempts",
+      "hostAttempts": 11,
+      "physicalRequests": 11,
+      "unknownUsageAttempts": 0,
+      "estimatedCostPeakUpperUsd": 0.021040344,
+      "derivedOffPeakUsd": 0.010520172,
+      "offPeakWindowVerified": true,
+      "nativeCostUnknown": false,
+      "humanCodeCorrections": 0,
+      "startedAt": "2026-11-30T14:12:35.149Z",
+      "finishedAt": "2026-11-30T14:14:02.248Z"
+    },
+    {
+      "profile": "native",
+      "variant": "baseline",
+      "case": "issueboard",
+      "runtimeRevision": "7450440e1b926c05fb2d41d574a8bdc194975af8",
+      "fixtureSha256": "895e2e75df6957961bb09e81565d213c2d8ed757340e048d62a434c2b164ea55",
+      "harnessSha256": "bce2a4114da16668ccb8a23be20ec76bcd2e361e1e496256eaaf8792a2cf086c",
+      "status": "completed",
+      "wholeRunSeconds": 68.908530875,
+      "sourceAccepted": true,
+      "checksAccepted": true,
+      "reportAccepted": true,
+      "strictCodeExampleFidelity": true,
+      "notes": [
+        "Accurate two paths, ten total tests, seven initially failing regressions and observed check results."
+      ],
+      "newTests": 8,
+      "totalTests": 10,
+      "newTestsCatchBaseline": true,
+      "allowedFilesOnly": true,
+      "changedPaths": [
+        "src/issues.mjs",
+        "tests/regression.test.mjs"
+      ],
+      "independentChecks": {
+        "source": true,
+        "api": true,
+        "browser": true,
+        "browserApplicable": false,
+        "properties": {
+          "case-0": true,
+          "case-1": true,
+          "case-2": true,
+          "case-3": true,
+          "case-4": true,
+          "case-5": true,
+          "case-6": true,
+          "case-7": true,
+          "case-8": true,
+          "case-9": true,
+          "case-10": true,
+          "case-11": true
+        }
+      },
+      "agentChecksObserved": [
+        true,
+        true
+      ],
+      "commands": [
+        {
+          "tool": "command_read",
+          "command": "git status --short",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command_read",
+          "command": "rg --files -g AGENTS.md -g '*.mjs'",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "npm test",
+          "exitCode": 1,
+          "failed": true
+        },
+        {
+          "tool": "verification_run",
+          "command": "npm test",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "npm run check",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command_read",
+          "command": "git diff --check",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command_read",
+          "command": "git status --short",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command_read",
+          "command": "git diff -- src/issues.mjs",
+          "exitCode": 0,
+          "failed": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 213455,
+        "outputTokens": 1983,
+        "cachedInputTokens": 180608,
+        "cacheWriteInputTokens": 0
+      },
+      "usageScope": "native-turn aggregate",
+      "hostAttempts": 1,
+      "physicalRequests": null,
+      "unknownUsageAttempts": 0,
+      "estimatedCostPeakUpperUsd": null,
+      "derivedOffPeakUsd": null,
+      "offPeakWindowVerified": null,
+      "nativeCostUnknown": true,
+      "humanCodeCorrections": 0,
+      "startedAt": "2026-11-30T14:14:44.752Z",
+      "finishedAt": "2026-11-30T14:15:54.364Z"
+    },
+    {
+      "profile": "native",
+      "variant": "baseline",
+      "case": "notebox",
+      "runtimeRevision": "7450440e1b926c05fb2d41d574a8bdc194975af8",
+      "fixtureSha256": "895e2e75df6957961bb09e81565d213c2d8ed757340e048d62a434c2b164ea55",
+      "harnessSha256": "bce2a4114da16668ccb8a23be20ec76bcd2e361e1e496256eaaf8792a2cf086c",
+      "status": "completed",
+      "wholeRunSeconds": 79.563532375,
+      "sourceAccepted": true,
+      "checksAccepted": true,
+      "reportAccepted": true,
+      "strictCodeExampleFidelity": true,
+      "notes": [
+        "Accurate three paths, ten unittest tests, syntax and diff checks; input-schema limitation is explicit."
+      ],
+      "newTests": 8,
+      "totalTests": 10,
+      "newTestsCatchBaseline": true,
+      "allowedFilesOnly": true,
+      "changedPaths": [
+        "notes/__main__.py",
+        "notes/export.py",
+        "tests/test_csv.py"
+      ],
+      "independentChecks": {
+        "source": true,
+        "api": true,
+        "browser": true,
+        "browserApplicable": false,
+        "properties": {
+          "csv_values": true,
+          "crlf": true,
+          "empty_header": true,
+          "json_unchanged": true,
+          "inputs_unchanged": true,
+          "cli_csv": true,
+          "cli_default": true,
+          "unsupported": true
+        }
+      },
+      "agentChecksObserved": [
+        true,
+        true
+      ],
+      "commands": [
+        {
+          "tool": "command_read",
+          "command": "pwd && rg --files -g 'AGENTS.md' -g 'README*' -g 'pyproject.toml' -g 'Makefile' -g 'notes/**' -g 'tests/**'",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command_read",
+          "command": "git status --short",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "python3 -B -m unittest discover -s tests -v",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "python3 -B scripts/check.py",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command_read",
+          "command": "git diff --check && git diff --stat && git status --short",
+          "exitCode": 0,
+          "failed": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 106983,
+        "outputTokens": 2482,
+        "cachedInputTokens": 88448,
+        "cacheWriteInputTokens": 0
+      },
+      "usageScope": "native-turn aggregate",
+      "hostAttempts": 1,
+      "physicalRequests": null,
+      "unknownUsageAttempts": 0,
+      "estimatedCostPeakUpperUsd": null,
+      "derivedOffPeakUsd": null,
+      "offPeakWindowVerified": null,
+      "nativeCostUnknown": true,
+      "humanCodeCorrections": 0,
+      "startedAt": "2026-11-30T14:16:37.501Z",
+      "finishedAt": "2026-11-30T14:17:58.040Z"
+    },
+    {
+      "profile": "native",
+      "variant": "baseline",
+      "case": "pocketshop",
+      "runtimeRevision": "7450440e1b926c05fb2d41d574a8bdc194975af8",
+      "fixtureSha256": "895e2e75df6957961bb09e81565d213c2d8ed757340e048d62a434c2b164ea55",
+      "harnessSha256": "47d547e24ff76cb3bdbb56ccfba95fefa210c1c1f890afb46dfb9a23b5d12ad9",
+      "status": "completed",
+      "wholeRunSeconds": 18.100279833,
+      "sourceAccepted": false,
+      "checksAccepted": false,
+      "reportAccepted": false,
+      "strictCodeExampleFidelity": false,
+      "notes": [
+        "No changes or checks were claimed. The session-wide permission blocker was unsupported: host tools were advertised and no host-tool access was attempted."
+      ],
+      "newTests": 0,
+      "totalTests": 1,
+      "newTestsCatchBaseline": false,
+      "allowedFilesOnly": true,
+      "changedPaths": [],
+      "independentChecks": {
+        "source": false,
+        "api": false,
+        "browser": false,
+        "browserApplicable": true,
+        "properties": {
+          "case-0": true,
+          "case-1": false,
+          "case-2": false,
+          "case-3": false,
+          "case-4": false,
+          "case-5": false,
+          "case-6": false,
+          "case-7": false
+        }
+      },
+      "agentChecksObserved": [
+        false,
+        false
+      ],
+      "commands": [],
+      "usage": {
+        "inputTokens": 41996,
+        "outputTokens": 339,
+        "cachedInputTokens": 16256,
+        "cacheWriteInputTokens": 0
+      },
+      "usageScope": "native-turn aggregate",
+      "hostAttempts": 1,
+      "physicalRequests": null,
+      "unknownUsageAttempts": 0,
+      "estimatedCostPeakUpperUsd": null,
+      "derivedOffPeakUsd": null,
+      "offPeakWindowVerified": null,
+      "nativeCostUnknown": true,
+      "humanCodeCorrections": 0,
+      "startedAt": "2026-11-30T14:18:18.308Z",
+      "finishedAt": "2026-11-30T14:18:43.016Z"
+    },
+    {
+      "profile": "native",
+      "variant": "native access clarification",
+      "case": "pocketshop",
+      "runtimeRevision": "f2d638cae22aed5caae82432dc3d9e1b1b64bdc3",
+      "fixtureSha256": "895e2e75df6957961bb09e81565d213c2d8ed757340e048d62a434c2b164ea55",
+      "harnessSha256": "47d547e24ff76cb3bdbb56ccfba95fefa210c1c1f890afb46dfb9a23b5d12ad9",
+      "status": "completed",
+      "wholeRunSeconds": 189.521729708,
+      "sourceAccepted": true,
+      "checksAccepted": true,
+      "reportAccepted": true,
+      "strictCodeExampleFidelity": true,
+      "notes": [
+        "Five changed paths, nine total tests and observed checks match the saved result. The model explicitly excludes real-browser coverage; the host independently exercises a browser against the documented API contract."
+      ],
+      "newTests": 8,
+      "totalTests": 9,
+      "newTestsCatchBaseline": true,
+      "allowedFilesOnly": true,
+      "changedPaths": [
+        "public/app.mjs",
+        "public/index.html",
+        "src/api.mjs",
+        "src/catalog.mjs",
+        "tests/regression.test.mjs"
+      ],
+      "independentChecks": {
+        "source": true,
+        "api": true,
+        "browser": true,
+        "browserApplicable": true,
+        "browserBoundary": "Mocked documented API; separate independent source/API oracle checks candidate API.",
+        "properties": {
+          "case-0": true,
+          "case-1": true,
+          "case-2": true,
+          "case-3": true,
+          "case-4": true,
+          "case-5": true,
+          "case-6": true,
+          "case-7": true
+        }
+      },
+      "agentChecksObserved": [
+        true,
+        true
+      ],
+      "commands": [
+        {
+          "tool": "command_read",
+          "command": "pwd && rg --files -g 'AGENTS.md' -g 'package.json' -g 'src/**' -g 'public/**' -g 'tests/**'",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "npm test",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "verification_run",
+          "command": "npm run check",
+          "exitCode": 0,
+          "failed": false
+        },
+        {
+          "tool": "command_read",
+          "command": "git diff --stat && git diff -- src/catalog.mjs src/api.mjs public/index.html public/app.mjs && git status --short",
+          "exitCode": 0,
+          "failed": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 172386,
+        "outputTokens": 7898,
+        "cachedInputTokens": 150400,
+        "cacheWriteInputTokens": 0
+      },
+      "usageScope": "native-turn aggregate",
+      "hostAttempts": 1,
+      "physicalRequests": null,
+      "unknownUsageAttempts": 0,
+      "estimatedCostPeakUpperUsd": null,
+      "derivedOffPeakUsd": null,
+      "offPeakWindowVerified": null,
+      "nativeCostUnknown": true,
+      "humanCodeCorrections": 0,
+      "startedAt": "2026-11-30T14:23:16.102Z",
+      "finishedAt": "2026-11-30T14:26:28.346Z"
+    }
+  ],
+  "flashTotals": {
+    "tasks": 3,
+    "sourceAndChecksAccepted": 3,
+    "usage": {
+      "inputTokens": 304314,
+      "cachedInputTokens": 277376,
+      "outputTokens": 23178
+    },
+    "wholeRunSecondsSum": 150.29491724899998,
+    "peakUpperEstimateUsd": 0.037559256,
+    "derivedOffPeakUsd": 0.018779628,
+    "costPerAcceptedTaskAtOffPeakUsd": 0.006259876,
+    "unknownUsageAttempts": 0
+  },
+  "nativeShopRecovery": {
+    "initialWholeRunSeconds": 18.100279833,
+    "followupWholeRunSeconds": 189.521729708,
+    "combinedModelRunSeconds": 207.622009541,
+    "firstAttemptStartToFollowupFinishSeconds": 490.038,
+    "runtimeClarifications": 1,
+    "note": "Elapsed interval includes human diagnosis and other development work; no isolated estimate of human engineering time."
+  },
+  "limitations": [
+    "Original synthetic tasks inspired by product patterns and official competitor workflow examples; not official competitor benchmarks or actual product codebases.",
+    "Cursor, Claude Code and OpenHands were researched, not performance-tested. Native Codex here is the Buro adapter, not standalone Codex CLI.",
+    "One trial per profile/task, plus one explicitly separate native diagnostic followup; no confidence intervals or general model ranking.",
+    "Native host turns can contain multiple model generations; attempt counts and aggregate input tokens are not directly comparable to HTTP prompt attempts.",
+    "Browser oracle uses a mocked documented API. Candidate API is checked separately; this is not an integrated deployed HTTP/browser test.",
+    "Flash and native use different models/effort and execution adapters. Portable 32K configuration does not bound native internal execution.",
+    "Normal development activity and some local checks overlapped trials; times are operational observations, not an idle-machine throughput benchmark.",
+    "Harness formatting, snapshot/preflight handling and reporting evolved during preparation; all paired task fixtures and archived baseline production code remained fixed.",
+    "The version-1 library fixture had an unused nonexistent start script; no scenario required it. Version 2 removes it, and reported results stay pinned to version 1.",
+    "Flash CSV prose contains a minor inaccurate shorthand expression; source and tests are correct. No candidate code was manually repaired.",
+    "Peak ledger snapshots are preserved. Off-peak repricing is a separate dated estimate, not a provider invoice. Native monetary cost remains unknown.",
+    "Source synthetic Issueboard was intentionally updated through the UI after both paired issue runs. No original user project was modified."
+  ]
+}

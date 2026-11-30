@@ -4,6 +4,8 @@ Buro's runtime tests and live model trials answer different questions. Runtime t
 
 ## Start here
 
+[Product validation](PRODUCT-VALIDATION-2026-11-30.md) is the newest practical suite: three original projects, paired Flash/native profiles, independent source/test/browser acceptance, dated costs, first-run checks and a separately retained native recovery experiment.
+
 | Report                                                         | What it establishes                                                                                                    | Important boundary                                                 |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | [DeepSeek Flash control](DEEPSEEK-FLASH-CONTROL-2026-11-30.md) | Accepted Python fix, seven regression tests and accurate final report; 41.6 seconds, ten requests                      | One run; larger output allowance than MiMo                         |

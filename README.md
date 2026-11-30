@@ -47,6 +47,8 @@ Application data and API keys live in the private `.buro` directory by default, 
 
 These are individual recorded trials on isolated project copies, not a general success rate or model ranking.
 
+The latest [product validation](docs/PRODUCT-VALIDATION-2026-11-30.md) covers original issue-tracker, notes-export and storefront tasks: Flash source/check acceptance passed all three in 26–84 seconds, with an estimated $0.0188 for the batch at applicable dated rates. Native Codex passed two initially; a separate storefront followup passed after clarifying host-tool access. The report retains the initial refusal, pricing boundaries and report-fidelity caveat. It also records clean installation, UI inspection and explicit patch application.
+
 | Task                                    | Observed result                                                                                             | Limits                                                                                                              |
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Python link-checker fix, DeepSeek Flash | 41.6 seconds, 10 requests; source fix, 7 new tests, 10 independent behavior cases and final report accepted | One trial; 8192 output-token allowance; broader conversion tests not run                                            |

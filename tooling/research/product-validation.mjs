@@ -13,7 +13,7 @@ const args = process.argv.slice(2);
 const action = args[0];
 const flags = Object.fromEntries(args.filter((value) => value.startsWith('--')).map((value) => value.slice(2).split(/=(.*)/s, 2)));
 const output = path.resolve(flags.output ?? `artifacts/product-validation-${new Date().toISOString().slice(0, 10)}/suite`);
-const fixtureFile = path.join(root, 'scripts/fixtures/product-tasks.json');
+const fixtureFile = path.resolve(flags.fixture ?? 'scripts/fixtures/product-tasks.json');
 const fixtureBytes = await fs.readFile(action === 'prepare' ? fixtureFile : path.join(output, 'fixture.json'));
 const fixture = JSON.parse(fixtureBytes);
 const sha = (value) => createHash('sha256').update(value).digest('hex');
@@ -82,6 +82,8 @@ if (action === 'prepare') {
     revision,
     directory: output,
   });
+  await fs.copyFile(import.meta.filename, path.join(output, 'harness.mjs'));
+  await fs.writeFile(path.join(output, 'fixture.json'), fixtureBytes);
   await fs.mkdir(path.join(output, 'oracles'));
   await fs.writeFile(path.join(output, 'oracles/node.mjs'), nodeOracle);
   await fs.writeFile(path.join(output, 'oracles/notes.py'), pythonOracle);
@@ -286,6 +288,19 @@ try {
     if (!['flash', 'native'].includes(profile))
       throw new Error('Select --profile=flash|native.');
 
+    if (profile === 'native' && !flags.model)
+      throw new Error('Native runs require an explicit --model=ID supported by the installed client.');
+
+    let rates;
+    if (profile === 'flash') {
+      if (!flags.rates)
+        throw new Error('Flash runs require --rates=PATH with freshly verified dated prices.');
+
+      rates = JSON.parse(await fs.readFile(path.resolve(flags.rates)));
+      if (rates.asOf !== new Date().toISOString().slice(0, 10) || !rates.source || rates.currency !== 'USD' || rates.model !== 'deepseek-flash' || ['peak', 'offPeak'].some((regime) => ['inputPerMillion', 'cachedInputPerMillion', 'outputPerMillion'].some((key) => !Number.isFinite(rates[regime]?.[key]) || rates[regime][key] < 0)))
+        throw new Error('Rates must identify the model, source, USD prices and today’s verification date.');
+    }
+
     let credential;
     if (profile === 'flash') {
       const db = new DatabaseSync(path.join(root, '.buro/private/state.sqlite'), {
@@ -332,10 +347,13 @@ try {
         if (await fs.readFile(path.join(source, file), 'utf8') !== expected)
           throw new Error('Prepared source changed; prepare a new output before inference.');
 
-      const pricing = profile === 'flash' ? { inputPerMillion: 0.3, cachedInputPerMillion: 0.006, outputPerMillion: 1.2 } : undefined;
-      const configuration = profile === 'flash' ? { ...credential.configuration, id: 'trial-flash', name: 'Flash · peak-rate budget estimate', pricing, contextTokens: 32768, outputTokens: 8192, thinking: true, retries: 0, capacity: 1 } : { id: 'trial-native', name: 'Native Codex', transport: 'codex', model: flags.model ?? 'gpt-6.1-sol', reasoningEffort: 'high', capacity: 1, contextTokens: 32768, outputTokens: 8192, options: { processReuse: true, threadReuse: false } };
+      if ((await git(source, ['status', '--porcelain'])).stdout.trim())
+        throw new Error('Prepared source has uncommitted files; prepare a new output before inference.');
+
+      const pricing = rates?.peak;
+      const configuration = profile === 'flash' ? { ...credential.configuration, id: 'trial-flash', name: 'Flash · peak-rate budget estimate', pricing, contextTokens: 32768, outputTokens: 8192, thinking: true, retries: 0, capacity: 1 } : { id: 'trial-native', name: 'Native Codex', transport: 'codex', model: flags.model, reasoningEffort: 'high', capacity: 1, contextTokens: 32768, outputTokens: 8192, options: { processReuse: true, threadReuse: false } };
       report.configuration = configuration;
-      report.pricing = { source: 'https://api-docs.deepseek.com/quick_start/pricing', asOf: '2026-11-30', ledgerRegime: profile === 'flash' ? 'peak upper estimate' : 'not priced', nativeCostUnknown: profile === 'native', peak: pricing, offPeak: profile === 'flash' ? { inputPerMillion: 0.15, cachedInputPerMillion: 0.003, outputPerMillion: 0.6 } : undefined };
+      report.pricing = { source: rates?.source, asOf: rates?.asOf, ledgerRegime: profile === 'flash' ? 'peak upper estimate' : 'not priced', nativeCostUnknown: profile === 'native', peak: pricing, offPeak: rates?.offPeak };
       const transports = modelTransports({
         privatePaths: [path.join(root, '.buro')],
         fetch: async (url, options = {}) => {
@@ -499,17 +517,26 @@ try {
       for (const entry of fixture.cases)
         try {
           const r = JSON.parse(await fs.readFile(path.join(output, 'runs', profile, entry.id, 'report.json')));
+          const audit = await fs.readFile(path.join(output, 'runs', profile, entry.id, 'audit.json'), 'utf8').then(JSON.parse).catch((error) => {
+            if (error.code !== 'ENOENT')
+              throw error;
+
+            return undefined;
+          });
           reports.push({
             profile,
             case: entry.id,
             status: r.run?.status,
             seconds: r.wallSeconds,
             candidateAccepted: r.candidateAccepted,
-            reportAccepted: r.manualFinalReportAcceptance,
+            reportAccepted: audit?.finalReportAccepted ?? null,
+            strictCodeExampleFidelity: audit?.strictCodeExampleFidelity ?? null,
             usage: r.usage,
             humanCodeCorrections: r.humanCodeCorrections,
           });
-        } catch {
+        } catch (error) {
+          if (error.code !== 'ENOENT')
+            throw error;
           // This profile/case has not been run.
         }
     await write(path.join(output, 'summary.json'), reports);

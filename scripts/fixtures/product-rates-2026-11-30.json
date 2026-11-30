@@ -1,0 +1,17 @@
+{
+  "asOf": "2026-11-30",
+  "source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "currency": "USD",
+  "model": "deepseek-flash",
+  "peak": {
+    "inputPerMillion": 0.3,
+    "cachedInputPerMillion": 0.006,
+    "outputPerMillion": 1.2
+  },
+  "offPeak": {
+    "inputPerMillion": 0.15,
+    "cachedInputPerMillion": 0.003,
+    "outputPerMillion": 0.6
+  },
+  "note": "Peak rates are conservative budget estimates. Provider invoices were not observed. Re-verify rates and date before a future paid run."
+}

@@ -1,9 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
   "notes": [
     "Original synthetic projects, not copies of competitor demos or official benchmarks.",
     "Task categories inspired by official Cursor, Claude Code, OpenHands and Codex materials.",
-    "No competitor performance results are inferred from their published examples."
+    "No competitor performance results are inferred from their published examples.",
+    "Version 2 removes an unused start command from the library-only Issueboard fixture. The measured version 1 is pinned at Git commit d3e0ee9; task contracts and acceptance checks are unchanged."
   ],
   "sources": {
     "cursor": "https://cursor.com/learn/finding-fixing-bugs",
@@ -20,7 +21,7 @@
       "description": "Issueboard has a list API used by an issue tracker. Searching for \" login \" with status \"open\" returns unrelated or completed issues and a wrong total. Fix listIssues in src/issues.mjs: trim q and compare titles case-insensitively; combine the query and status with AND; status=\"all\" disables the status filter; compute total after filtering but before offset/limit; paginate only matching issues. Preserve original input order and do not mutate inputs. Valid offset/limit are nonnegative integers, including limit=0; no new validation is requested. Omitted options preserve the existing defaults. Add meaningful regression tests in tests/regression.test.mjs. Only these two files may change. Use the existing documented test and check scripts. No dependencies, network or commits. Finish with changed paths, actual check results and unverified limitations. Work directly without collaborators or model review.",
       "files": {
         "README.md": "# issueboard\n\nA small issue-tracker core, inspired by the everyday workflows of GitHub Issues and Linear. listIssues is consumed by the listing API and must preserve input ordering.\n\nNo external dependencies. Node.js 24+ is installed.\n\n```sh\nnpm test\nnpm run check\n```\n\nUse the package scripts for checks. No installation or network is needed.\n",
-        "package.json": "{\n  \"name\": \"issueboard\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node --test tests/*.test.mjs\",\n    \"check\": \"node scripts/check.mjs\",\n    \"start\": \"node server.mjs\"\n  }\n}\n",
+        "package.json": "{\n  \"name\": \"issueboard\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node --test tests/*.test.mjs\",\n    \"check\": \"node scripts/check.mjs\"\n  }\n}\n",
         "scripts/check.mjs": "import { readdirSync } from 'node:fs';\nimport { spawnSync } from 'node:child_process';\nfunction scan(dir) { for (const f of readdirSync(dir, {withFileTypes:true})) { const p=dir+'/'+f.name; if(f.isDirectory()) scan(p); else if(p.endsWith('.mjs')) { const r=spawnSync(process.execPath,['--check',p],{stdio:'inherit'}); if(r.status!==0) process.exit(1); } } }\nfor(const dir of ['src','tests','public']) { try { scan(dir); } catch(e) { if(e.code!=='ENOENT') throw e; } }\nconsole.log('Syntax checks passed');\n",
         "src/issues.mjs": "export function listIssues(issues, {q = '', status = 'all', offset = 0, limit = 20} = {}) {\n  const matches = issues.filter(issue => issue.status === status || issue.title.includes(q));\n  return {items: matches.slice(offset, offset + limit), total: issues.length};\n}\n",
         "src/demo.mjs": "export const issues = [\n  {\n    \"id\": 1,\n    \"title\": \"Fix LOGIN redirect\",\n    \"status\": \"open\"\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Login polish\",\n    \"status\": \"done\"\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Invoice export\",\n    \"status\": \"open\"\n  },\n  {\n    \"id\": 4,\n    \"title\": \"login tests\",\n    \"status\": \"open\"\n  },\n  {\n    \"id\": 5,\n    \"title\": \"Read docs\",\n    \"status\": \"done\"\n  }\n];\n",
