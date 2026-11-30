@@ -530,10 +530,20 @@ test(
       name: 'Enabled',
       exact: true,
     }).click();
+    const previousReviewRuns = new Set((await app.runs.list()).map((run) => run.id));
     await page.getByRole('button', {
       name: 'Start run',
       exact: true,
     }).click();
+    let reviewedRunId: string | undefined;
+    await expect.poll(async () => {
+      reviewedRunId = (await app.runs.list()).find((run) => !previousReviewRuns.has(run.id))?.id;
+      return reviewedRunId;
+    }).toBeTruthy();
+    const reviewedRun = await app.runs.wait({
+      id: reviewedRunId!,
+    });
+    assert.equal(reviewedRun?.review?.status, 'completed', JSON.stringify(reviewedRun?.review));
     await page.getByRole('tab', {
       name: 'Automatic review',
       exact: true,
