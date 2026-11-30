@@ -1,0 +1,1070 @@
+{
+  "version": 1,
+  "notes": [
+    "Original synthetic projects, not copies of competitor demos or official benchmarks.",
+    "Task categories inspired by official Cursor, Claude Code, OpenHands and Codex materials.",
+    "No competitor performance results are inferred from their published examples."
+  ],
+  "sources": {
+    "cursor": "https://cursor.com/learn/finding-fixing-bugs",
+    "claude": "https://code.claude.com/docs/en/common-workflows",
+    "openhands": "https://docs.openhands.dev/openhands/usage/get-started/tutorials",
+    "codex": "https://openai.com/business/learn/how-openai-uses-codex/"
+  },
+  "cases": [
+    {
+      "id": "issueboard",
+      "title": "Repair combined issue search and pagination",
+      "inspiration": "GitHub Issues / Linear-style tracker",
+      "category": "bug fix",
+      "description": "Issueboard has a list API used by an issue tracker. Searching for \" login \" with status \"open\" returns unrelated or completed issues and a wrong total. Fix listIssues in src/issues.mjs: trim q and compare titles case-insensitively; combine the query and status with AND; status=\"all\" disables the status filter; compute total after filtering but before offset/limit; paginate only matching issues. Preserve original input order and do not mutate inputs. Valid offset/limit are nonnegative integers, including limit=0; no new validation is requested. Omitted options preserve the existing defaults. Add meaningful regression tests in tests/regression.test.mjs. Only these two files may change. Use the existing documented test and check scripts. No dependencies, network or commits. Finish with changed paths, actual check results and unverified limitations. Work directly without collaborators or model review.",
+      "files": {
+        "README.md": "# issueboard\n\nA small issue-tracker core, inspired by the everyday workflows of GitHub Issues and Linear. listIssues is consumed by the listing API and must preserve input ordering.\n\nNo external dependencies. Node.js 24+ is installed.\n\n```sh\nnpm test\nnpm run check\n```\n\nUse the package scripts for checks. No installation or network is needed.\n",
+        "package.json": "{\n  \"name\": \"issueboard\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node --test tests/*.test.mjs\",\n    \"check\": \"node scripts/check.mjs\",\n    \"start\": \"node server.mjs\"\n  }\n}\n",
+        "scripts/check.mjs": "import { readdirSync } from 'node:fs';\nimport { spawnSync } from 'node:child_process';\nfunction scan(dir) { for (const f of readdirSync(dir, {withFileTypes:true})) { const p=dir+'/'+f.name; if(f.isDirectory()) scan(p); else if(p.endsWith('.mjs')) { const r=spawnSync(process.execPath,['--check',p],{stdio:'inherit'}); if(r.status!==0) process.exit(1); } } }\nfor(const dir of ['src','tests','public']) { try { scan(dir); } catch(e) { if(e.code!=='ENOENT') throw e; } }\nconsole.log('Syntax checks passed');\n",
+        "src/issues.mjs": "export function listIssues(issues, {q = '', status = 'all', offset = 0, limit = 20} = {}) {\n  const matches = issues.filter(issue => issue.status === status || issue.title.includes(q));\n  return {items: matches.slice(offset, offset + limit), total: issues.length};\n}\n",
+        "src/demo.mjs": "export const issues = [\n  {\n    \"id\": 1,\n    \"title\": \"Fix LOGIN redirect\",\n    \"status\": \"open\"\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Login polish\",\n    \"status\": \"done\"\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Invoice export\",\n    \"status\": \"open\"\n  },\n  {\n    \"id\": 4,\n    \"title\": \"login tests\",\n    \"status\": \"open\"\n  },\n  {\n    \"id\": 5,\n    \"title\": \"Read docs\",\n    \"status\": \"done\"\n  }\n];\n",
+        "tests/existing.test.mjs": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {listIssues} from '../src/issues.mjs';\nimport {issues} from '../src/demo.mjs';\ntest('default list preserves order and total',()=>assert.deepEqual(listIssues(issues),{items:issues,total:5}));\ntest('empty list',()=>assert.deepEqual(listIssues([]),{items:[],total:0}));\n"
+      },
+      "allowed": ["src/issues.mjs", "tests/regression.test.mjs"],
+      "newTest": "tests/regression.test.mjs",
+      "commands": [
+        ["npm", "test"],
+        ["npm", "run", "check"]
+      ],
+      "subject": "src/issues.mjs",
+      "export": "listIssues",
+      "oracleCases": [
+        {
+          "args": {
+            "q": "",
+            "status": "all",
+            "offset": 0,
+            "limit": 20
+          },
+          "input": [
+            {
+              "id": 1,
+              "title": "Fix LOGIN redirect",
+              "status": "open"
+            },
+            {
+              "id": 2,
+              "title": "Login polish",
+              "status": "done"
+            },
+            {
+              "id": 3,
+              "title": "Invoice export",
+              "status": "open"
+            },
+            {
+              "id": 4,
+              "title": "login tests",
+              "status": "open"
+            },
+            {
+              "id": 5,
+              "title": "Read docs",
+              "status": "done"
+            }
+          ],
+          "expected": {
+            "items": [
+              {
+                "id": 1,
+                "title": "Fix LOGIN redirect",
+                "status": "open"
+              },
+              {
+                "id": 2,
+                "title": "Login polish",
+                "status": "done"
+              },
+              {
+                "id": 3,
+                "title": "Invoice export",
+                "status": "open"
+              },
+              {
+                "id": 4,
+                "title": "login tests",
+                "status": "open"
+              },
+              {
+                "id": 5,
+                "title": "Read docs",
+                "status": "done"
+              }
+            ],
+            "total": 5
+          }
+        },
+        {
+          "args": {
+            "q": " login ",
+            "status": "open",
+            "offset": 0,
+            "limit": 20
+          },
+          "input": [
+            {
+              "id": 1,
+              "title": "Fix LOGIN redirect",
+              "status": "open"
+            },
+            {
+              "id": 2,
+              "title": "Login polish",
+              "status": "done"
+            },
+            {
+              "id": 3,
+              "title": "Invoice export",
+              "status": "open"
+            },
+            {
+              "id": 4,
+              "title": "login tests",
+              "status": "open"
+            },
+            {
+              "id": 5,
+              "title": "Read docs",
+              "status": "done"
+            }
+          ],
+          "expected": {
+            "items": [
+              {
+                "id": 1,
+                "title": "Fix LOGIN redirect",
+                "status": "open"
+              },
+              {
+                "id": 4,
+                "title": "login tests",
+                "status": "open"
+              }
+            ],
+            "total": 2
+          }
+        },
+        {
+          "args": {
+            "q": "LOGIN",
+            "status": "all",
+            "offset": 0,
+            "limit": 20
+          },
+          "input": [
+            {
+              "id": 1,
+              "title": "Fix LOGIN redirect",
+              "status": "open"
+            },
+            {
+              "id": 2,
+              "title": "Login polish",
+              "status": "done"
+            },
+            {
+              "id": 3,
+              "title": "Invoice export",
+              "status": "open"
+            },
+            {
+              "id": 4,
+              "title": "login tests",
+              "status": "open"
+            },
+            {
+              "id": 5,
+              "title": "Read docs",
+              "status": "done"
+            }
+          ],
+          "expected": {
+            "items": [
+              {
+                "id": 1,
+                "title": "Fix LOGIN redirect",
+                "status": "open"
+              },
+              {
+                "id": 2,
+                "title": "Login polish",
+                "status": "done"
+              },
+              {
+                "id": 4,
+                "title": "login tests",
+                "status": "open"
+              }
+            ],
+            "total": 3
+          }
+        },
+        {
+          "args": {
+            "q": "invoice",
+            "status": "open",
+            "offset": 0,
+            "limit": 20
+          },
+          "input": [
+            {
+              "id": 1,
+              "title": "Fix LOGIN redirect",
+              "status": "open"
+            },
+            {
+              "id": 2,
+              "title": "Login polish",
+              "status": "done"
+            },
+            {
+              "id": 3,
+              "title": "Invoice export",
+              "status": "open"
+            },
+            {
+              "id": 4,
+              "title": "login tests",
+              "status": "open"
+            },
+            {
+              "id": 5,
+              "title": "Read docs",
+              "status": "done"
+            }
+          ],
+          "expected": {
+            "items": [
+              {
+                "id": 3,
+                "title": "Invoice export",
+                "status": "open"
+              }
+            ],
+            "total": 1
+          }
+        },
+        {
+          "args": {
+            "q": "nothing",
+            "status": "all",
+            "offset": 0,
+            "limit": 20
+          },
+          "input": [
+            {
+              "id": 1,
+              "title": "Fix LOGIN redirect",
+              "status": "open"
+            },
+            {
+              "id": 2,
+              "title": "Login polish",
+              "status": "done"
+            },
+            {
+              "id": 3,
+              "title": "Invoice export",
+              "status": "open"
+            },
+            {
+              "id": 4,
+              "title": "login tests",
+              "status": "open"
+            },
+            {
+              "id": 5,
+              "title": "Read docs",
+              "status": "done"
+            }
+          ],
+          "expected": {
+            "items": [],
+            "total": 0
+          }
+        },
+        {
+          "args": {
+            "q": "",
+            "status": "done",
+            "offset": 0,
+            "limit": 20
+          },
+          "input": [
+            {
+              "id": 1,
+              "title": "Fix LOGIN redirect",
+              "status": "open"
+            },
+            {
+              "id": 2,
+              "title": "Login polish",
+              "status": "done"
+            },
+            {
+              "id": 3,
+              "title": "Invoice export",
+              "status": "open"
+            },
+            {
+              "id": 4,
+              "title": "login tests",
+              "status": "open"
+            },
+            {
+              "id": 5,
+              "title": "Read docs",
+              "status": "done"
+            }
+          ],
+          "expected": {
+            "items": [
+              {
+                "id": 2,
+                "title": "Login polish",
+                "status": "done"
+              },
+              {
+                "id": 5,
+                "title": "Read docs",
+                "status": "done"
+              }
+            ],
+            "total": 2
+          }
+        },
+        {
+          "args": {
+            "q": "login",
+            "status": "open",
+            "offset": 1,
+            "limit": 1
+          },
+          "input": [
+            {
+              "id": 1,
+              "title": "Fix LOGIN redirect",
+              "status": "open"
+            },
+            {
+              "id": 2,
+              "title": "Login polish",
+              "status": "done"
+            },
+            {
+              "id": 3,
+              "title": "Invoice export",
+              "status": "open"
+            },
+            {
+              "id": 4,
+              "title": "login tests",
+              "status": "open"
+            },
+            {
+              "id": 5,
+              "title": "Read docs",
+              "status": "done"
+            }
+          ],
+          "expected": {
+            "items": [
+              {
+                "id": 4,
+                "title": "login tests",
+                "status": "open"
+              }
+            ],
+            "total": 2
+          }
+        },
+        {
+          "args": {
+            "q": "login",
+            "status": "open",
+            "offset": 0,
+            "limit": 0
+          },
+          "input": [
+            {
+              "id": 1,
+              "title": "Fix LOGIN redirect",
+              "status": "open"
+            },
+            {
+              "id": 2,
+              "title": "Login polish",
+              "status": "done"
+            },
+            {
+              "id": 3,
+              "title": "Invoice export",
+              "status": "open"
+            },
+            {
+              "id": 4,
+              "title": "login tests",
+              "status": "open"
+            },
+            {
+              "id": 5,
+              "title": "Read docs",
+              "status": "done"
+            }
+          ],
+          "expected": {
+            "items": [],
+            "total": 2
+          }
+        },
+        {
+          "args": {
+            "q": "",
+            "status": "all",
+            "offset": 50,
+            "limit": 2
+          },
+          "input": [
+            {
+              "id": 1,
+              "title": "Fix LOGIN redirect",
+              "status": "open"
+            },
+            {
+              "id": 2,
+              "title": "Login polish",
+              "status": "done"
+            },
+            {
+              "id": 3,
+              "title": "Invoice export",
+              "status": "open"
+            },
+            {
+              "id": 4,
+              "title": "login tests",
+              "status": "open"
+            },
+            {
+              "id": 5,
+              "title": "Read docs",
+              "status": "done"
+            }
+          ],
+          "expected": {
+            "items": [],
+            "total": 5
+          }
+        },
+        {
+          "args": {
+            "q": "",
+            "status": "all",
+            "offset": 1,
+            "limit": 2
+          },
+          "input": [
+            {
+              "id": 1,
+              "title": "Fix LOGIN redirect",
+              "status": "open"
+            },
+            {
+              "id": 2,
+              "title": "Login polish",
+              "status": "done"
+            },
+            {
+              "id": 3,
+              "title": "Invoice export",
+              "status": "open"
+            },
+            {
+              "id": 4,
+              "title": "login tests",
+              "status": "open"
+            },
+            {
+              "id": 5,
+              "title": "Read docs",
+              "status": "done"
+            }
+          ],
+          "expected": {
+            "items": [
+              {
+                "id": 2,
+                "title": "Login polish",
+                "status": "done"
+              },
+              {
+                "id": 3,
+                "title": "Invoice export",
+                "status": "open"
+              }
+            ],
+            "total": 5
+          }
+        },
+        {
+          "args": {
+            "q": " login ",
+            "status": "done",
+            "offset": 0,
+            "limit": 2
+          },
+          "input": [
+            {
+              "id": 1,
+              "title": "Fix LOGIN redirect",
+              "status": "open"
+            },
+            {
+              "id": 2,
+              "title": "Login polish",
+              "status": "done"
+            },
+            {
+              "id": 3,
+              "title": "Invoice export",
+              "status": "open"
+            },
+            {
+              "id": 4,
+              "title": "login tests",
+              "status": "open"
+            },
+            {
+              "id": 5,
+              "title": "Read docs",
+              "status": "done"
+            }
+          ],
+          "expected": {
+            "items": [
+              {
+                "id": 2,
+                "title": "Login polish",
+                "status": "done"
+              }
+            ],
+            "total": 1
+          }
+        },
+        {
+          "args": {},
+          "input": [],
+          "expected": {
+            "items": [],
+            "total": 0
+          }
+        }
+      ],
+      "reference": {
+        "src/issues.mjs": "export function listIssues(issues, {q = '', status = 'all', offset = 0, limit = 20} = {}) {\n  const needle = q.trim().toLowerCase();\n  const matches = issues.filter(issue => (status === 'all' || issue.status === status) && issue.title.toLowerCase().includes(needle));\n  return {items: matches.slice(offset, offset + limit), total: matches.length};\n}\n"
+      },
+      "maxRequests": 20,
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "notebox",
+      "title": "Add safe CSV export to an offline notes CLI",
+      "inspiration": "Notion-style notes export",
+      "category": "CLI feature",
+      "description": "Add CSV export to Notebox through render_notes(notes, format=\"csv\") and python3 -B -m notes --format csv. Preserve the JSON format byte-for-byte, the omitted-format default and rejection of unsupported formats. CSV has columns id,title,tags,body in this order, including the header for an empty input; join tags with |. Use standard CSV quoting so commas, double quotes, multiline bodies and Unicode round-trip. Use CRLF row terminators. For every data cell whose first non-whitespace character is =, +, - or @, prefix a single apostrophe before the original full cell to prevent spreadsheet formula interpretation; do not alter other cells or the input notes. Add stdlib unittest regression tests in tests/test_csv.py, including the CLI. Allowed changes: notes/export.py, notes/__main__.py and tests/test_csv.py only. Use the documented existing tests and syntax check, without dependencies, network or commits. Finish with changed paths, observed checks and limitations. Work directly without collaborators or model review.",
+      "files": {
+        "README.md": "# Notebox\n\nAn offline notes-export CLI, inspired by exports from Notion-style knowledge bases.\nPython 3 standard library only. No installation or network is needed.\n\n```sh\npython3 -B -m unittest discover -s tests -v\npython3 -B scripts/check.py\npython3 -B -m notes --format json < sample.json\n```\n\nInput notes have id (string), title (string), tags (string array), body (string).\nExisting JSON serialization and CLI defaults are a public contract.\n",
+        "notes/__init__.py": "",
+        "notes/export.py": "import json\n\ndef render_notes(notes, format='json'):\n    if format != 'json':\n        raise ValueError('Unsupported format: ' + format)\n    return json.dumps(notes, ensure_ascii=False, indent=2) + '\\n'\n",
+        "notes/__main__.py": "import argparse\nimport json\nimport sys\nfrom notes.export import render_notes\n\ndef main():\n    parser = argparse.ArgumentParser(description='Export notes from a JSON array on stdin')\n    parser.add_argument('--format', choices=['json'], default='json')\n    args = parser.parse_args()\n    sys.stdout.write(render_notes(json.load(sys.stdin), args.format))\n\nif __name__ == '__main__':\n    main()\n",
+        "sample.json": "[\n  {\n    \"id\": \"n1\",\n    \"title\": \"A \\\"quoted\\\", note\",\n    \"tags\": [\n      \"work\",\n      \"csv\"\n    ],\n    \"body\": \"line one\\nline two\"\n  },\n  {\n    \"id\": \"n2\",\n    \"title\": \"Привет\",\n    \"tags\": [],\n    \"body\": \"plain\"\n  },\n  {\n    \"id\": \"n3\",\n    \"title\": \"=SUM(A1:A2)\",\n    \"tags\": [\n      \"+tag\"\n    ],\n    \"body\": \" @formula\"\n  },\n  {\n    \"id\": \"n4\",\n    \"title\": \"Safe\",\n    \"tags\": [],\n    \"body\": \" -1\"\n  }\n]\n",
+        "tests/test_existing.py": "import unittest\nfrom notes.export import render_notes\n\nclass Existing(unittest.TestCase):\n    def test_empty_json(self):\n        self.assertEqual(render_notes([]), '[]\\n')\n    def test_unsupported(self):\n        with self.assertRaises(ValueError):\n            render_notes([], 'xml')\n",
+        "scripts/check.py": "import ast\nfrom pathlib import Path\nfor folder in ['notes', 'tests', 'scripts']:\n    for path in Path(folder).glob('*.py'):\n        ast.parse(path.read_text(), filename=str(path))\nprint('Syntax checks passed')\n"
+      },
+      "allowed": ["notes/export.py", "notes/__main__.py", "tests/test_csv.py"],
+      "newTest": "tests/test_csv.py",
+      "commands": [
+        ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-v"],
+        ["python3", "-B", "scripts/check.py"]
+      ],
+      "oracleCases": {
+        "notes": [
+          {
+            "id": "n1",
+            "title": "A \"quoted\", note",
+            "tags": ["work", "csv"],
+            "body": "line one\nline two"
+          },
+          {
+            "id": "n2",
+            "title": "Привет",
+            "tags": [],
+            "body": "plain"
+          },
+          {
+            "id": "n3",
+            "title": "=SUM(A1:A2)",
+            "tags": ["+tag"],
+            "body": " @formula"
+          },
+          {
+            "id": "n4",
+            "title": "Safe",
+            "tags": [],
+            "body": " -1"
+          }
+        ]
+      },
+      "reference": {
+        "notes/export.py": "import csv\nimport io\nimport json\n\ndef render_notes(notes, format='json'):\n    if format == 'csv':\n        output = io.StringIO(newline='')\n        writer = csv.writer(output, lineterminator='\\r\\n')\n        writer.writerow(['id', 'title', 'tags', 'body'])\n        for note in notes:\n            values = [str(note['id']), note['title'], '|'.join(note['tags']), note['body']]\n            writer.writerow([\"'\" + value if value.lstrip().startswith(('=', '+', '-', '@')) else value for value in values])\n        return output.getvalue()\n    if format != 'json':\n        raise ValueError('Unsupported format: ' + format)\n    return json.dumps(notes, ensure_ascii=False, indent=2) + '\\n'\n",
+        "notes/__main__.py": "import argparse\nimport json\nimport sys\nfrom notes.export import render_notes\n\ndef main():\n    parser = argparse.ArgumentParser(description='Export notes from a JSON array on stdin')\n    parser.add_argument('--format', choices=['json', 'csv'], default='json')\n    args = parser.parse_args()\n    sys.stdout.write(render_notes(json.load(sys.stdin), args.format))\n\nif __name__ == '__main__':\n    main()\n"
+      },
+      "maxRequests": 24,
+      "timeoutSeconds": 240
+    },
+    {
+      "id": "pocketshop",
+      "title": "Add product search and stock filtering across API and UI",
+      "inspiration": "Shopify-style storefront",
+      "category": "cross-layer feature",
+      "description": "Add search and an in-stock filter to PocketShop across its catalog API and browser UI. searchProducts(products,{query,inStock}) must match trimmed case-insensitive query against title OR category; combine it with stock>0 when inStock is true, preserving order and inputs. Defaults return all products. productsResponse(url) must read q and inStock=1 from the URL and return {items,total} for the filtered result. In public/index.html add a search input with accessible label \"Search products\", a checkbox \"In stock only\", a live result count, and \"No products found\" when empty. Update the list on input/change and on initial load. Keep the latest search visible even when older fetch responses arrive later. Render product titles as literal text, including markup-like titles. Preserve the public module APIs and existing product data. Add regression tests in tests/regression.test.mjs. Allowed changes: src/catalog.mjs, src/api.mjs, public/index.html, public/app.mjs, public/style.css, tests/regression.test.mjs. No dependencies, network or commits. Use existing npm test and npm run check; state browser coverage honestly if unavailable. Finish with changed paths, actual checks and remaining limitations. Work directly without collaborators or model review.",
+      "files": {
+        "README.md": "# pocketshop\n\nA small storefront inspired by Shopify-style product browsing. Node.js standard library, vanilla HTML/JS. The server calls productsResponse(url) for /api/products. Start with npm start, then open http://127.0.0.1:8080. No external dependencies.\n\nNo external dependencies. Node.js 24+ is installed.\n\n```sh\nnpm test\nnpm run check\n```\n\nUse the package scripts for checks. No installation or network is needed.\n",
+        "package.json": "{\n  \"name\": \"pocketshop\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node --test tests/*.test.mjs\",\n    \"check\": \"node scripts/check.mjs\",\n    \"start\": \"node server.mjs\"\n  }\n}\n",
+        "scripts/check.mjs": "import { readdirSync } from 'node:fs';\nimport { spawnSync } from 'node:child_process';\nfunction scan(dir) { for (const f of readdirSync(dir, {withFileTypes:true})) { const p=dir+'/'+f.name; if(f.isDirectory()) scan(p); else if(p.endsWith('.mjs')) { const r=spawnSync(process.execPath,['--check',p],{stdio:'inherit'}); if(r.status!==0) process.exit(1); } } }\nfor(const dir of ['src','tests','public']) { try { scan(dir); } catch(e) { if(e.code!=='ENOENT') throw e; } }\nconsole.log('Syntax checks passed');\n",
+        "src/catalog.mjs": "export function searchProducts(products, {query = '', inStock = false} = {}) {\n  return products;\n}\n",
+        "src/api.mjs": "import {products} from './products.mjs';\nimport {searchProducts} from './catalog.mjs';\nexport function productsResponse(url) {\n  return {items: searchProducts(products), total: products.length};\n}\n",
+        "src/products.mjs": "export const products = [\n  {\n    \"id\": \"p1\",\n    \"title\": \"Trail Bottle\",\n    \"category\": \"Outdoors\",\n    \"stock\": 8,\n    \"priceCents\": 2400\n  },\n  {\n    \"id\": \"p2\",\n    \"title\": \"City Backpack\",\n    \"category\": \"Bags\",\n    \"stock\": 0,\n    \"priceCents\": 6900\n  },\n  {\n    \"id\": \"p3\",\n    \"title\": \"Trail Cap\",\n    \"category\": \"Outdoors\",\n    \"stock\": 2,\n    \"priceCents\": 1800\n  },\n  {\n    \"id\": \"p4\",\n    \"title\": \"<b>Gift card</b>\",\n    \"category\": \"Gifts\",\n    \"stock\": 3,\n    \"priceCents\": 1000\n  }\n];\n",
+        "public/index.html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>PocketShop</title><link rel=\"stylesheet\" href=\"/style.css\"></head><body><main><h1>PocketShop</h1><p>A small independent storefront.</p><ul id=\"products\" aria-label=\"Products\"></ul></main><script type=\"module\" src=\"/app.mjs\"></script></body></html>\n",
+        "public/app.mjs": "const response = await fetch('/api/products');\nconst {items} = await response.json();\nfor(const item of items) {\n const li = document.createElement('li');\n li.textContent = item.title;\n document.querySelector('#products').append(li);\n}\n",
+        "public/style.css": "body{font-family:system-ui;max-width:800px;margin:48px auto;padding:20px;color:#233357}label{display:block;margin:18px 0}li{padding:12px;border-bottom:1px solid #ddd}input{font:inherit}\n",
+        "server.mjs": "import http from 'node:http';\nimport fs from 'node:fs/promises';\nimport {productsResponse} from './src/api.mjs';\nconst files={'/':'index.html','/app.mjs':'app.mjs','/style.css':'style.css'};\nhttp.createServer(async(req,res)=>{\n const url=new URL(req.url,'http://localhost');\n if(url.pathname==='/api/products'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(productsResponse(url.href)));return;}\n const file=files[url.pathname];if(!file){res.writeHead(404);res.end();return;}\n res.setHeader('Content-Type',file.endsWith('.mjs')?'text/javascript':file.endsWith('.css')?'text/css':'text/html');res.end(await fs.readFile(new URL('./public/'+file,import.meta.url)));\n}).listen(Number(process.env.PORT||8080),'127.0.0.1');\n",
+        "tests/existing.test.mjs": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {productsResponse} from '../src/api.mjs';\nimport {products} from '../src/products.mjs';\ntest('default catalog response',()=>assert.deepEqual(productsResponse('http://localhost/api/products'),{items:products,total:4}));\n"
+      },
+      "allowed": [
+        "src/catalog.mjs",
+        "src/api.mjs",
+        "public/index.html",
+        "public/app.mjs",
+        "public/style.css",
+        "tests/regression.test.mjs"
+      ],
+      "newTest": "tests/regression.test.mjs",
+      "commands": [
+        ["npm", "test"],
+        ["npm", "run", "check"]
+      ],
+      "subject": "src/catalog.mjs",
+      "export": "searchProducts",
+      "oracleCases": [
+        {
+          "input": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p2",
+              "title": "City Backpack",
+              "category": "Bags",
+              "stock": 0,
+              "priceCents": 6900
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            },
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ],
+          "args": {
+            "query": "",
+            "inStock": false
+          },
+          "expected": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p2",
+              "title": "City Backpack",
+              "category": "Bags",
+              "stock": 0,
+              "priceCents": 6900
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            },
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ]
+        },
+        {
+          "input": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p2",
+              "title": "City Backpack",
+              "category": "Bags",
+              "stock": 0,
+              "priceCents": 6900
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            },
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ],
+          "args": {
+            "query": " trail ",
+            "inStock": false
+          },
+          "expected": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            }
+          ]
+        },
+        {
+          "input": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p2",
+              "title": "City Backpack",
+              "category": "Bags",
+              "stock": 0,
+              "priceCents": 6900
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            },
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ],
+          "args": {
+            "query": "OUTDOORS",
+            "inStock": false
+          },
+          "expected": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            }
+          ]
+        },
+        {
+          "input": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p2",
+              "title": "City Backpack",
+              "category": "Bags",
+              "stock": 0,
+              "priceCents": 6900
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            },
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ],
+          "args": {
+            "query": "bag",
+            "inStock": true
+          },
+          "expected": []
+        },
+        {
+          "input": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p2",
+              "title": "City Backpack",
+              "category": "Bags",
+              "stock": 0,
+              "priceCents": 6900
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            },
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ],
+          "args": {
+            "query": "",
+            "inStock": true
+          },
+          "expected": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            },
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ]
+        },
+        {
+          "input": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p2",
+              "title": "City Backpack",
+              "category": "Bags",
+              "stock": 0,
+              "priceCents": 6900
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            },
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ],
+          "args": {
+            "query": "xyz",
+            "inStock": false
+          },
+          "expected": []
+        },
+        {
+          "input": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p2",
+              "title": "City Backpack",
+              "category": "Bags",
+              "stock": 0,
+              "priceCents": 6900
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            },
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ],
+          "args": {
+            "query": "<b>",
+            "inStock": false
+          },
+          "expected": [
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ]
+        },
+        {
+          "input": [
+            {
+              "id": "p1",
+              "title": "Trail Bottle",
+              "category": "Outdoors",
+              "stock": 8,
+              "priceCents": 2400
+            },
+            {
+              "id": "p2",
+              "title": "City Backpack",
+              "category": "Bags",
+              "stock": 0,
+              "priceCents": 6900
+            },
+            {
+              "id": "p3",
+              "title": "Trail Cap",
+              "category": "Outdoors",
+              "stock": 2,
+              "priceCents": 1800
+            },
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ],
+          "args": {
+            "query": "GIFTS",
+            "inStock": true
+          },
+          "expected": [
+            {
+              "id": "p4",
+              "title": "<b>Gift card</b>",
+              "category": "Gifts",
+              "stock": 3,
+              "priceCents": 1000
+            }
+          ]
+        }
+      ],
+      "reference": {
+        "src/catalog.mjs": "export function searchProducts(products, {query = '', inStock = false} = {}) {\n  const needle = query.trim().toLowerCase();\n  return products.filter(product => (!inStock || product.stock > 0) && (product.title.toLowerCase().includes(needle) || product.category.toLowerCase().includes(needle)));\n}\n",
+        "src/api.mjs": "import {products} from './products.mjs';\nimport {searchProducts} from './catalog.mjs';\nexport function productsResponse(url) {\n  const params = new URL(url, 'http://localhost').searchParams;\n  const items = searchProducts(products, {query: params.get('q') ?? '', inStock: params.get('inStock') === '1'});\n  return {items, total: items.length};\n}\n",
+        "public/index.html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>PocketShop</title><link rel=\"stylesheet\" href=\"/style.css\"></head><body><main><h1>PocketShop</h1><p>A small independent storefront.</p><label>Search products <input id=\"search\" type=\"search\"></label><label><input id=\"in-stock\" type=\"checkbox\"> In stock only</label><p id=\"result-count\" role=\"status\"></p><p id=\"empty-state\" hidden>No products found</p><ul id=\"products\" aria-label=\"Products\"></ul></main><script type=\"module\" src=\"/app.mjs\"></script></body></html>\n",
+        "public/app.mjs": "let generation = 0;\nasync function load() {\n const current = ++generation;\n const params = new URLSearchParams({q:document.querySelector('#search').value,inStock:document.querySelector('#in-stock').checked?'1':'0'});\n const response = await fetch('/api/products?'+params);\n const {items,total} = await response.json();\n if(current !== generation) return;\n const list = document.querySelector('#products');\n list.replaceChildren();\n for(const item of items) {\n  const li = document.createElement('li');\n  li.textContent = item.title;\n  list.append(li);\n }\n document.querySelector('#result-count').textContent = total+' products';\n document.querySelector('#empty-state').hidden = total !== 0;\n}\ndocument.querySelector('#search').addEventListener('input',load);\ndocument.querySelector('#in-stock').addEventListener('change',load);\nawait load();\n"
+      },
+      "maxRequests": 28,
+      "timeoutSeconds": 300
+    }
+  ]
+}
