@@ -279,5 +279,22 @@
   "Review not started": "Review not started",
   "Read-only review": "Read-only review",
   "This reviewer had read-only workspace access. Proposed changes have not been applied by this review.": "This reviewer had read-only workspace access. Proposed changes have not been applied by this review.",
-  "Per round. Empty removes this stage limit; the shared work budget still applies.": "Per round. Empty removes this stage limit; the shared work budget still applies."
+  "Per round. Empty removes this stage limit; the shared work budget still applies.": "Per round. Empty removes this stage limit; the shared work budget still applies.",
+  "Copied": "Copied",
+  "Copy code": "Copy code",
+  "Copy source": "Copy source",
+  "Text selected. Copy with your keyboard.": "Text selected. Copy with your keyboard.",
+  "Text display": "Text display",
+  "Markdown": "Markdown",
+  "Source": "Source",
+  "Result": "Result",
+  "Checks": "Checks",
+  "Changed files at last stop": "Changed files at last stop",
+  "Run details": "Run details",
+  "In progress": "In progress",
+  "No final answer yet": "No final answer yet",
+  "Saved checks become available when the attempt stops.": "Saved checks become available when the attempt stops.",
+  "Verification commands": "Verification commands",
+  "No recorded verification commands": "No recorded verification commands",
+  "Other observed commands": "Other observed commands"
 }

@@ -97,7 +97,7 @@ export const SessionView = (input: { session: Session }): ReactElement => {
                 {message.toolName && <Badge variant="light">{message.toolName}</Badge>}
               </Group>
               {message.content && (message.role === 'assistant'
-                ? <Markdown>{message.content}</Markdown>
+                ? <Markdown sourceToggle>{message.content}</Markdown>
                 : <pre className="feature-pre">{message.content}</pre>)}
               {message.toolCalls?.map((call) => (
                 <details key={call.id}>

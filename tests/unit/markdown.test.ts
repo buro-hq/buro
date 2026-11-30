@@ -11,9 +11,10 @@ const source = await fs.readFile('src/shared/ui/molecules/markdown.tsx', 'utf8')
 const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
 }).outputText;
+const load = createRequire(import.meta.url);
 const scope = {
   exports: {} as { Markdown: ComponentType<{ children: string }> },
-  require: createRequire(import.meta.url),
+  require: (name: string) => load(name === '@/shared/i18n' ? '../../src/shared/i18n/index.ts' : name),
 };
 vm.runInNewContext(compiled, scope);
 const render = (text: string): string => renderToStaticMarkup(createElement(scope.exports.Markdown, {
@@ -28,7 +29,7 @@ test('Markdown renders headings, lists, GFM tables and literal fenced code', () 
   assert.match(html, /<table>/);
   assert.match(html, /<th>Check<\/th>/);
   assert.match(html, /type="checkbox" disabled="" checked=""/);
-  assert.match(html, /<pre><code class="language-ts">/);
+  assert.match(html, /<pre[^>]*><code class="language-ts">/);
   assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.doesNotMatch(html, /<script\b/);
 });

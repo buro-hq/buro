@@ -151,7 +151,8 @@ export const RunDetail = (input: {
   });
   const action = useOperation();
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [tab, setTab] = useState<string | null>('conversation');
+  const [tab, setTab] = useState<string | null>(null);
+  const activeTab = tab ?? (run.data?.result ? 'result' : 'conversation');
   const [budgetOverride, setBudgetOverride] = useState<{ runId: string; value: WorkBudget } | null>(null);
   const [budgetEditingId, setBudgetEditingId] = useState<string | null>(null);
   const selected =
@@ -217,30 +218,50 @@ export const RunDetail = (input: {
         </Paper>
       )}
       {run.data && (
-        <Paper withBorder p="md">
-          <Text size="xs" c="dimmed">
-            {run.data.id}
-          </Text>
-          <Text size="sm" style={{ overflowWrap: 'anywhere' }}>
-            {run.data.workspace}
-          </Text>
-          {sessions.data && <UsageSummary run={run.data} sessions={sessions.data} usage={usage.data} />}
-          {run.data.result && <Markdown>{run.data.result}</Markdown>}
-          {run.data.checkpoint && <RunProgress checkpoint={run.data.checkpoint} />}
-          <SaveProjectContext key={run.data.id} run={run.data} />
+        <Paper withBorder p="md" className="feature-run-summary">
+          <Text fw={600}>{run.data.title ?? run.data.taskId}</Text>
+          <div className="feature-run-metrics">
+            <div><Text size="xs" c="dimmed">{t('Elapsed')}</Text><Text fw={600}>{run.data.finishedAt ? formatDuration(Date.parse(run.data.finishedAt) - Date.parse(run.data.createdAt)) : t(run.data.status === 'running' ? 'In progress' : 'Unknown')}</Text></div>
+            <div><Text size="xs" c="dimmed">{t('Reported cost')}</Text><Text fw={600}>{usage.data?.estimatedCost === undefined ? t('Unknown') : formatCost(usage.data.estimatedCost)}{usage.data?.partial && ` (${t('partial')})`}</Text></div>
+            <div><Text size="xs" c="dimmed">{t('Changed files at last stop')}</Text><Text fw={600}>{run.data.checkpoint?.changes?.total ?? t('Unknown')}</Text></div>
+          </div>
+          <QueryFeedback loading={usage.loading} error={usage.error} />
+          <details className="feature-run-details">
+            <summary>{t('Run details')}</summary>
+            <Stack gap="xs" mt="sm">
+              <Text size="xs" c="dimmed">{run.data.id}</Text>
+              <Text size="sm" style={{ overflowWrap: 'anywhere' }}>{run.data.workspace}</Text>
+              {sessions.data && <UsageSummary run={run.data} sessions={sessions.data} usage={usage.data} />}
+            </Stack>
+          </details>
         </Paper>
       )}
-      <Tabs value={tab} onChange={setTab}>
-        <Tabs.List>
+      <Tabs value={activeTab} onChange={setTab}>
+        <Tabs.List className="feature-run-tabs">
+          <Tabs.Tab value="result">{t('Result')}</Tabs.Tab>
+          <Tabs.Tab value="changes">{t('Changes')}</Tabs.Tab>
+          <Tabs.Tab value="checks">{t('Checks')}</Tabs.Tab>
           <Tabs.Tab value="conversation">{t('Conversations')}</Tabs.Tab>
           <Tabs.Tab value="work-state">{t('Work checkpoints')}</Tabs.Tab>
-          <Tabs.Tab value="changes">{t('Changes')}</Tabs.Tab>
           {run.data?.review && <Tabs.Tab value="review">{t('Automatic review')}</Tabs.Tab>}
           <Tabs.Tab value="preview">{t('Preview')}</Tabs.Tab>
           <Tabs.Tab value="publish">{t('Publish')}</Tabs.Tab>
         </Tabs.List>
+        <Tabs.Panel value="result" pt="md">
+          {activeTab === 'result' && run.data && (
+            <Stack>
+              {run.data.result ? <Markdown sourceToggle>{run.data.result}</Markdown> : <Text c="dimmed">{t('No final answer yet')}</Text>}
+              <SaveProjectContext key={run.data.id} run={run.data} />
+            </Stack>
+          )}
+        </Tabs.Panel>
+        <Tabs.Panel value="checks" pt="md">
+          {activeTab === 'checks' && (run.data?.checkpoint
+            ? <RunProgress checkpoint={run.data.checkpoint} />
+            : <Text c="dimmed">{t('Saved checks become available when the attempt stops.')}</Text>)}
+        </Tabs.Panel>
         <Tabs.Panel value="work-state" pt="md">
-          {tab === 'work-state' && run.data && <WorkStatePanel key={run.data.sessionId} sessionId={run.data.sessionId} />}
+          {activeTab === 'work-state' && run.data && <WorkStatePanel key={run.data.sessionId} sessionId={run.data.sessionId} />}
         </Tabs.Panel>
         <Tabs.Panel value="conversation" pt="md">
           <Stack>
@@ -269,7 +290,7 @@ export const RunDetail = (input: {
           </Stack>
         </Tabs.Panel>
         <Tabs.Panel value="changes" pt="md">
-          {tab === 'changes' && <Changes runId={input.id} />}
+          {activeTab === 'changes' && <Changes runId={input.id} />}
         </Tabs.Panel>
         <Tabs.Panel value="review" pt="md">
           {run.data?.review && (
@@ -283,10 +304,10 @@ export const RunDetail = (input: {
           )}
         </Tabs.Panel>
         <Tabs.Panel value="preview" pt="md">
-          {tab === 'preview' && <PreviewsPanel runId={input.id} />}
+          {activeTab === 'preview' && <PreviewsPanel runId={input.id} />}
         </Tabs.Panel>
         <Tabs.Panel value="publish" pt="md">
-          {tab === 'publish' && <DeliveriesPanel runId={input.id} />}
+          {activeTab === 'publish' && <DeliveriesPanel runId={input.id} />}
         </Tabs.Panel>
       </Tabs>
     </Stack>

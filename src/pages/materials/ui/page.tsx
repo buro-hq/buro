@@ -27,7 +27,7 @@ const MaterialReader = (input: { id: string; onClose(): void }): ReactElement =>
           </Text>
         )}
         {material.data?.text && (material.data.material?.mimeType === 'text/markdown' || /\.(?:md|markdown|mdown)$/i.test(material.data.material?.name ?? '')
-          ? <Markdown>{material.data.text}</Markdown>
+          ? <Markdown sourceToggle>{material.data.text}</Markdown>
           : <pre className="feature-pre">{material.data.text}</pre>)}
         <Group justify="space-between">
           <Button

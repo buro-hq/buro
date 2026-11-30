@@ -104,6 +104,7 @@ test(
                             content: 'Finished through the common tool loop\n',
                           },
                         },
+                        { id: 'version-check', name: 'verification_run', arguments: { command: 'node --version' } },
                       ],
                     },
                   };
@@ -272,8 +273,54 @@ test(
       exact: true,
     })).toBeVisible();
     await expect(renderedResult.locator('pre code')).toHaveText('<literal>\n');
-    await expect(page.getByText('Reported tokens', {
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (text: string) => { (window as Window & { copied?: string }).copied = text; } },
+    }));
+    await renderedResult.getByRole('button', {
+      name: 'Copy code',
       exact: true,
+    }).click();
+    assert.equal(await page.evaluate(() => (window as Window & { copied?: string }).copied), '<literal>\n');
+    const resultPanel = page.getByRole('tabpanel', {
+      name: 'Result',
+      exact: true,
+    });
+    await resultPanel.getByRole('button', {
+      name: 'Source',
+      exact: true,
+    }).click();
+    await expect(resultPanel.locator('.feature-markdown-source code')).toHaveText(finishedRun.result!);
+    await resultPanel.getByRole('button', {
+      name: 'Copy source',
+      exact: true,
+    }).click();
+    assert.equal(await page.evaluate(() => (window as Window & { copied?: string }).copied), finishedRun.result);
+    await resultPanel.getByRole('button', {
+      name: 'Markdown',
+      exact: true,
+    }).click();
+    await expect(renderedResult.getByRole('heading', {
+      name: 'Verification',
+      exact: true,
+    })).toBeVisible();
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async () => { throw new Error('Clipboard unavailable'); } },
+    }));
+    await renderedResult.getByRole('button', {
+      name: 'Copy code',
+      exact: true,
+    }).click();
+    await expect(renderedResult.getByRole('status')).toHaveText('Text selected. Copy with your keyboard.');
+    assert.equal(await page.evaluate(() => window.getSelection()?.toString()), '<literal>');
+    assert.equal(await page.evaluate(() => window.getSelection()?.getRangeAt(0).cloneContents().textContent), '<literal>\n');
+
+    await page.getByText('Run details', {
+      exact: true,
+    }).click();
+    await expect(page.locator('.feature-run-details').getByText('Reported tokens', {
+      exact: false,
     })).toBeVisible();
     await page.getByRole('tab', {
       name: 'Work checkpoints',
@@ -317,6 +364,10 @@ test(
       name: 'Open',
       exact: true,
     }).click();
+    await page.getByRole('tab', {
+      name: 'Conversations',
+      exact: true,
+    }).click();
     await expect(
       page.getByRole('button', {
         name: 'Load earlier messages',
@@ -341,6 +392,16 @@ test(
       }),
     ).toHaveCount(0);
     await assert.rejects(fs.access(path.join(root, 'result.txt')));
+    await page.getByRole('tab', {
+      name: 'Checks',
+      exact: true,
+    }).click();
+    await expect(page.getByText('Verification commands', {
+      exact: true,
+    })).toBeVisible();
+    await expect(page.locator('.feature-command-result').getByText('node --version', {
+      exact: true,
+    })).toBeVisible();
     await expect(page.getByText('Saved observations', {
       exact: true,
     })).toBeVisible();
