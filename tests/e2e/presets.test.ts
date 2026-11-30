@@ -252,6 +252,9 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
     id: saved.id,
   }))!.options.instructions, 'New saved instructions');
 
+  await page.getByText('Budget for the next attempt', {
+    exact: true,
+  }).click();
   await page.getByLabel('Maximum model attempts', {
     exact: true,
   }).fill('20');

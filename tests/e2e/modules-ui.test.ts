@@ -253,6 +253,10 @@ test(
       id: activeRun.id,
     });
     assert.equal(finishedRun?.status, 'completed', finishedRun?.error);
+    await expect(page.getByRole('button', {
+      name: 'Stop',
+      exact: true,
+    })).toHaveCount(0);
     await expect(
       page.getByText('The requested file is ready.', {
         exact: true,

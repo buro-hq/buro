@@ -166,19 +166,21 @@ export const RunDetail = (input: {
         </Button>
         <Group>
           {run.data && <Badge>{t(run.data.status)}</Badge>}
-          <Button
-            loading={action.busy}
-            variant="default"
-            onClick={() =>
-              void action.perform(async () => {
-                await client.call('runs.cancel', {
-                  id: input.id,
-                });
-                return { ok: true };
-              })}
-          >
-            {t('Stop')}
-          </Button>
+          {run.data?.status === 'running' && (
+            <Button
+              loading={action.busy}
+              variant="default"
+              onClick={() =>
+                void action.perform(async () => {
+                  await client.call('runs.cancel', {
+                    id: input.id,
+                  });
+                  return { ok: true };
+                })}
+            >
+              {t('Stop')}
+            </Button>
+          )}
           <Button
             loading={action.busy}
             onClick={() =>
@@ -202,14 +204,16 @@ export const RunDetail = (input: {
       {run.data && !run.data.options?.budget && budgetEditingId !== input.id && <Button variant="subtle" onClick={() => setBudgetEditingId(input.id)}>{t('Budget for the next attempt')}</Button>}
       {run.data && (run.data.options?.budget || budgetEditingId === input.id) && (
         <Paper withBorder p="md">
-          <Text size="sm" fw={500}>{t('Budget for the next attempt')}</Text>
-          <BudgetEditor
-            value={budgetOverride?.runId === input.id ? budgetOverride.value : run.data.options?.budget}
-            onChange={(budget) => setBudgetOverride({
-              runId: input.id,
-              value: budget ?? {},
-            })}
-          />
+          <details open={run.data.status !== 'completed'}>
+            <summary>{t('Budget for the next attempt')}</summary>
+            <BudgetEditor
+              value={budgetOverride?.runId === input.id ? budgetOverride.value : run.data.options?.budget}
+              onChange={(budget) => setBudgetOverride({
+                runId: input.id,
+                value: budget ?? {},
+              })}
+            />
+          </details>
         </Paper>
       )}
       {run.data && (
