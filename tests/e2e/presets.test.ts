@@ -103,6 +103,12 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
   await page.getByLabel('Maximum model attempts', {
     exact: true,
   }).fill('10');
+  const dollars = page.getByLabel('Maximum estimated cost (USD)', {
+    exact: true,
+  });
+  await dollars.focus();
+  await dollars.pressSequentially('0.50');
+  await expect(dollars).toHaveValue('0.50');
   await choose({
     page,
     label: 'Automatic team review',
@@ -137,6 +143,7 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
   assert.equal(original.options.modelId, f.modelId);
   assert.deepEqual(original.options.budget, {
     maxRequests: 10,
+    maxCostUsd: 0.5,
   });
   assert.equal(original.options.review?.participants?.[0].modelId, f.modelId);
 
@@ -144,6 +151,9 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
     name: 'Edit',
     exact: true,
   }).click();
+  await page.getByLabel('Maximum estimated cost (USD)', {
+    exact: true,
+  }).fill('');
   await page.getByRole('textbox', {
     name: 'Preset name',
     exact: true,
@@ -160,6 +170,7 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
   })).toBeVisible();
   const saved = (await f.app.presets.list({}))[0];
   assert.equal(saved.id, original.id);
+  assert.equal(saved.options.budget?.maxCostUsd, undefined);
   assert.equal(saved.options.review?.participants?.[0].instructions, 'Updated focus');
 
   await navigate({
@@ -255,6 +266,9 @@ test('UI creates, edits, selects and adjusts a preset, launches ordinary runs an
   await page.getByText('Budget for the next attempt', {
     exact: true,
   }).click();
+  await page.getByLabel('Maximum estimated cost (USD)', {
+    exact: true,
+  }).fill('');
   await page.getByLabel('Maximum model attempts', {
     exact: true,
   }).fill('20');
