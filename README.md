@@ -13,7 +13,7 @@ Buro is a local workspace for coding agents. Connect a repository and a model, d
 
 - **Keep attempts separate.** Each run gets a Git worktree. Existing source changes become its baseline and are excluded from the result patch. Applying a patch, previewing and publishing a draft PR are explicit, independent actions.
 - **Choose the inference.** Connect OpenAI compatible APIs, Ollama, DeepSeek or the installed Codex CLI. A session can change models for its next request while retaining portable history. Native Codex can use its existing login.
-- **Read formatted answers.** Agent replies, results, goal descriptions and Markdown materials support headings, tables, lists and code blocks. Tool outputs and patches retain their literal text.
+- **Read formatted answers.** Agent replies, results, goal descriptions and Markdown materials support headings, tables, lists and code blocks. Results and replies can show their original source; code blocks have a copy action. Tool outputs and patches retain their literal text.
 - **Inspect evidence.** See changed files, observed command outcomes, unknown actions and the agent's answer separately. A successful shell tail is not proof that a test passed.
 - **Continue saved work.** Stopped attempts retain files and a host-generated checkpoint without another model request. A retry uses a compact view; full inherited history remains available on demand.
 - **Use the team when useful.** Editable participants, collaboration and independent review are optional. There is no mandatory planner or fixed sequence of roles. Shared budgets and per-invocation limits are explicit options, unset by default.
@@ -36,7 +36,7 @@ The launcher starts the service and interface and opens an authenticated browser
 1. Connect a directory in **Projects**. Starting a run requires a Git repository with at least one commit.
 2. Add a connection in **Models**. Discover available models or enter an ID and save it.
 3. Create a goal and start an attempt. Choose a model and optional instructions or limits.
-4. Follow sessions in **Office** or **Runs**, inspect the diff and recorded checks, then apply the changes when ready.
+4. Follow sessions in **Office** or **Runs**. Each run has a compact summary and separate Result, Changes and Checks tabs. Inspect the diff and recorded checks, then apply the changes when ready.
 
 After connecting a project, **Research project** can start an explicit read-only goal. Review the result and choose **Save as project context** to retain useful findings as project materials. Findings describe their recorded checkout and can become stale.
 

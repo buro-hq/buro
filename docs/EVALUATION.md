@@ -4,6 +4,8 @@ Buro's runtime tests and live model trials answer different questions. Runtime t
 
 ## Start here
 
+[Short-description pilot](BRIEF-TASK-PILOT-2026-11-30.md) records a separate domain-classification fix: four files, 47 tests and 30 independent cases passed. It also records the test-config limitation and a discovered/fixed decimal-budget input defect.
+
 [Real-project pilot](REAL-PROJECT-PILOT-2026-11-30.md) follows a single-session SRT feature in Gimme Transcript through research, implementation, independent Electron checks and UI patch application. Implementation took 118.9s; research and implementation together have a dated $0.0294 off-peak estimate. The report records the baseline failures and human review.
 
 [Product validation](PRODUCT-VALIDATION-2026-11-30.md) is the newest practical suite: three original projects, paired Flash/native profiles, independent source/test/browser acceptance, dated costs, first-run checks and a separately retained native recovery experiment.

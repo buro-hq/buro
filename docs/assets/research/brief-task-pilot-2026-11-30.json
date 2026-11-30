@@ -1,0 +1,79 @@
+{
+  "asOf": "2026-11-30",
+  "task": "Fix false website classification for lookalike domains such as notslack.com and github.com.evil.test. Real service domains and their subdomains must keep working across chat, email, document and issue modes. Add regression tests and run the project's existing checks; avoid unrelated changes.",
+  "taskWords": 40,
+  "operatingInstructions": "Work in this disposable checkout only. Dependencies are preinstalled in $PROJECT_ROOT/node_modules; copy them locally if needed. Do not install packages, access the network, commit or use collaborators. Report actual checks and remaining gaps.",
+  "project": {
+    "repository": "https://github.com/redzumi/basic-context-resolver",
+    "revision": "da45553d64ac3a0b31b1e22e10da099aafd6d0e3",
+    "originalUnchanged": true
+  },
+  "profile": {
+    "transport": "deepseek",
+    "model": "deepseek-flash",
+    "contextTokens": 32768,
+    "outputTokens": 8192,
+    "thinking": true,
+    "retries": 0,
+    "collaborators": 0,
+    "modelReview": false
+  },
+  "runId": "567e74a7-691b-48dc-b72a-5708201acdd6",
+  "status": "completed",
+  "runSeconds": 106.114,
+  "physicalRequests": 31,
+  "usage": {
+    "inputTokens": 548917,
+    "outputTokens": 12409,
+    "cachedInputTokens": 475904
+  },
+  "peakEstimateUsd": 0.039650124,
+  "offPeakEstimateUsd": 0.019825062,
+  "pricing": {
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "asOf": "2026-11-30",
+    "currency": "USD",
+    "peak": {
+      "inputPerMillion": 0.3,
+      "cachedInputPerMillion": 0.006,
+      "outputPerMillion": 1.2
+    },
+    "offPeak": {
+      "inputPerMillion": 0.15,
+      "cachedInputPerMillion": 0.003,
+      "outputPerMillion": 0.6
+    }
+  },
+  "actualBudget": {
+    "maxRequests": 40
+  },
+  "intendedCostCapUsd": 0.5,
+  "costInputIssue": "The UI omitted 0.50 because NumberInput returned a string. The live run had a 40-request limit, without a runtime dollar ceiling. A host check after completion confirmed spend below the intended ceiling. The editor was fixed and covered with a keyboard-entry/save/clear regression test.",
+  "acceptance": {
+    "codeAccepted": true,
+    "changedFiles": [
+      "src/__tests__/helpers.test.ts",
+      "src/__tests__/inferMode.test.ts",
+      "src/context/helpers.ts",
+      "src/context/inferMode.ts"
+    ],
+    "baselineTests": 40,
+    "candidateTests": 47,
+    "independentBehaviorCases": 30,
+    "newTestsRejectBrokenMatcher": true,
+    "lint": true,
+    "types": true,
+    "build": true,
+    "humanCandidateCorrections": 0,
+    "appliedThroughUiToDisposableCopy": true,
+    "originalUnchanged": true
+  },
+  "environmentLimitations": [
+    "Vitest found an unrelated ancestor Buro Vite config in the nested research checkout. The model disclosed the error and used an explicit temporary config.",
+    "The first host test-config attempt also had a sandbox path error. The retained first report failed. Corrected acceptance ran baseline and candidate with the same default config copied into writable TMPDIR; no sandbox permission was relaxed."
+  ],
+  "timingBoundary": "Run time excludes preparation, UI work, independent host checks and human review.",
+  "comparisonLimit": "A separate task on a different project, not a controlled comparison against the earlier detailed SRT task.",
+  "taskSha256": "3db7911614653b82b3037178c7260e23d796073cfa3eef86a9ac02ec0f7e4bd5",
+  "oracleSha256": "24449a82a93c7e493ff7c8b2c845d23a2f29acc49e9407e08af8426f76349533"
+}
